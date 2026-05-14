@@ -1,0 +1,115 @@
+/* Catppuccin Latte Theme */
+:root {
+  /* Base colors */
+  --ctp-latte-rosewater: #dc8a78;
+  --ctp-latte-flamingo: #dd7878;
+  --ctp-latte-pink: #ea76cb;
+  --ctp-latte-mauve: #8839ef;
+  --ctp-latte-red: #d20f39;
+  --ctp-latte-maroon: #e64553;
+  --ctp-latte-peach: #fe640b;
+  --ctp-latte-yellow: #df8e1d;
+  --ctp-latte-green: #40a02b;
+  --ctp-latte-teal: #179299;
+  --ctp-latte-sky: #04a5e5;
+  --ctp-latte-sapphire: #209fb5;
+  --ctp-latte-blue: #1e66f5;
+  --ctp-latte-lavender: #7287fd;
+
+  /* Text colors */
+  --ctp-latte-text: #4c4f69;
+  --ctp-latte-subtext1: #5c5f77;
+  --ctp-latte-subtext0: #6c6f85;
+
+  /* Overlay colors */
+  --ctp-latte-overlay2: #7c7f93;
+  --ctp-latte-overlay1: #8c8fa1;
+  --ctp-latte-overlay0: #9ca0b0;
+
+  /* Surface colors */
+  --ctp-latte-surface2: #acb0be;
+  --ctp-latte-surface1: #bcc0cc;
+  --ctp-latte-surface0: #ccd0da;
+
+  /* Base colors */
+  --ctp-latte-base: #eff1f5;
+  --ctp-latte-mantle: #e6e9ef;
+  --ctp-latte-crust: #dce0e8;
+}
+
+/* Catppuccin Macchiato Theme */
+[data-theme="macchiato"] {
+  /* Base colors */
+  --ctp-macchiato-rosewater: #f4dbd6;
+  --ctp-macchiato-flamingo: #f0c6c6;
+  --ctp-macchiato-pink: #f5bde6;
+  --ctp-macchiato-mauve: #c6a0f6;
+  --ctp-macchiato-red: #ed8796;
+  --ctp-macchiato-maroon: #ee99a0;
+  --ctp-macchiato-peach: #f5a97f;
+  --ctp-macchiato-yellow: #eed49f;
+  --ctp-macchiato-green: #a6d189;
+  --ctp-macchiato-teal: #81c8be;
+  --ctp-macchiato-sky: #9ccfd8;
+  --ctp-macchiato-sapphire: #7dc4e4;
+  --ctp-macchiato-blue: #8aadf4;
+  --ctp-macchiato-lavender: #b7bdf8;
+
+  /* Text colors */
+  --ctp-macchiato-text: #cad3f5;
+  --ctp-macchiato-subtext1: #b5bfe2;
+  --ctp-macchiato-subtext0: #a5adce;
+
+  /* Overlay colors */
+  --ctp-macchiato-overlay2: #949cbb;
+  --ctp-macchiato-overlay1: #838ba7;
+  --ctp-macchiato-overlay0: #737994;
+
+  /* Surface colors */
+  --ctp-macchiato-surface2: #5b6078;
+  --ctp-macchiato-surface1: #494d64;
+  --ctp-macchiato-surface0: #363a4f;
+
+  /* Base colors */
+  --ctp-macchiato-base: #24273a;
+  --ctp-macchiato-mantle: #1e2030;
+  --ctp-macchiato-crust: #181926;
+}
+
+/* Light theme (default) */
+:root {
+  --ctp-bg: var(--ctp-latte-base);
+  --ctp-crust: var(--ctp-latte-crust);
+  --ctp-mantle: var(--ctp-latte-mantle);
+  --ctp-surface: var(--ctp-latte-surface0);
+  --ctp-surface1: var(--ctp-latte-surface1);
+  --ctp-surface2: var(--ctp-latte-surface2);
+  --ctp-text: var(--ctp-latte-text);
+  --ctp-subtext1: var(--ctp-latte-subtext1);
+  --ctp-accent: var(--ctp-latte-maroon);
+  --ctp-accent-hover: var(--ctp-latte-red);
+  --ctp-mauve: var(--ctp-latte-mauve);
+  --ctp-green: var(--ctp-latte-green);
+  --ctp-surface-rgb: 204, 208, 218;
+  --ctp-bg-rgb: 239, 241, 245;
+  --ctp-accent-rgb: 230, 69, 83;
+}
+
+/* Dark theme */
+[data-theme="macchiato"] {
+  --ctp-bg: var(--ctp-macchiato-base);
+  --ctp-crust: var(--ctp-macchiato-crust);
+  --ctp-mantle: var(--ctp-macchiato-mantle);
+  --ctp-surface: var(--ctp-macchiato-surface0);
+  --ctp-surface1: var(--ctp-macchiato-surface1);
+  --ctp-surface2: var(--ctp-macchiato-surface2);
+  --ctp-text: var(--ctp-macchiato-text);
+  --ctp-subtext1: var(--ctp-macchiato-subtext1);
+  --ctp-accent: var(--ctp-macchiato-maroon);
+  --ctp-accent-hover: var(--ctp-macchiato-red);
+  --ctp-mauve: var(--ctp-macchiato-mauve);
+  --ctp-green: var(--ctp-macchiato-green);
+  --ctp-surface-rgb: 54, 58, 79;
+  --ctp-bg-rgb: 36, 39, 58;
+  --ctp-accent-rgb: 238, 153, 160;
+}
