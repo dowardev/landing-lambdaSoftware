@@ -1,23 +1,69 @@
 # Changelog
 
-## 0.1.0 (2026-05-14)
+All notable changes to this project will be documented in this file.
 
-### Features
-- Complete landing page redesign with Laravel/Vercel/Vite aesthetic
-- Glassmorphic navbar with blur effect, CTA button, and SVG sun/moon theme toggle
-- Centered hero with massive headline, CSS grid pattern, radial glow, and geometric circles
-- Lambda symbol (λ) badge in hero section
-- Code window snippets in hero (lambda.ts) and about section (filosofía.ts)
-- Stats section with 4 key metrics on edge-to-edge mantle background
-- Product grid (2x2) with accent-colored icon circles and hover lift effect
-- Two-column about section with code illustration
-- Contact form with bottom-border inputs
-- Four-column footer (brand, navigation, products, social links)
-- Catppuccin Latte/Macchiato theme support with maroon accent
-- Auto theme detection respecting OS preference
-- Responsive design with mobile adaptations
-- Accessibility: focus-visible outlines and prefers-reduced-motion support
+## [0.5.0] - 2026-05-19
 
-### Breaking Changes
-- Removed LandingNeon and LandingCombined variant components
-- Removed variant switcher from App.vue
+### Added
+- Oxlint linter with `.oxlintrc.json` configuration (plugins: eslint, typescript, unicorn, oxc, vue)
+- Oxfmt formatter with `.oxfmtrc.json` configuration (semi: false, singleQuote: true)
+- `eslint-plugin-oxlint` integration to sync oxlint rules with ESLint via `buildFromOxlintConfigFile`
+- `npm-run-all2` for running lint scripts sequentially
+- `lint:oxlint` and `lint:eslint` scripts for granular lint control
+
+### Changed
+- Replaced Prettier with oxfmt for JavaScript/TypeScript formatting
+- `format` and `format:check` scripts now target `resources/js/` with oxfmt
+- `lint` script now runs oxlint and eslint sequentially via `run-s`
+- ESLint now uses `--cache` flag for improved performance
+- Simplified `paddingAroundControl` array in eslint config
+
+## [0.4.0] - 2026-05-18
+
+### Added
+- Accessibility: `aria-expanded` attribute on mobile menu toggle button
+- Accessibility: Screen reader labels for contact form inputs (sr-only)
+- Accessibility: Global `prefers-reduced-motion` support to disable animations for users who prefer reduced motion
+- Accessibility: Global `focus-visible` styles for keyboard navigation accessibility
+
+### Changed
+- UI: Added backdrop overlay to mobile menu (closes when clicking outside)
+- UI: Added radial gradient mask to hero background grid for softer edges
+- UI: Changed portfolio cards background to distinguish from section background
+- UI: Changed Proceso section background to create alternating rhythm with adjacent sections
+- UI: Unified section tag styling across all components (`text-xs tracking-widest`)
+
+### Fixed
+- Content: Removed duplicate testimonials that were project descriptions (kept authentic client feedback only)
+- Spacing: Improved margins and paddings across multiple sections to match design specifications
+- Types: Added optional `url` field to Testimonial type for client links
+
+## [0.3.0] - 2026-05-17
+
+### Added
+- Contact form email notification: implemented full email workflow with ContactMessage Mailable and contact.blade.php template
+- Reply-to functionality: contact form emails now include sender's email for direct replies
+- Error handling: contact form now displays user-friendly error message if email fails to send
+
+### Changed
+- Refactored contact form success message from flash props to Inertia's `form.recentlySuccessful` state
+- Added smooth scroll to contact section after successful form submission in AppContacto.vue
+
+### Removed
+- Unused `flash` prop sharing in HandleInertiaRequests middleware
+
+## [0.2.0] - 2025-05-17
+
+### Fix
+- Fix dark/light theme toggle not working — Tailwind v4 `@theme inline` was generating hardcoded hex values instead of CSS variable references
+- Fix incorrect CSS variable names in `AppHero.vue` (`--ctp-*` → `--color-ctp-*`)
+- Fix undefined color class `bg-ctp-surface/30` → `bg-ctp-surface0/30` across 4 components
+- Fix theme flash on page load by adding inline script in `app.blade.php` that reads `localStorage` before Vite loads
+- Fix conflict between VueUse `useDark` (localStorage) and Inertia SSR (cookie) — unified to single source of truth via VueUse with explicit `key: 'vueuse-dark'`
+- Fix `AppLayout.vue` syncing theme with non-existent `__INERTIA_PAGE__` API — removed unnecessary `onMounted`
+- Fix `HandleInertiaRequests.php` sharing unused `appearance` prop — removed
+
+### Changed
+- Refactor `app.css` to use intermediate CSS variables (`--ctp-*`) in `:root`/`.dark` with `@theme inline` referencing them via `var()`, making all ctp utility classes reactive to theme changes
+- Change `composer dev` to use `--port=8001` (port 8000 was occupied)
+- Change `APP_URL` in `.env` to `http://localhost:8001`

@@ -1,0 +1,41 @@
+<script setup lang="ts">
+import { technologies } from '@/data/landing'
+</script>
+
+<template>
+  <section id="stack" class="bg-ctp-base py-24 px-8">
+    <div class="text-center mb-16">
+      <span
+        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
+      >
+        Stack
+      </span>
+      <h2
+        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-6 mb-4"
+      >
+        Tecnologías
+      </h2>
+      <p class="text-ctp-subtext1 text-lg max-w-xl mx-auto">
+        Herramientas y tecnologías que usamos para crear soluciones robustas.
+      </p>
+    </div>
+
+    <div
+      class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 max-w-5xl mx-auto"
+    >
+      <div
+        v-for="tech in technologies"
+        :key="tech.id"
+        class="flex flex-col items-center gap-2 p-6 rounded-lg border border-ctp-surface0 bg-ctp-surface0/30 hover:border-ctp-accent hover:bg-ctp-accent/10 transition-all duration-300"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="w-6 h-6 fill-ctp-accent"
+        >
+          <path :d="tech.svgPath" />
+        </svg>
+        <span class="text-ctp-subtext1 text-xs text-center">{{ tech.name }}</span>
+      </div>
+    </div>
+  </section>
+</template>
