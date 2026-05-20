@@ -1,0 +1,135 @@
+<script setup lang="ts">
+import { testimonials } from '@/data/landing'
+import { ref, computed } from 'vue'
+
+const showAll = ref(false)
+
+const displayedTestimonials = computed(() => {
+  return showAll.value ? testimonials : testimonials.slice(0, 3)
+})
+</script>
+
+<template>
+  <section id="testimonios" class="bg-ctp-mantle py-24 px-8">
+    <div class="text-center mb-16">
+      <span
+        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
+      >
+        Testimonios
+      </span>
+      <h2
+        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-4 text-ctp-text"
+      >
+        Lo que dicen nuestros clientes
+      </h2>
+      <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
+        Estos son algunos comentarios de clientes con los que hemos trabajado en diferentes proyectos.
+      </p>
+    </div>
+
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
+    >
+      <div
+        v-for="testimonial in displayedTestimonials"
+        :key="testimonial.id"
+        class="p-10 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30"
+      >
+        <div class="flex items-center gap-1 mb-3">
+          <svg
+            v-for="star in 5"
+            :key="star"
+            class="w-4 h-4 text-ctp-accent"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+            />
+          </svg>
+          <span class="text-ctp-accent text-sm font-medium ml-2">
+            {{ testimonial.rating.toFixed(1) }}
+          </span>
+        </div>
+
+        <blockquote class="relative pl-6 italic text-ctp-text text-base mb-5 leading-relaxed">
+          <svg
+            class="absolute left-0 top-0 text-ctp-accent/20 w-6 h-6"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"
+            />
+            <path
+              d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"
+            />
+          </svg>
+          {{ testimonial.quote }}
+        </blockquote>
+
+        <div class="flex flex-col gap-1">
+          <a
+            v-if="testimonial.url"
+            :href="testimonial.url"
+            target="_blank"
+            rel="noopener"
+            class="text-ctp-text font-semibold underline decoration-dotted decoration-ctp-accent/50 hover:text-ctp-accent hover:decoration-solid transition-colors cursor-pointer"
+          >
+            <span>{{ testimonial.client }}</span>
+          </a>
+          <span v-else class="text-ctp-text font-semibold">{{ testimonial.client }}</span>
+          <span v-if="testimonial.url" class="flex items-center gap-1 text-ctp-green text-sm">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            Cliente verificado via {{ testimonial.source === 'upwork' ? 'Upwork' : 'Workana' }}
+          </span>
+          <span v-else class="flex items-center gap-1 text-ctp-green text-sm">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            Verificado
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 text-center">
+      <button
+        v-if="!showAll"
+        @click="showAll = true"
+        class="px-6 py-3 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-colors"
+      >
+        Ver todos los testimonios
+      </button>
+      <button
+        v-else
+        @click="showAll = false"
+        class="px-6 py-3 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-colors"
+      >
+        Ver menos
+      </button>
+    </div>
+  </section>
+</template>
