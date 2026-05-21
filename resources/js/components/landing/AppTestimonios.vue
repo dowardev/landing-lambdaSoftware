@@ -10,15 +10,15 @@ const displayedTestimonials = computed(() => {
 </script>
 
 <template>
-  <section id="testimonios" class="bg-ctp-mantle py-24 px-8">
-    <div class="text-center mb-16">
+  <section id="testimonios" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
+    <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
         Testimonios
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-4 text-ctp-text"
+        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-4 text-ctp-text"
       >
         Lo que dicen nuestros clientes
       </h2>
@@ -33,7 +33,7 @@ const displayedTestimonials = computed(() => {
       <div
         v-for="testimonial in displayedTestimonials"
         :key="testimonial.id"
-        class="p-10 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30"
+        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30"
       >
         <div class="flex items-center gap-1 mb-3">
           <svg
