@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.0] - 2026-05-21
+
+### Changed
+- Navbar: Rewrote mobile menu as inline dropdown with Teleport + v-if instead of fixed bottom sheet overlay
+- Navbar: Added scroll lock (`useScrollLock`) and Escape key dismiss when mobile menu is open
+- Navbar: Removed `backdrop-blur-xl` and transparency (`bg-ctp-base/80`) in favor of solid `bg-ctp-base`
+- Layout: Added `overflow-x-clip` to root container to prevent horizontal overflow
+
+### Fixed
+- Navbar horizontal overflow caused by mobile menu positioning
+
 ## [0.5.0] - 2026-05-19
 
 ### Added
