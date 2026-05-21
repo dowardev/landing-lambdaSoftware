@@ -39,7 +39,7 @@ const scrollTo = (href: string) => {
           />
         </a>
 
-        <div class="hidden md:flex items-center gap-8">
+        <div class="hidden lg:flex items-center gap-8">
           <a
             v-for="link in navLinks"
             :key="link.id"
@@ -51,7 +51,7 @@ const scrollTo = (href: string) => {
           </a>
         </div>
 
-        <div class="hidden md:flex items-center gap-3">
+        <div class="hidden lg:flex items-center gap-3">
           <button
             @click="toggleTheme()"
             class="p-2 rounded-lg hover:bg-ctp-surface0 transition-colors"

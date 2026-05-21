@@ -2,15 +2,15 @@
 </script>
 
 <template>
-  <section id="nosotros" class="bg-ctp-mantle py-24 px-8">
-    <div class="text-center mb-16">
+  <section id="nosotros" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
+    <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
         Nosotros
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-6 mb-4"
+        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6 mb-4"
       >
         ¿Quiénes Somos?
       </h2>
@@ -20,10 +20,10 @@
     </div>
 
     <div
-      class="flex flex-col md:flex-row gap-12 items-start max-w-4xl mx-auto"
+      class="flex flex-col md:flex-row gap-8 md:gap-12 items-start max-w-6xl mx-auto"
     >
       <div
-        class="w-25 h-25 rounded-2xl bg-ctp-accent/10 flex items-center justify-center shrink-0"
+        class="w-20 h-20 md:w-25 md:h-25 rounded-2xl bg-ctp-accent/10 flex items-center justify-center shrink-0"
       >
         <svg
           class="w-12 h-12 text-ctp-accent"

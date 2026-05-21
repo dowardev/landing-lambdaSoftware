@@ -3,12 +3,12 @@ import { portfolio } from '@/data/landing'
 </script>
 
 <template>
-  <section id="portafolio" class="bg-ctp-mantle py-24 px-8">
-    <div class="text-center mb-16">
+  <section id="portafolio" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
+    <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent">
         Portafolio
       </span>
-      <h2 class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-6">
+      <h2         class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6">
         Proyectos que hablan por nosotros
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
@@ -20,7 +20,7 @@ import { portfolio } from '@/data/landing'
       <div
         v-for="item in portfolio"
         :key="item.id"
-        class="p-8 rounded-xl border border-ctp-surface0 bg-ctp-crust hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-crust hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
       >
         <div class="flex items-start gap-4 mb-4">
           <div class="w-10 h-10 rounded-lg bg-ctp-accent/10 flex items-center justify-center shrink-0">

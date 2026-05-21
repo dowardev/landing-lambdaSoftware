@@ -19,15 +19,15 @@ function submit() {
 </script>
 
 <template>
-  <section id="contacto" class="bg-ctp-mantle py-24 px-8">
-    <div class="text-center mb-16">
+  <section id="contacto" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
+    <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
         Contacto
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-6 mb-4"
+        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6 mb-4"
       >
         Hablemos de tu Proyecto
       </h2>
@@ -36,9 +36,9 @@ function submit() {
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
       <div
-        class="p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
+        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
       >
         <div
           class="w-14 h-14 rounded-full bg-ctp-accent/10 flex items-center justify-center mx-auto mb-5"
@@ -74,7 +74,7 @@ function submit() {
       </div>
 
       <div
-        class="p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
+        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
       >
         <div
           class="w-14 h-14 rounded-full bg-ctp-accent/10 flex items-center justify-center mx-auto mb-5"
@@ -106,7 +106,7 @@ function submit() {
       </div>
 
       <div
-        class="p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
+        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
       >
         <div
           class="w-14 h-14 rounded-full bg-ctp-accent/10 flex items-center justify-center mx-auto mb-5"
