@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
 import { testimonials } from '@/data/landing'
+import { ref, computed } from 'vue'
 
 const showAll = ref(false)
 
@@ -10,20 +10,20 @@ const displayedTestimonials = computed(() => {
 </script>
 
 <template>
-  <section id="testimonios" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
-    <div class="text-center mb-8 sm:mb-12 md:mb-16">
+  <section id="testimonios" class="bg-ctp-mantle py-24 px-8">
+    <div class="text-center mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
-        {{ $t('sections.testimonios.badge') }}
+        Testimonios
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-4 text-ctp-text"
+        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-4 text-ctp-text"
       >
-        {{ $t('sections.testimonios.title') }}
+        Lo que dicen nuestros clientes
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
-        {{ $t('sections.testimonios.subtitle') }}
+        Estos son algunos comentarios de clientes con los que hemos trabajado en diferentes proyectos.
       </p>
     </div>
 
@@ -33,7 +33,7 @@ const displayedTestimonials = computed(() => {
       <div
         v-for="testimonial in displayedTestimonials"
         :key="testimonial.id"
-        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30"
+        class="p-10 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30"
       >
         <div class="flex items-center gap-1 mb-3">
           <svg
@@ -67,7 +67,7 @@ const displayedTestimonials = computed(() => {
               d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"
             />
           </svg>
-          {{ $t('testimonials.' + testimonial.id + '.quote') }}
+          {{ testimonial.quote }}
         </blockquote>
 
         <div class="flex flex-col gap-1">
@@ -78,9 +78,9 @@ const displayedTestimonials = computed(() => {
             rel="noopener"
             class="text-ctp-text font-semibold underline decoration-dotted decoration-ctp-accent/50 hover:text-ctp-accent hover:decoration-solid transition-colors cursor-pointer"
           >
-            <span>{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
+            <span>{{ testimonial.client }}</span>
           </a>
-          <span v-else class="text-ctp-text font-semibold">{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
+          <span v-else class="text-ctp-text font-semibold">{{ testimonial.client }}</span>
           <span v-if="testimonial.url" class="flex items-center gap-1 text-ctp-green text-sm">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -94,7 +94,7 @@ const displayedTestimonials = computed(() => {
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
-            {{ $t('testimonials.cliente_verificado') }} {{ testimonial.source === 'upwork' ? 'Upwork' : 'Workana' }}
+            Cliente verificado via {{ testimonial.source === 'upwork' ? 'Upwork' : 'Workana' }}
           </span>
           <span v-else class="flex items-center gap-1 text-ctp-green text-sm">
             <svg
@@ -109,7 +109,7 @@ const displayedTestimonials = computed(() => {
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
-            {{ $t('testimonials.verificado') }}
+            Verificado
           </span>
         </div>
       </div>
@@ -121,14 +121,14 @@ const displayedTestimonials = computed(() => {
         @click="showAll = true"
         class="px-6 py-3 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-colors"
       >
-        {{ $t('testimonials.ver_todos') }}
+        Ver todos los testimonios
       </button>
       <button
         v-else
         @click="showAll = false"
         class="px-6 py-3 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-colors"
       >
-        {{ $t('testimonials.ver_menos') }}
+        Ver menos
       </button>
     </div>
   </section>
