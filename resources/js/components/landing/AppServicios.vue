@@ -3,20 +3,20 @@ import { services } from '@/data/landing'
 </script>
 
 <template>
-  <section id="servicios" class="bg-ctp-base py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
-    <div class="text-center mb-8 sm:mb-12 md:mb-16">
+  <section id="servicios" class="bg-ctp-base py-24 px-8">
+    <div class="text-center mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
-        {{ $t('sections.servicios.badge') }}
+        Servicios
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6"
+        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-6"
       >
-        {{ $t('sections.servicios.title') }}
+        Soluciones Digitales a la Medida
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
-        {{ $t('sections.servicios.subtitle') }}
+        Transformamos tus ideas en productos digitales funcionales y de alto rendimiento.
       </p>
     </div>
 
@@ -24,7 +24,7 @@ import { services } from '@/data/landing'
       <div
         v-for="service in services"
         :key="service.id"
-        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+        class="p-10 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
       >
         <div
           class="w-13 h-13 rounded-lg bg-ctp-accent/10 flex items-center justify-center mb-6"
@@ -63,9 +63,9 @@ import { services } from '@/data/landing'
         <h3
           class="font-[family-name:var(--font-heading)] text-xl font-semibold mb-3"
         >
-          {{ $t('services.' + service.id + '.title') }}
+          {{ service.title }}
         </h3>
-        <p class="text-ctp-subtext1 mb-5 leading-relaxed">{{ $t('services.' + service.id + '.description') }}</p>
+        <p class="text-ctp-subtext1 mb-5 leading-relaxed">{{ service.description }}</p>
         <ul class="space-y-2">
           <li
             v-for="(bullet, index) in service.bullets"
@@ -75,7 +75,7 @@ import { services } from '@/data/landing'
             <span
               class="before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-ctp-accent before:inline-block before:mr-2"
             ></span>
-            {{ $t('services.' + service.id + '.bullet.' + index) }}
+            {{ bullet }}
           </li>
         </ul>
       </div>

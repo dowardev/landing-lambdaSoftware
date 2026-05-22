@@ -238,11 +238,11 @@ export const technologies: Technology[] = [
 export const whatsappUrl = 'https://wa.me/526271731893?text=Hola%2C%20nos%20interesa%20tu%20servicio'
 
 export const navLinks: NavLink[] = [
-  { id: 'hero', href: '#hero' },
-  { id: 'servicios', href: '#servicios' },
-  { id: 'nosotros', href: '#nosotros' },
-  { id: 'proceso', href: '#proceso' },
-  { id: 'portafolio', href: '#portafolio' },
-  { id: 'stack', href: '#stack' },
-  { id: 'contacto', href: '#contacto' },
+  { id: 'hero', label: 'Inicio', href: '#hero' },
+  { id: 'servicios', label: 'Servicios', href: '#servicios' },
+  { id: 'nosotros', label: 'Nosotros', href: '#nosotros' },
+  { id: 'proceso', label: 'Proceso', href: '#proceso' },
+  { id: 'portafolio', label: 'Portafolio', href: '#portafolio' },
+  { id: 'stack', label: 'Stack', href: '#stack' },
+  { id: 'contacto', label: 'Contacto', href: '#contacto' },
 ]
