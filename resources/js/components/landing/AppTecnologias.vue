@@ -3,25 +3,25 @@ import { technologies } from '@/data/landing'
 </script>
 
 <template>
-  <section id="stack" class="bg-ctp-base py-24 px-8">
-    <div class="text-center mb-16">
+  <section id="stack" class="bg-ctp-base py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
+    <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
-        Stack
+        {{ $t('sections.stack.badge') }}
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-6 mb-4"
+        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6 mb-4"
       >
-        Tecnologías
+        {{ $t('sections.stack.title') }}
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mx-auto">
-        Herramientas y tecnologías que usamos para crear soluciones robustas.
+        {{ $t('sections.stack.subtitle') }}
       </p>
     </div>
 
     <div
-      class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 max-w-5xl mx-auto"
+      class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 max-w-6xl mx-auto"
     >
       <div
         v-for="tech in technologies"
@@ -34,7 +34,7 @@ import { technologies } from '@/data/landing'
         >
           <path :d="tech.svgPath" />
         </svg>
-        <span class="text-ctp-subtext1 text-xs text-center">{{ tech.name }}</span>
+        <span class="text-ctp-subtext1 text-xs text-center">{{ $t('tech.' + tech.id + '.name') }}</span>
       </div>
     </div>
   </section>

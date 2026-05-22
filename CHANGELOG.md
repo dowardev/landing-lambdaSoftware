@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.0] - 2026-05-21
+
+### Changed
+- Reduce vertical padding on all sections (`py-24` → `py-12 sm:py-16 md:py-20 lg:py-24`) for better mobile landscape support
+- Reduce section header margin (`mb-16` → `mb-8 sm:mb-12 md:mb-16`)
+- Move navbar desktop links breakpoint from `md` to `lg` to prevent overflow on landscape phones
+- Change hero min-height breakpoint from `md` to `lg` and reduce `md:py-32` to `md:py-16 lg:py-32`
+- Widen hero max-width from `max-w-3xl` to `max-w-5xl` for ultra-wide screens
+- Widen Nosotros max-width from `max-w-4xl` to `max-w-6xl` for ultra-wide screens
+- Widen Tecnologías max-width from `max-w-5xl` to `max-w-6xl` so `xl:grid-cols-5` activates correctly
+
+### Fixed
+- Hero section forcing full viewport height on landscape tablets/phones
+- Navbar links overflowing and being clipped on landscape mobile devices (844-846px wide)
+- `xl:grid-cols-5` grid never activating in Tecnologías due to container being narrower than `xl` breakpoint
+
 ## [0.6.0] - 2026-05-21
 
 ### Changed
