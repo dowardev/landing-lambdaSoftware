@@ -2,28 +2,28 @@
 </script>
 
 <template>
-  <section id="nosotros" class="bg-ctp-mantle py-24 px-8">
-    <div class="text-center mb-16">
+  <section id="nosotros" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
+    <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
-        Nosotros
+        {{ $t('sections.nosotros.badge') }}
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-6 mb-4"
+        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6 mb-4"
       >
-        ¿Quiénes Somos?
+        {{ $t('sections.nosotros.title') }}
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mx-auto">
-        Creamos soluciones digitales que impulsan el crecimiento de tu negocio.
+        {{ $t('sections.nosotros.subtitle') }}
       </p>
     </div>
 
     <div
-      class="flex flex-col md:flex-row gap-12 items-start max-w-4xl mx-auto"
+      class="flex flex-col md:flex-row gap-8 md:gap-12 items-start max-w-6xl mx-auto"
     >
       <div
-        class="w-25 h-25 rounded-2xl bg-ctp-accent/10 flex items-center justify-center shrink-0"
+        class="w-20 h-20 md:w-25 md:h-25 rounded-2xl bg-ctp-accent/10 flex items-center justify-center shrink-0"
       >
         <svg
           class="w-12 h-12 text-ctp-accent"
@@ -43,13 +43,13 @@
 
       <div class="text-ctp-subtext1 space-y-5 text-center md:text-left">
         <p class="leading-loose">
-          Somos una agencia de desarrollo web y móvil enfocada en crear software a la medida. Creemos que cada proyecto es único, por eso no usamos soluciones genéricas: construimos exactamente lo que tu negocio necesita.
+          {{ $t('nosotros.p1') }}
         </p>
         <p class="leading-loose">
-          Nuestro enfoque combina tecnología moderna con un proceso claro y transparente. Desde la primera reunión hasta el lanzamiento, trabajas con nosotros directamente — sin intermediarios ni capas de gestión.
+          {{ $t('nosotros.p2') }}
         </p>
         <p class="leading-loose">
-          Nos especializamos en Vue.js, Ionic, Electron y Laravel, tecnologías que nos permiten crear desde sitios web responsivos hasta aplicaciones móviles y de escritorio con una experiencia de usuario consistente.
+          {{ $t('nosotros.p3') }}
         </p>
       </div>
     </div>
