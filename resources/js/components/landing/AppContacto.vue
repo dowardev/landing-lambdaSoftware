@@ -19,26 +19,26 @@ function submit() {
 </script>
 
 <template>
-  <section id="contacto" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
-    <div class="text-center mb-8 sm:mb-12 md:mb-16">
+  <section id="contacto" class="bg-ctp-mantle py-24 px-8">
+    <div class="text-center mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
-        {{ $t('sections.contacto.badge') }}
+        Contacto
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6 mb-4"
+        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-6 mb-4"
       >
-        {{ $t('sections.contacto.title') }}
+        Hablemos de tu Proyecto
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mx-auto">
-        {{ $t('sections.contacto.subtitle') }}
+        Elige el canal que te sea más cómodo.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
       <div
-        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
+        class="p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
       >
         <div
           class="w-14 h-14 rounded-full bg-ctp-accent/10 flex items-center justify-center mx-auto mb-5"
@@ -59,22 +59,22 @@ function submit() {
           </svg>
         </div>
         <h3 class="font-[family-name:var(--font-heading)] text-xl font-semibold mb-2">
-          {{ $t('contacto.agendar_cita') }}
+          Agendar cita
         </h3>
         <p class="text-ctp-subtext0 text-sm mb-6 leading-relaxed">
-          {{ $t('contacto.agendar_desc') }}
+          Reserva un espacio en nuestro calendario.
         </p>
         <a
           href="https://cloud.disroot.org/apps/calendar/appointment/t5bGmzAt9MX7"
           target="_blank"
           class="inline-block mt-4 px-6 py-2.5 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-all"
         >
-          {{ $t('contacto.agendar_btn') }}
+          Agendar
         </a>
       </div>
 
       <div
-        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
+        class="p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
       >
         <div
           class="w-14 h-14 rounded-full bg-ctp-accent/10 flex items-center justify-center mx-auto mb-5"
@@ -91,22 +91,22 @@ function submit() {
           </svg>
         </div>
         <h3 class="font-[family-name:var(--font-heading)] text-xl font-semibold mb-2">
-          {{ $t('contacto.whatsapp') }}
+          WhatsApp
         </h3>
         <p class="text-ctp-subtext0 text-sm mb-6 leading-relaxed">
-          {{ $t('contacto.whatsapp_desc') }}
+          Escríbenos y cuéntanos tu proyecto.
         </p>
         <a
           :href="whatsappUrl"
           target="_blank"
           class="inline-block mt-4 px-6 py-2.5 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-all"
         >
-          {{ $t('contacto.whatsapp_btn') }}
+          WhatsApp
         </a>
       </div>
 
       <div
-        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
+        class="p-8 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 text-center"
       >
         <div
           class="w-14 h-14 rounded-full bg-ctp-accent/10 flex items-center justify-center mx-auto mb-5"
@@ -127,42 +127,42 @@ function submit() {
           </svg>
         </div>
         <h3 class="font-[family-name:var(--font-heading)] text-xl font-semibold mb-2">
-          {{ $t('contacto.formulario') }}
+          Formulario
         </h3>
         <p class="text-ctp-subtext0 text-sm mb-6 leading-relaxed">
-          {{ $t('contacto.formulario_desc') }}
+          Cuéntanos sobre tu proyecto y te responderemos en menos de 24 horas.
         </p>
         <form class="text-left mt-4 space-y-4" @submit.prevent="submit">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label for="contact-name" class="sr-only">{{ $t('contacto.nombre') }}</label>
+              <label for="contact-name" class="sr-only">Nombre</label>
               <input
                 id="contact-name"
                 v-model="form.name"
                 type="text"
-                :placeholder="$t('contacto.nombre')"
+                placeholder="Nombre"
                 class="w-full bg-transparent border-b border-ctp-surface2 text-ctp-text focus:border-ctp-accent outline-none py-3.5 transition-all"
                 required
               >
             </div>
             <div>
-              <label for="contact-email" class="sr-only">{{ $t('contacto.email') }}</label>
+              <label for="contact-email" class="sr-only">Email</label>
               <input
                 id="contact-email"
                 v-model="form.email"
                 type="email"
-                :placeholder="$t('contacto.email')"
+                placeholder="Email"
                 class="w-full bg-transparent border-b border-ctp-surface2 text-ctp-text focus:border-ctp-accent outline-none py-3.5 transition-all"
                 required
               >
             </div>
           </div>
           <div>
-            <label for="contact-message" class="sr-only">{{ $t('contacto.mensaje') }}</label>
+            <label for="contact-message" class="sr-only">Mensaje</label>
             <textarea
               id="contact-message"
               v-model="form.message"
-              :placeholder="$t('contacto.mensaje')"
+              placeholder="Mensaje"
               rows="3"
               class="w-full bg-transparent border-b border-ctp-surface2 text-ctp-text focus:border-ctp-accent outline-none py-3.5 transition-all resize-none"
               required
@@ -173,10 +173,10 @@ function submit() {
             class="w-full flex items-center justify-center px-6 py-3.5 rounded-lg bg-ctp-accent text-white hover:bg-ctp-accent-hover transition-all disabled:opacity-50"
             :disabled="form.processing"
           >
-            {{ $t('contacto.enviar') }}
+            Enviar mensaje
           </button>
           <p v-if="form.recentlySuccessful" class="text-ctp-green text-sm text-center">
-            {{ $t('contacto.exito') }}
+            Mensaje enviado correctamente. Nos pondremos en contacto pronto.
           </p>
         </form>
       </div>
