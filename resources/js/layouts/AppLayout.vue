@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import AppFooter from '@/components/landing/AppFooter.vue'
 import AppNavbar from '@/components/landing/AppNavbar.vue'
+import AppFooter from '@/components/landing/AppFooter.vue'
 
 defineProps<{
   title?: string
