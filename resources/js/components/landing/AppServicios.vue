@@ -8,15 +8,15 @@ import { services } from '@/data/landing'
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
-        Servicios
+        {{ $t('sections.servicios.badge') }}
       </span>
       <h2
         class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6"
       >
-        Soluciones Digitales a la Medida
+        {{ $t('sections.servicios.title') }}
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
-        Transformamos tus ideas en productos digitales funcionales y de alto rendimiento.
+        {{ $t('sections.servicios.subtitle') }}
       </p>
     </div>
 
@@ -63,9 +63,9 @@ import { services } from '@/data/landing'
         <h3
           class="font-[family-name:var(--font-heading)] text-xl font-semibold mb-3"
         >
-          {{ service.title }}
+          {{ $t('services.' + service.id + '.title') }}
         </h3>
-        <p class="text-ctp-subtext1 mb-5 leading-relaxed">{{ service.description }}</p>
+        <p class="text-ctp-subtext1 mb-5 leading-relaxed">{{ $t('services.' + service.id + '.description') }}</p>
         <ul class="space-y-2">
           <li
             v-for="(bullet, index) in service.bullets"
@@ -75,7 +75,7 @@ import { services } from '@/data/landing'
             <span
               class="before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-ctp-accent before:inline-block before:mr-2"
             ></span>
-            {{ bullet }}
+            {{ $t('services.' + service.id + '.bullet.' + index) }}
           </li>
         </ul>
       </div>

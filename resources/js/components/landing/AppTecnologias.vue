@@ -8,15 +8,15 @@ import { technologies } from '@/data/landing'
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
-        Stack
+        {{ $t('sections.stack.badge') }}
       </span>
       <h2
         class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6 mb-4"
       >
-        Tecnologías
+        {{ $t('sections.stack.title') }}
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mx-auto">
-        Herramientas y tecnologías que usamos para crear soluciones robustas.
+        {{ $t('sections.stack.subtitle') }}
       </p>
     </div>
 
@@ -34,7 +34,7 @@ import { technologies } from '@/data/landing'
         >
           <path :d="tech.svgPath" />
         </svg>
-        <span class="text-ctp-subtext1 text-xs text-center">{{ tech.name }}</span>
+        <span class="text-ctp-subtext1 text-xs text-center">{{ $t('tech.' + tech.id + '.name') }}</span>
       </div>
     </div>
   </section>

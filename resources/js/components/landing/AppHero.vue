@@ -2,6 +2,7 @@
 const scrollTo = (href: string) => {
   const id = href.replace('#', '')
   const el = document.getElementById(id)
+
   if (el) {
     el.scrollIntoView({ behavior: 'smooth' })
   }
@@ -16,16 +17,16 @@ const scrollTo = (href: string) => {
     <div class="max-w-5xl text-center relative z-10">
       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ctp-surface0 bg-ctp-base/50 mb-4 sm:mb-8">
         <span class="text-ctp-accent font-semibold">λ</span>
-        <span class="text-ctp-subtext0 text-sm">Lambda Software</span>
+        <span class="text-ctp-subtext0 text-sm">{{ $t('hero.badge') }}</span>
       </div>
 
       <h1 class="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 sm:mb-6 text-ctp-text">
-        Creamos el software que<br />
-        <span class="text-ctp-accent">tu negocio necesita</span>
+        {{ $t('hero.title') }}<br />
+        <span class="text-ctp-accent">{{ $t('hero.title_accent') }}</span>
       </h1>
 
       <p class="text-base sm:text-lg md:text-xl text-ctp-subtext1 max-w-2xl mx-auto mb-6 sm:mb-10">
-        Somos una agencia de desarrollo de software especializada en crear soluciones digitales que impulsan el crecimiento de tu negocio.
+        {{ $t('hero.subtitle') }}
       </p>
 
       <div class="flex flex-wrap justify-center gap-4">
@@ -34,14 +35,14 @@ const scrollTo = (href: string) => {
           class="bg-ctp-accent text-white rounded-lg px-7 py-3.5 hover:-translate-y-0.5 hover:shadow-lg shadow-ctp-accent/30 transition-all"
           @click.prevent="scrollTo('#contacto')"
         >
-          Contáctanos
+          {{ $t('hero.cta_primary') }}
         </a>
         <a
           href="#portafolio"
           class="border border-ctp-surface2 text-ctp-text hover:border-ctp-accent hover:text-ctp-accent rounded-lg px-7 py-3.5 transition-all"
           @click.prevent="scrollTo('#portafolio')"
         >
-          Ver portafolio
+          {{ $t('hero.cta_secondary') }}
         </a>
       </div>
     </div>
