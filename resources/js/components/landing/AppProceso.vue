@@ -6,13 +6,13 @@ import { processSteps } from '@/data/landing'
   <section id="proceso" class="bg-ctp-base py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent">
-        Proceso
+        {{ $t('sections.proceso.badge') }}
       </span>
       <h2         class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6">
-        ¿Cómo trabajamos?
+        {{ $t('sections.proceso.title') }}
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
-        Un metodología probada que garantiza resultados óptimos en cada proyecto.
+        {{ $t('sections.proceso.subtitle') }}
       </p>
     </div>
 
@@ -42,10 +42,10 @@ import { processSteps } from '@/data/landing'
         <div v-if="index < processSteps.length - 1" class="hidden lg:block absolute top-7 left-[calc(50%+1.75rem)] right-[calc(-50%-1.75rem)] h-0.5 bg-ctp-surface1" />
 
         <h3 class="font-[family-name:var(--font-heading)] font-semibold text-lg mb-2">
-          {{ step.title }}
+          {{ $t('process.' + step.id + '.title') }}
         </h3>
         <p class="text-ctp-subtext0 text-sm leading-relaxed">
-          {{ step.description }}
+          {{ $t('process.' + step.id + '.description') }}
         </p>
       </div>
     </div>

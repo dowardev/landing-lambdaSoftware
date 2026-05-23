@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { testimonials } from '@/data/landing'
 import { ref, computed } from 'vue'
+import { testimonials } from '@/data/landing'
 
 const showAll = ref(false)
 
@@ -15,15 +15,15 @@ const displayedTestimonials = computed(() => {
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
-        Testimonios
+        {{ $t('sections.testimonios.badge') }}
       </span>
       <h2
         class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-4 text-ctp-text"
       >
-        Lo que dicen nuestros clientes
+        {{ $t('sections.testimonios.title') }}
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
-        Estos son algunos comentarios de clientes con los que hemos trabajado en diferentes proyectos.
+        {{ $t('sections.testimonios.subtitle') }}
       </p>
     </div>
 
@@ -67,7 +67,7 @@ const displayedTestimonials = computed(() => {
               d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"
             />
           </svg>
-          {{ testimonial.quote }}
+          {{ $t('testimonials.' + testimonial.id + '.quote') }}
         </blockquote>
 
         <div class="flex flex-col gap-1">
@@ -78,9 +78,9 @@ const displayedTestimonials = computed(() => {
             rel="noopener"
             class="text-ctp-text font-semibold underline decoration-dotted decoration-ctp-accent/50 hover:text-ctp-accent hover:decoration-solid transition-colors cursor-pointer"
           >
-            <span>{{ testimonial.client }}</span>
+            <span>{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
           </a>
-          <span v-else class="text-ctp-text font-semibold">{{ testimonial.client }}</span>
+          <span v-else class="text-ctp-text font-semibold">{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
           <span v-if="testimonial.url" class="flex items-center gap-1 text-ctp-green text-sm">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -94,7 +94,7 @@ const displayedTestimonials = computed(() => {
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
-            Cliente verificado via {{ testimonial.source === 'upwork' ? 'Upwork' : 'Workana' }}
+            {{ $t('testimonials.cliente_verificado') }} {{ testimonial.source === 'upwork' ? 'Upwork' : 'Workana' }}
           </span>
           <span v-else class="flex items-center gap-1 text-ctp-green text-sm">
             <svg
@@ -109,7 +109,7 @@ const displayedTestimonials = computed(() => {
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
-            Verificado
+            {{ $t('testimonials.verificado') }}
           </span>
         </div>
       </div>
@@ -121,14 +121,14 @@ const displayedTestimonials = computed(() => {
         @click="showAll = true"
         class="px-6 py-3 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-colors"
       >
-        Ver todos los testimonios
+        {{ $t('testimonials.ver_todos') }}
       </button>
       <button
         v-else
         @click="showAll = false"
         class="px-6 py-3 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-colors"
       >
-        Ver menos
+        {{ $t('testimonials.ver_menos') }}
       </button>
     </div>
   </section>

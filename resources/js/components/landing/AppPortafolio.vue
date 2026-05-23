@@ -6,13 +6,13 @@ import { portfolio } from '@/data/landing'
   <section id="portafolio" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent">
-        Portafolio
+        {{ $t('sections.portafolio.badge') }}
       </span>
       <h2         class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6">
-        Proyectos que hablan por nosotros
+        {{ $t('sections.portafolio.title') }}
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
-        Cada proyecto refleja nuestro compromiso con la calidad y los resultados.
+        {{ $t('sections.portafolio.subtitle') }}
       </p>
     </div>
 
@@ -30,16 +30,16 @@ import { portfolio } from '@/data/landing'
           </div>
           <div class="flex flex-col">
             <span class="text-ctp-subtext0 text-xs uppercase tracking-wider">
-              {{ item.client }}
+              {{ $t('portfolio.' + item.id + '.client') }}
             </span>
             <h3 class="font-[family-name:var(--font-heading)] font-semibold text-lg">
-              {{ item.title }}
+              {{ $t('portfolio.' + item.id + '.title') }}
             </h3>
           </div>
         </div>
 
         <p class="text-ctp-subtext1 text-sm mb-5 leading-relaxed">
-          {{ item.description }}
+          {{ $t('portfolio.' + item.id + '.description') }}
         </p>
 
         <div class="flex flex-wrap gap-2 mb-4">
@@ -56,7 +56,7 @@ import { portfolio } from '@/data/landing'
           <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          {{ item.result }}
+          {{ $t('portfolio.' + item.id + '.result') }}
         </div>
 
         <a
@@ -66,7 +66,7 @@ import { portfolio } from '@/data/landing'
           rel="noopener noreferrer"
           class="text-ctp-accent text-sm hover:underline"
         >
-          Ver proyecto →
+          {{ $t('portfolio.ver_proyecto') }}
         </a>
       </div>
     </div>

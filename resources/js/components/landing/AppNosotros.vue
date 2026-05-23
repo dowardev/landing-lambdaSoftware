@@ -7,15 +7,15 @@
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
       >
-        Nosotros
+        {{ $t('sections.nosotros.badge') }}
       </span>
       <h2
         class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6 mb-4"
       >
-        ¿Quiénes Somos?
+        {{ $t('sections.nosotros.title') }}
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mx-auto">
-        Creamos soluciones digitales que impulsan el crecimiento de tu negocio.
+        {{ $t('sections.nosotros.subtitle') }}
       </p>
     </div>
 
@@ -43,13 +43,13 @@
 
       <div class="text-ctp-subtext1 space-y-5 text-center md:text-left">
         <p class="leading-loose">
-          Somos una agencia de desarrollo web y móvil enfocada en crear software a la medida. Creemos que cada proyecto es único, por eso no usamos soluciones genéricas: construimos exactamente lo que tu negocio necesita.
+          {{ $t('nosotros.p1') }}
         </p>
         <p class="leading-loose">
-          Nuestro enfoque combina tecnología moderna con un proceso claro y transparente. Desde la primera reunión hasta el lanzamiento, trabajas con nosotros directamente — sin intermediarios ni capas de gestión.
+          {{ $t('nosotros.p2') }}
         </p>
         <p class="leading-loose">
-          Nos especializamos en Vue.js, Ionic, Electron y Laravel, tecnologías que nos permiten crear desde sitios web responsivos hasta aplicaciones móviles y de escritorio con una experiencia de usuario consistente.
+          {{ $t('nosotros.p3') }}
         </p>
       </div>
     </div>
