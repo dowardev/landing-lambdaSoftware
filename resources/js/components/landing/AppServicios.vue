@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { services } from '@/data/landing'
+
+const accentMap: Record<string, string> = {
+  web: 'ctp-accent',
+  mobile: 'ctp-flamingo',
+}
 </script>
 
 <template>
-  <section id="servicios" class="bg-ctp-base py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
+  <section id="servicios" class="bg-ctp-base py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
@@ -24,10 +29,12 @@ import { services } from '@/data/landing'
       <div
         v-for="service in services"
         :key="service.id"
-        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-surface0/30 hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-base hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 active:scale-[0.98] active:translate-y-0"
+        :style="{ borderTopColor: `var(--${accentMap[service.icon] || 'ctp-accent'})`, borderTopWidth: '3px' }"
       >
         <div
-          class="w-13 h-13 rounded-lg bg-ctp-accent/10 flex items-center justify-center mb-6"
+          class="w-13 h-13 rounded-lg flex items-center justify-center mb-6"
+          :class="service.icon === 'mobile' ? 'bg-ctp-flamingo/10' : 'bg-ctp-accent/10'"
         >
           <svg
             v-if="service.icon === 'web'"
@@ -46,7 +53,7 @@ import { services } from '@/data/landing'
           </svg>
           <svg
             v-else-if="service.icon === 'mobile'"
-            class="w-6 h-6 text-ctp-accent"
+            class="w-6 h-6 text-ctp-flamingo"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"

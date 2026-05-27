@@ -3,7 +3,7 @@ import { technologies } from '@/data/landing'
 </script>
 
 <template>
-  <section id="stack" class="bg-ctp-base py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
+  <section id="stack" class="bg-ctp-base py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
@@ -26,15 +26,15 @@ import { technologies } from '@/data/landing'
       <div
         v-for="tech in technologies"
         :key="tech.id"
-        class="flex flex-col items-center gap-2 p-6 rounded-lg border border-ctp-surface0 bg-ctp-surface0/30 hover:border-ctp-accent hover:bg-ctp-accent/10 transition-all duration-300"
+        class="flex flex-col items-center gap-3 p-6 rounded-lg border border-ctp-surface0 bg-ctp-surface0/30 hover:border-ctp-accent hover:bg-ctp-accent/10 transition-all duration-300"
       >
         <svg
           viewBox="0 0 24 24"
-          class="w-6 h-6 fill-ctp-accent"
+          class="w-10 h-10 fill-ctp-accent"
         >
           <path :d="tech.svgPath" />
         </svg>
-        <span class="text-ctp-subtext1 text-xs text-center">{{ $t('tech.' + tech.id + '.name') }}</span>
+        <span class="text-ctp-subtext1 text-sm text-center font-medium">{{ $t('tech.' + tech.id + '.name') }}</span>
       </div>
     </div>
   </section>

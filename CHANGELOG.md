@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.0] - 2026-05-27
+
+### Added
+- Client-side form validation with i18n error messages for contact form (name, email, message)
+- History URL updates via scroll spy in navbar
+- Theme transition using View Transitions API (`toggleThemeWithTransition`)
+- CSS color variables: `--ctp-flamingo`, `--ctp-blue`, `--ctp-teal` (light + dark)
+
+### Changed
+- Floating labels: moved from Tailwind arbitrary variants (`peer-[:not(:placeholder-shown)]`) to scoped CSS for reliable rendering
+- `useScrollTo` composable: migrated to named parameters pattern per project convention
+- `useScrollY` composable: moved `scrollY` ref inside function scope + `shallowRef` to avoid singleton state
+- Navbar logo: replaced SVG image with inline λ symbol + "Lambda Software" text
+- Navbar desktop nav active indicator: `border-b-2` → `underline underline-offset-4 decoration-2`
+- Navbar desktop nav gaps reduced (`gap-8` → `gap-4`) and right items gap reduced (`gap-3` → `gap-2`)
+- Navbar mobile menu: theme button now uses icon only (no label), `AppLocaleSelector` moved inside
+- NavLinks: removed `hero`, `proceso`, `stack` entries (not used as top-level nav items)
+- Hero section: `lg:min-h` → `min-h` with `dvh` fallback for mobile browser address bar
+- AppServicios `accentMap`: changed `mobile` from `ctp-mauve` to `ctp-flamingo` (matches icon background)
+- AppServicios mobile icon color: changed from `text-ctp-accent` to `text-ctp-flamingo`
+- AppProceso connector gradient: changed `to-ctp-mauve` → `to-ctp-flamingo`
+- Contacto cards: removed `truncate` from description texts to prevent layout clipping
+- `toggleTheme` → `toggleThemeWithTransition` in all navbar toggle buttons
+- Navbar CTA "Contáctanos" link removed from both desktop and mobile menus
+
+### Fixed
+- Floating label position not updating on filled inputs without focus
+- `useScrollY` shared mutable `ref` outside composable causing potential duplicate listeners
+- `useScrollTo` wrong indentation on closing brace
+- `AppLocaleSelector` import: removed trailing semicolon, added spacing around type import
+- `AppLayout` IntersectionObserver fallback early return: added blank line for readability
+
 ## [0.7.0] - 2026-05-21
 
 ### Changed

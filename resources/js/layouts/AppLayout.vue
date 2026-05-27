@@ -1,10 +1,35 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import AppFooter from '@/components/landing/AppFooter.vue'
 import AppNavbar from '@/components/landing/AppNavbar.vue'
 
 defineProps<{
   title?: string
 }>()
+
+onMounted(() => {
+  const revealElements = document.querySelectorAll('.reveal')
+
+  if (!('IntersectionObserver' in window)) {
+    revealElements.forEach((el) => el.classList.add('revealed'))
+
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed')
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    { threshold: 0.1 }
+  )
+
+  revealElements.forEach((el) => observer.observe(el))
+})
 </script>
 
 <template>

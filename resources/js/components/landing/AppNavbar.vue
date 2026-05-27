@@ -1,12 +1,60 @@
 <script setup lang="ts">
 import { useScrollLock, onKeyStroke } from '@vueuse/core'
-import { ref, watch } from 'vue'
-import { isDark, toggleTheme } from '@/composables/useTheme'
+import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
+import { useScrollTo } from '@/composables/useScrollTo'
+import { useScrollY } from '@/composables/useScrollY'
+import { isDark, toggleThemeWithTransition } from '@/composables/useTheme'
 import { navLinks } from '@/data/landing'
 import AppLocaleSelector from './AppLocaleSelector.vue'
 
 const isMobileMenuOpen = ref(false)
 const isScrollLocked = useScrollLock(document.body, false)
+
+const { scrollTo } = useScrollTo()
+const { scrollY } = useScrollY()
+
+const isScrolled = computed(() => scrollY.value > 10)
+
+const sectionIds = ['hero', 'servicios', 'nosotros', 'proceso', 'portafolio', 'testimonios', 'stack', 'contacto']
+const activeSection = ref('hero')
+
+let scrollSpyObserver: IntersectionObserver | null = null
+
+onMounted(() => {
+  scrollSpyObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          activeSection.value = entry.target.id
+
+          if (entry.target.id === 'hero') {
+            history.replaceState(null, '', location.pathname)
+          } else {
+            history.replaceState(null, '', '#' + entry.target.id)
+          }
+        }
+      })
+    },
+    { rootMargin: '-50% 0px -50% 0px' }
+  )
+  sectionIds.forEach((id) => {
+    const el = document.getElementById(id)
+
+    if (el) {
+      scrollSpyObserver?.observe(el)
+    }
+  })
+})
+
+onUnmounted(() => {
+  scrollSpyObserver?.disconnect()
+})
+
+function scrollToAndClose(href: string) {
+  scrollTo({ href, afterScroll: () => {
+    isMobileMenuOpen.value = false
+  }})
+}
 
 watch(isMobileMenuOpen, (open) => {
   isScrollLocked.value = open
@@ -17,46 +65,37 @@ onKeyStroke('Escape', () => {
     isMobileMenuOpen.value = false
   }
 })
-
-const scrollTo = (href: string) => {
-  const id = href.replace('#', '')
-  const el = document.getElementById(id)
-
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  isMobileMenuOpen.value = false
-}
 </script>
 
 <template>
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-ctp-base border-b border-ctp-surface0 overflow-x-clip max-w-[100vw]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <nav
+    class="fixed top-0 left-0 right-0 z-50 overflow-x-clip max-w-[100vw] transition-all duration-300"
+    :class="isScrolled ? 'bg-ctp-base/80 backdrop-blur-lg border-b border-ctp-surface0/50' : 'bg-ctp-base border-b border-ctp-surface0'"
+  >
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-14">
-        <a href="#hero" class="flex items-center" @click.prevent="scrollTo('#hero')">
-          <img
-            src="/lambda_soft_v1.svg"
-            alt="Lambda Software"
-            class="h-12 dark:invert dark:hue-rotate-180"
-          />
+        <a href="#hero" class="flex items-center gap-2 shrink-0" @click.prevent="scrollToAndClose('#hero')">
+          <span class="text-ctp-accent font-bold text-xl">λ</span>
+          <span class="font-[family-name:var(--font-heading)] font-semibold text-sm whitespace-nowrap">Lambda Software</span>
         </a>
 
-        <div class="hidden lg:flex items-center gap-8">
-          <a
-            v-for="link in navLinks"
-            :key="link.id"
-            :href="link.href"
-            class="text-ctp-text text-sm hover:text-ctp-accent transition-colors"
-            @click.prevent="scrollTo(link.href)"
-          >
-            {{ $t('nav.' + link.id) }}
-          </a>
-        </div>
+        <div class="hidden lg:flex items-center gap-4">
+        <a
+          v-for="link in navLinks"
+          :key="link.id"
+          :href="link.href"
+          class="text-sm transition-colors cursor-pointer"
+          :class="activeSection === link.id ? 'text-ctp-accent font-semibold underline underline-offset-4 decoration-2' : 'text-ctp-text hover:text-ctp-accent'"
+          @click.prevent="scrollTo({ href: link.href })"
+        >
+          {{ $t('nav.' + link.id) }}
+        </a>
 
-        <div class="hidden lg:flex items-center gap-3">
+      </div>
+
+        <div class="hidden lg:flex items-center gap-2">
           <button
-            @click="toggleTheme()"
+            @click="toggleThemeWithTransition()"
             class="p-2 rounded-lg hover:bg-ctp-surface0 transition-colors"
             :aria-label="$t('nav.cambiar_tema')"
           >
@@ -68,17 +107,10 @@ const scrollTo = (href: string) => {
             </svg>
           </button>
           <AppLocaleSelector />
-          <a
-            href="#contacto"
-            class="px-4 py-2 border border-ctp-accent text-ctp-accent rounded-lg hover:bg-ctp-accent/10 transition-colors text-sm"
-            @click.prevent="scrollTo('#contacto')"
-          >
-            {{ $t('nav.contactanos') }}
-          </a>
         </div>
 
         <button
-          class="md:hidden p-2 rounded-lg hover:bg-ctp-surface0 transition-colors"
+          class="lg:hidden p-2 rounded-lg hover:bg-ctp-surface0 transition-colors"
           @click="isMobileMenuOpen = !isMobileMenuOpen"
           :aria-expanded="isMobileMenuOpen"
           aria-label="Menu"
@@ -101,22 +133,22 @@ const scrollTo = (href: string) => {
       leave-from-class="opacity-100 translate-y-0"
       leave-to-class="opacity-0 -translate-y-4"
     >
-      <div v-if="isMobileMenuOpen" class="md:hidden border-t border-ctp-surface0 bg-ctp-crust">
-        <div class="max-w-7xl mx-auto px-4 py-6 space-y-4">
+      <div v-if="isMobileMenuOpen" class="lg:hidden border-t border-ctp-surface0 bg-ctp-crust">
+        <div class="max-w-5xl mx-auto px-4 py-6 space-y-4">
           <a
-            v-for="link in navLinks"
-            :key="link.id"
-            :href="link.href"
-            class="block text-ctp-text text-lg py-2 hover:text-ctp-accent transition-colors"
-            @click.prevent="scrollTo(link.href)"
-          >
-            {{ $t('nav.' + link.id) }}
-          </a>
-          <div class="flex items-center justify-between pt-4 border-t border-ctp-surface0">
-            <AppLocaleSelector />
+          v-for="link in navLinks"
+          :key="link.id"
+          :href="link.href"
+          class="block text-ctp-text text-lg py-2 hover:text-ctp-accent transition-colors"
+          @click.prevent="scrollToAndClose(link.href)"
+        >
+          {{ $t('nav.' + link.id) }}
+        </a>
+        <div class="flex items-center justify-center gap-3 pt-4 border-t border-ctp-surface1">
             <button
-              @click="toggleTheme()"
-              class="flex items-center gap-2 text-ctp-text hover:text-ctp-accent transition-colors"
+              @click="toggleThemeWithTransition()"
+              class="p-2 rounded-lg hover:bg-ctp-surface0 transition-colors"
+              :aria-label="$t('nav.cambiar_tema')"
             >
               <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -124,15 +156,8 @@ const scrollTo = (href: string) => {
               <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
               </svg>
-              {{ $t('nav.cambiar_tema') }}
             </button>
-            <a
-              href="#contacto"
-              class="px-4 py-2 border border-ctp-accent text-ctp-accent rounded-lg hover:bg-ctp-accent/10 transition-colors"
-              @click.prevent="scrollTo('#contacto')"
-            >
-              {{ $t('nav.contactanos') }}
-            </a>
+            <AppLocaleSelector />
           </div>
         </div>
       </div>

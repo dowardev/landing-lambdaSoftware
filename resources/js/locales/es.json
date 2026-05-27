@@ -8,9 +8,7 @@
   "nav.hero": "Inicio",
   "nav.servicios": "Servicios",
   "nav.nosotros": "Nosotros",
-  "nav.proceso": "Proceso",
   "nav.portafolio": "Portafolio",
-  "nav.stack": "Stack",
   "nav.contacto": "Contacto",
   "nav.contactanos": "Contáctanos",
   "nav.cambiar_tema": "Cambiar tema",
@@ -117,6 +115,10 @@
   "contacto.mensaje": "Mensaje",
   "contacto.enviar": "Enviar mensaje",
   "contacto.exito": "Mensaje enviado correctamente. Nos pondremos en contacto pronto.",
+  "contacto.error_envio": "Error al enviar. Intenta de nuevo.",
+  "contacto.validation_nombre": "Ingresa tu nombre",
+  "contacto.validation_email": "Ingresa un email válido",
+  "contacto.validation_mensaje": "Ingresa tu mensaje",
   "nosotros.p1": "Somos una agencia de desarrollo web y móvil enfocada en crear software a la medida. Creemos que cada proyecto es único, por eso no usamos soluciones genéricas: construimos exactamente lo que tu negocio necesita.",
   "nosotros.p2": "Nuestro enfoque combina tecnología moderna con un proceso claro y transparente. Desde la primera reunión hasta el lanzamiento, trabajas con nosotros directamente — sin intermediarios ni capas de gestión.",
   "nosotros.p3": "Nos especializamos en Vue.js, Ionic, Electron y Laravel, tecnologías que nos permiten crear desde sitios web responsivos hasta aplicaciones móviles y de escritorio con una experiencia de usuario consistente.",
@@ -133,5 +135,9 @@
   "social.mastodon": "Mastodon",
   "social.twitter": "X (Twitter)",
   "home.title": "Desarrollo de Software Personalizado | Lambda Software",
-  "home.meta_description": "Lambda Software - Desarrollo de software personalizado, aplicaciones web y móviles. Transformamos ideas en soluciones digitales innovadoras."
+  "home.meta_description": "Lambda Software - Desarrollo de software personalizado, aplicaciones web y móviles. Transformamos ideas en soluciones digitales innovadoras.",
+  "nav.proceso": "Proceso",
+  "nav.testimonios": "Testimonios",
+  "nav.stack": "Tecnologías",
+  "nosotros.tagline": "Transformamos ideas en código"
 }

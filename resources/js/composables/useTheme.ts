@@ -9,3 +9,15 @@ export const isDark = useDark({
 })
 
 export const toggleTheme = useToggle(isDark)
+
+export function toggleThemeWithTransition() {
+  if (!document.startViewTransition) {
+    toggleTheme()
+
+    return
+  }
+
+  document.startViewTransition(() => {
+    toggleTheme()
+  })
+}
