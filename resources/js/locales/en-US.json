@@ -8,9 +8,7 @@
   "nav.hero": "Home",
   "nav.servicios": "Services",
   "nav.nosotros": "About us",
-  "nav.proceso": "Process",
   "nav.portafolio": "Portfolio",
-  "nav.stack": "Stack",
   "nav.contacto": "Contact",
   "nav.contactanos": "Contact us",
   "nav.cambiar_tema": "Switch theme",
@@ -117,6 +115,10 @@
   "contacto.mensaje": "Message",
   "contacto.enviar": "Send message",
   "contacto.exito": "Message sent successfully. We'll be in touch soon.",
+  "contacto.error_envio": "Error sending. Please try again.",
+  "contacto.validation_nombre": "Enter your name",
+  "contacto.validation_email": "Enter a valid email",
+  "contacto.validation_mensaje": "Enter your message",
   "nosotros.p1": "We are a web and mobile development agency focused on building custom software. We believe every project is unique, so we don't use generic solutions: we build exactly what your business needs.",
   "nosotros.p2": "Our approach combines modern technology with a clear and transparent process. From the first meeting to launch, you work directly with us — no middlemen or management layers.",
   "nosotros.p3": "We specialize in Vue.js, Ionic, Electron and Laravel, technologies that allow us to build everything from responsive websites to mobile and desktop apps with a consistent user experience.",
@@ -133,5 +135,9 @@
   "social.mastodon": "Mastodon",
   "social.twitter": "X (Twitter)",
   "home.title": "Custom Software Development | Lambda Software",
-  "home.meta_description": "Lambda Software - Custom software development, web and mobile applications. We transform ideas into innovative digital solutions."
+  "home.meta_description": "Lambda Software - Custom software development, web and mobile applications. We transform ideas into innovative digital solutions.",
+  "nav.proceso": "Process",
+  "nav.testimonios": "Testimonials",
+  "nav.stack": "Tech Stack",
+  "nosotros.tagline": "We turn ideas into code"
 }

@@ -161,27 +161,6 @@ export const processSteps: ProcessStep[] = [
   },
 ]
 
-export const team = [
-  {
-    id: 1,
-    name: '[Nombre del teammate]',
-    role: 'Desarrollador Full Stack',
-    description: 'Especialista en Vue.js y Node.js con +5 años de experiencia en desarrollo web.',
-  },
-  {
-    id: 2,
-    name: '[Nombre del teammate]',
-    role: 'Desarrollador Móvil',
-    description: 'Experto en apps Android con Ionic y publicación en Google Play.',
-  },
-  {
-    id: 3,
-    name: '[Nombre del teammate]',
-    role: 'Diseñador UX/UI',
-    description: 'Diseño de interfaces centrado en el usuario y experiencia optimizada.',
-  },
-]
-
 export const technologies: Technology[] = [
   {
     id: 1,
@@ -238,11 +217,9 @@ export const technologies: Technology[] = [
 export const whatsappUrl = 'https://wa.me/526271731893?text=Hola%2C%20nos%20interesa%20tu%20servicio'
 
 export const navLinks: NavLink[] = [
-  { id: 'hero', href: '#hero' },
   { id: 'servicios', href: '#servicios' },
   { id: 'nosotros', href: '#nosotros' },
-  { id: 'proceso', href: '#proceso' },
   { id: 'portafolio', href: '#portafolio' },
-  { id: 'stack', href: '#stack' },
+  { id: 'testimonios', href: '#testimonios' },
   { id: 'contacto', href: '#contacto' },
 ]

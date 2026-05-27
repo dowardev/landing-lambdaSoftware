@@ -3,7 +3,7 @@ import { portfolio } from '@/data/landing'
 </script>
 
 <template>
-  <section id="portafolio" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8">
+  <section id="portafolio" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent">
         {{ $t('sections.portafolio.badge') }}
@@ -20,7 +20,7 @@ import { portfolio } from '@/data/landing'
       <div
         v-for="item in portfolio"
         :key="item.id"
-        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-crust hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 border-t-2 border-t-ctp-accent/60 bg-ctp-base shadow-sm hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 active:scale-[0.98] active:translate-y-0"
       >
         <div class="flex items-start gap-4 mb-4">
           <div class="w-10 h-10 rounded-lg bg-ctp-accent/10 flex items-center justify-center shrink-0">
@@ -46,7 +46,7 @@ import { portfolio } from '@/data/landing'
           <span
             v-for="tech in item.technologies"
             :key="tech"
-            class="px-2 py-1 text-xs rounded-full border border-ctp-surface1 text-ctp-subtext1"
+            class="px-2 py-1 text-xs rounded-full bg-ctp-surface0/50 text-ctp-subtext0"
           >
             {{ tech }}
           </span>
@@ -64,7 +64,7 @@ import { portfolio } from '@/data/landing'
           :href="item.link"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-ctp-accent text-sm hover:underline"
+          class="text-ctp-accent text-sm hover:underline cursor-pointer"
         >
           {{ $t('portfolio.ver_proyecto') }}
         </a>

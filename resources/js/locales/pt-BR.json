@@ -8,9 +8,7 @@
   "nav.hero": "Início",
   "nav.servicios": "Serviços",
   "nav.nosotros": "Sobre nós",
-  "nav.proceso": "Processo",
   "nav.portafolio": "Portfólio",
-  "nav.stack": "Stack",
   "nav.contacto": "Contato",
   "nav.contactanos": "Fale conosco",
   "nav.cambiar_tema": "Mudar tema",
@@ -117,6 +115,10 @@
   "contacto.mensaje": "Mensagem",
   "contacto.enviar": "Enviar mensagem",
   "contacto.exito": "Mensagem enviada com sucesso. Entraremos em contato em breve.",
+  "contacto.error_envio": "Erro ao enviar. Tente novamente.",
+  "contacto.validation_nombre": "Insira seu nome",
+  "contacto.validation_email": "Insira um email válido",
+  "contacto.validation_mensagem": "Insira sua mensagem",
   "nosotros.p1": "Somos uma agência de desenvolvimento web e mobile focada em criar software sob medida. Acreditamos que cada projeto é único, por isso não usamos soluções genéricas: construímos exatamente o que seu negócio precisa.",
   "nosotros.p2": "Nossa abordagem combina tecnologia moderna com um processo claro e transparente. Da primeira reunião ao lançamento, você trabalha diretamente conosco — sem intermediários nem camadas de gestão.",
   "nosotros.p3": "Nos especializamos em Vue.js, Ionic, Electron e Laravel, tecnologias que nos permitem criar desde sites responsivos até aplicativos móveis e desktop com uma experiência de usuário consistente.",
@@ -133,5 +135,9 @@
   "social.mastodon": "Mastodon",
   "social.twitter": "X (Twitter)",
   "home.title": "Desenvolvimento de Software Personalizado | Lambda Software",
-  "home.meta_description": "Lambda Software - Desenvolvimento de software personalizado, aplicativos web e móveis. Transformamos ideias em soluções digitais inovadoras."
+  "home.meta_description": "Lambda Software - Desenvolvimento de software personalizado, aplicativos web e móveis. Transformamos ideias em soluções digitais inovadoras.",
+  "nav.proceso": "Processo",
+  "nav.testimonios": "Depoimentos",
+  "nav.stack": "Tecnologias",
+  "nosotros.tagline": "Transformamos ideias em código"
 }
