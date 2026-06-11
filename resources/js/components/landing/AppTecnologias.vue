@@ -26,15 +26,15 @@ import { technologies } from '@/data/landing'
       <div
         v-for="tech in technologies"
         :key="tech.id"
-        class="flex flex-col items-center gap-3 p-6 rounded-lg border border-ctp-surface0 bg-ctp-surface0/30 hover:border-ctp-accent hover:bg-ctp-accent/10 transition-all duration-300"
+        class="group flex flex-col items-center gap-3 p-6 rounded-lg border border-ctp-surface0 bg-ctp-card hover:border-ctp-accent hover:bg-ctp-accent/10 transition-all duration-300"
       >
         <svg
           viewBox="0 0 24 24"
-          class="w-10 h-10 fill-ctp-accent"
+          class="w-10 h-10 fill-ctp-subtext1 grayscale opacity-60 group-hover:fill-ctp-accent group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
         >
           <path :d="tech.svgPath" />
         </svg>
-        <span class="text-ctp-subtext1 text-sm text-center font-medium">{{ $t('tech.' + tech.id + '.name') }}</span>
+        <span class="text-ctp-subtext1 text-sm text-center font-medium group-hover:text-ctp-accent transition-colors">{{ $t('tech.' + tech.id + '.name') }}</span>
       </div>
     </div>
   </section>

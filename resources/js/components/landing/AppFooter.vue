@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import IsoVortinext from '@/components/icons/IsoVortinext.vue'
 import AppLocaleSelector from './AppLocaleSelector.vue'
 
 const { t } = useI18n()
@@ -28,11 +29,7 @@ const serviciosLinks = computed(() => [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16">
         <div class="flex flex-col items-center space-y-4">
-          <img
-            src="/lambda_soft_v1.svg"
-            alt="Lambda Software"
-            class="h-16 opacity-70 dark:invert dark:hue-rotate-180"
-          />
+          <IsoVortinext :size="64" class="opacity-70" />
           <p class="text-ctp-subtext1 text-sm text-center">
             {{ $t('footer.tagline') }}
           </p>

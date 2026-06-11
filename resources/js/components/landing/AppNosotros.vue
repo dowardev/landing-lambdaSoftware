@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import IsoVortinext from '@/components/icons/IsoVortinext.vue'
 </script>
 
 <template>
   <section id="nosotros" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
-        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
+        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-mauve text-ctp-mauve"
       >
         {{ $t('sections.nosotros.badge') }}
       </span>
@@ -20,12 +21,12 @@
     </div>
 
     <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start max-w-4xl mx-auto">
-      <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-ctp-accent/10 flex items-center justify-center shrink-0 mt-1">
-        <span class="text-ctp-accent font-bold text-xl md:text-2xl">λ</span>
+      <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-ctp-mauve/10 flex items-center justify-center shrink-0 mt-1">
+        <IsoVortinext :size="24" />
       </div>
 
       <div class="text-ctp-subtext1 space-y-5">
-        <div class="pl-4 border-l-3 border-l-ctp-accent">
+        <div class="pl-4 border-l-3 border-l-ctp-mauve">
           <p class="leading-loose italic text-ctp-text">
             {{ $t('nosotros.p1') }}
           </p>

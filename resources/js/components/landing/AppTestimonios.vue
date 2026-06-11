@@ -33,7 +33,7 @@ const displayedTestimonials = computed(() => {
       <div
         v-for="testimonial in displayedTestimonials"
         :key="testimonial.id"
-        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-base shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-mantle shadow-sm hover:border-ctp-accent hover:-translate-y-1 hover:shadow-accent transition-all duration-300"
       >
         <div class="flex items-center gap-1 mb-3">
           <svg
@@ -55,7 +55,7 @@ const displayedTestimonials = computed(() => {
 
         <blockquote class="relative pl-6 italic text-ctp-text text-base mb-5 leading-relaxed">
           <svg
-            class="absolute left-0 top-0 text-ctp-accent/20 w-6 h-6"
+            class="absolute left-0 top-0 text-ctp-accent/40 w-6 h-6"
             fill="currentColor"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
@@ -70,7 +70,7 @@ const displayedTestimonials = computed(() => {
           {{ $t('testimonials.' + testimonial.id + '.quote') }}
         </blockquote>
 
-        <div class="flex flex-col gap-1">
+        <div class="flex flex-col gap-2">
           <a
             v-if="testimonial.url"
             :href="testimonial.url"
@@ -81,7 +81,7 @@ const displayedTestimonials = computed(() => {
             <span>{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
           </a>
           <span v-else class="text-ctp-text font-semibold">{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
-          <span v-if="testimonial.url" class="flex items-center gap-1 text-ctp-green text-sm">
+          <span v-if="testimonial.url" class="flex items-center gap-1 text-ctp-accent text-sm">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="12"
@@ -96,7 +96,7 @@ const displayedTestimonials = computed(() => {
             </svg>
             {{ $t('testimonials.cliente_verificado') }} {{ testimonial.source === 'upwork' ? 'Upwork' : 'Workana' }}
           </span>
-          <span v-else class="flex items-center gap-1 text-ctp-green text-sm">
+          <span v-else class="flex items-center gap-1 text-ctp-accent text-sm">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="12"

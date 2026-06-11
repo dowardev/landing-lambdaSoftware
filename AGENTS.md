@@ -1,4 +1,4 @@
-# AGENTS.md - Landing LambdaSoftware
+# AGENTS.md - Landing Vortinext Labs
 
 ## Project Structure
 
