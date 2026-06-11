@@ -20,7 +20,7 @@ import { portfolio } from '@/data/landing'
       <div
         v-for="item in portfolio"
         :key="item.id"
-        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 border-t-2 border-t-ctp-accent/60 bg-ctp-base shadow-sm hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 active:scale-[0.98] active:translate-y-0"
+        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-card shadow-sm hover:border-ctp-accent hover:-translate-y-1 hover:shadow-accent transition-all duration-300 active:scale-[0.98] active:translate-y-0"
       >
         <div class="flex items-start gap-4 mb-4">
           <div class="w-10 h-10 rounded-lg bg-ctp-accent/10 flex items-center justify-center shrink-0">
@@ -52,10 +52,7 @@ import { portfolio } from '@/data/landing'
           </span>
         </div>
 
-        <div v-if="item.result" class="flex items-center gap-2 text-ctp-green text-sm mb-4">
-          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+        <div v-if="item.result" class="text-ctp-mauve text-sm mb-4">
           {{ $t('portfolio.' + item.id + '.result') }}
         </div>
 
@@ -64,7 +61,7 @@ import { portfolio } from '@/data/landing'
           :href="item.link"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-ctp-accent text-sm hover:underline cursor-pointer"
+          class="text-ctp-accent text-sm hover:text-ctp-accent-hover hover:underline cursor-pointer transition-colors"
         >
           {{ $t('portfolio.ver_proyecto') }}
         </a>

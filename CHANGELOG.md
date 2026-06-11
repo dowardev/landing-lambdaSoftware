@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.0] - 2026-06-11
+
+### Added
+- New `--ctp-card` CSS token for card backgrounds (light: `#ffffff`, dark: `#161e2e`)
+- New `--ctp-error` CSS token for validation error states (light: `#ef4444`, dark: `#f87171`)
+- `color-scheme` CSS property scoped by theme class for native control theming
+
+### Changed
+- Unfied dark mode to a single mechanism: all `dark:` prefixed Tailwind classes removed from Vue components — theming now flows entirely through CSS custom properties redefined in `.dark {}`
+- Refactored card backgrounds across 4 components (Contacto, Planes, Portafolio, Tecnologías) to use `bg-ctp-card` instead of `bg-ctp-mantle dark:bg-ctp-crust`
+- Refactored validation error colors in Contacto form to use `text-ctp-error` / `border-ctp-error` instead of `text-red-500 dark:text-red-400`
+- Dark mode palette: replaced experimental variables with refined Catppuccin-inspired abyssal palette (`#0b1121` base, `#121a29` mantle, `#161e2e` crust)
+- Dark mode accent: raised to Blue 500 (`#3b82f6`) for legibility
+- Dark mode glow effects added for accent hover, aurora, and card shadows
+- Surface hierarchy fixed: cards on `mantle` sections use `crust` in dark mode via the new `--ctp-card` token
+- Removed duplicate `bg-ctp-base` from `<body>` (handled by `AppLayout`)
+- Made `toggleTheme` internal-only in `useTheme` composable
+
+### Fixed
+- Dark mode fog overlay caused by scoped CSS `:global(.dark)` rule in `AppHero.vue` compiling to bare `.dark { opacity: 0.1 }`
+- Plan 1 tagline background (`bg-ctp-mantle`) nearly invisible on dark card (`#121a29` on `#161e2e`) — changed to `bg-ctp-base` for proper contrast
+
 ## [0.8.0] - 2026-05-27
 
 ### Added

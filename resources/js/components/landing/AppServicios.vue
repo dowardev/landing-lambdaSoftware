@@ -1,10 +1,5 @@
 <script setup lang="ts">
 import { services } from '@/data/landing'
-
-const accentMap: Record<string, string> = {
-  web: 'ctp-accent',
-  mobile: 'ctp-flamingo',
-}
 </script>
 
 <template>
@@ -29,12 +24,10 @@ const accentMap: Record<string, string> = {
       <div
         v-for="service in services"
         :key="service.id"
-        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-base hover:border-ctp-surface2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 active:scale-[0.98] active:translate-y-0"
-        :style="{ borderTopColor: `var(--${accentMap[service.icon] || 'ctp-accent'})`, borderTopWidth: '3px' }"
+        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-mantle hover:border-ctp-accent hover:-translate-y-1 hover:shadow-accent transition-all duration-300 active:scale-[0.98] active:translate-y-0"
       >
         <div
-          class="w-13 h-13 rounded-lg flex items-center justify-center mb-6"
-          :class="service.icon === 'mobile' ? 'bg-ctp-flamingo/10' : 'bg-ctp-accent/10'"
+          class="w-13 h-13 rounded-lg bg-ctp-accent/10 flex items-center justify-center mb-6"
         >
           <svg
             v-if="service.icon === 'web'"
@@ -53,7 +46,7 @@ const accentMap: Record<string, string> = {
           </svg>
           <svg
             v-else-if="service.icon === 'mobile'"
-            class="w-6 h-6 text-ctp-flamingo"
+            class="w-6 h-6 text-ctp-accent"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"

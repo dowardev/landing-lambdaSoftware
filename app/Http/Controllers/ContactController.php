@@ -30,7 +30,8 @@ class ContactController extends Controller
                 )
             );
         } catch (\Throwable $e) {
-            \Log::error('Error sending contact email: ' . $e->getMessage());
+            \Log::error('Error sending contact email: '.$e->getMessage());
+
             return back()->with('error', 'Error al enviar el mensaje. Inténtalo más tarde.')->withInput();
         }
 

@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -21,8 +22,8 @@ class ContactMessage extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Nuevo mensaje de contacto - Lambda Software',
-            replyTo: new \Illuminate\Mail\Mailables\Address($this->email, $this->name),
+            subject: 'Nuevo mensaje de contacto - Vortinext Labs',
+            replyTo: new Address($this->email, $this->name),
         );
     }
 

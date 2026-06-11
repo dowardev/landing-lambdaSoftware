@@ -21,7 +21,7 @@
     </div>
     
     <p style="color: #718096; font-size: 12px; margin-top: 20px; text-align: center;">
-        Enviado desde el formulario de contacto de Lambda Software
+        Enviado desde el formulario de contacto de Vortinext Labs
     </p>
 </body>
 </html>

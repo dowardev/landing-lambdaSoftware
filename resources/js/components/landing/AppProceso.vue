@@ -22,11 +22,11 @@ import { processSteps } from '@/data/landing'
         :key="step.id"
         class="flex flex-col items-center text-center relative lg:max-w-[200px]"
       >
-        <div class="w-14 h-14 rounded-full border-2 border-ctp-accent bg-ctp-base flex items-center justify-center shrink-0 z-10 mb-5 transition-transform duration-300 hover:scale-110 hover:border-ctp-accent">
+        <div class="w-14 h-14 rounded-full border-2 border-ctp-accent bg-ctp-base flex items-center justify-center shrink-0 z-10 mb-5 transition-transform duration-300 hover:scale-110">
           <span class="text-ctp-accent font-bold text-sm">{{ String(index + 1).padStart(2, '0') }}</span>
         </div>
 
-        <div v-if="index < processSteps.length - 1" class="hidden lg:block absolute top-7 left-[calc(50%+1.75rem)] right-[calc(-50%-1.75rem)] h-1 bg-gradient-to-r from-ctp-accent to-ctp-flamingo rounded-full" />
+        <div v-if="index < processSteps.length - 1" class="hidden lg:block absolute top-7 left-[calc(50%+1.75rem)] right-[calc(-50%-1.75rem)] h-1 bg-gradient-to-r from-ctp-accent to-ctp-mauve/40 rounded-full" />
 
         <h3 class="font-[family-name:var(--font-heading)] font-semibold text-lg mb-2">
           {{ $t('process.' + step.id + '.title') }}
