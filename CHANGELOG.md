@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.10.0] - 2026-06-11
+
+### Changed
+- Replaced placeholder social links (Twitter/X, LinkedIn) with Bluesky and updated Mastodon profile URL in AppFooter
+- Removed unused `social.twitter` and `social.linkedin` i18n keys from all three locale files
+- Added `social.bluesky` i18n key to all locale files (es, en-US, pt-BR)
+
 ## [0.9.0] - 2026-06-11
 
 ### Added
