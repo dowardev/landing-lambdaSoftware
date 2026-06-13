@@ -23,8 +23,14 @@ class ContactMessage extends Mailable
     {
         return new Envelope(
             subject: 'Nuevo mensaje de contacto - Vortinext Labs',
-            replyTo: new Address($this->email, $this->name),
         );
+    }
+
+    public function build()
+    {
+        $this->replyTo(new Address($this->email, $this->name));
+
+        return $this;
     }
 
     public function content(): Content

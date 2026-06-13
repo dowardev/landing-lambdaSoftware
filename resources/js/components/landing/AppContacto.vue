@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3'
+import { useForm, usePage } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
+import { computed } from 'vue'
 import { whatsappUrl } from '@/data/landing'
+import { useToast } from '@/composables/useToast'
 
 const { t } = useI18n()
+const { show } = useToast()
+
+const page = usePage()
+const flash = computed(() => (page.props.flash ?? {}) as { success?: string; error?: string })
 
 const form = useForm({
   name: '',
@@ -11,38 +17,58 @@ const form = useForm({
   message: ''
 })
 
-function validate(): boolean {
-  const errors: Record<string, string> = {}
+function validateField(field: 'name' | 'email' | 'message', showError = true): boolean {
+  let error = ''
 
-  if (!form.name.trim()) {
-    errors.name = t('contacto.validation_nombre')
+  if (field === 'email') {
+    if (!form.email.trim()) {
+      error = t('contacto.validation_email')
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      error = t('contacto.validation_email')
+    } else {
+      form.clearErrors('email')
+      return true
+    }
   }
 
-  if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-    errors.email = t('contacto.validation_email')
+  if (field === 'name' && !form.name.trim()) {
+    error = t('contacto.validation_nombre')
   }
 
-  if (!form.message.trim()) {
-    errors.message = t('contacto.validation_mensaje')
+  if (field === 'message' && !form.message.trim()) {
+    error = t('contacto.validation_mensaje')
   }
 
-  Object.keys(errors).forEach((key) => {
-    form.setError(key as 'name' | 'email' | 'message', errors[key])
-  })
+  if (error) {
+    if (showError) form.setError(field, error)
+    return false
+  }
 
-  return Object.keys(errors).length === 0
+  form.clearErrors(field)
+  return true
+}
+
+function validateAll(): boolean {
+  const validName = validateField('name')
+  const validEmail = validateField('email')
+  const validMessage = validateField('message')
+  return validName && validEmail && validMessage
 }
 
 function submit() {
-  if (!validate()) {
+  if (!validateAll()) {
     return
   }
 
   form.post('/contacto', {
     onSuccess: () => {
       form.reset()
+      show(t('contacto.exito'), 'success')
       document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })
-    }
+    },
+    onError: () => {
+      show(t('contacto.error_envio'), 'error')
+    },
   })
 }
 </script>
@@ -118,6 +144,7 @@ function submit() {
               placeholder=" "
               class="peer w-full bg-ctp-base/30 border border-ctp-surface1 rounded-lg text-ctp-text focus:border-ctp-accent focus:ring-2 focus:ring-ctp-accent/20 outline-none pt-6 pb-2 px-3 transition-all"
               :class="{ 'border-ctp-error': form.errors.name }"
+              @blur="validateField('name')"
               required
             >
             <label
@@ -138,6 +165,8 @@ function submit() {
               placeholder=" "
               class="peer w-full bg-ctp-base/30 border border-ctp-surface1 rounded-lg text-ctp-text focus:border-ctp-accent focus:ring-2 focus:ring-ctp-accent/20 outline-none pt-6 pb-2 px-3 transition-all"
               :class="{ 'border-ctp-error': form.errors.email }"
+              @blur="validateField('email')"
+              @input="validateField('email', false)"
               required
             >
             <label
@@ -158,6 +187,7 @@ function submit() {
               rows="6"
               class="peer w-full bg-ctp-base/30 border border-ctp-surface1 rounded-lg text-ctp-text focus:border-ctp-accent focus:ring-2 focus:ring-ctp-accent/20 outline-none pt-6 pb-2 px-3 transition-all resize-none"
               :class="{ 'border-ctp-error': form.errors.message }"
+              @blur="validateField('message')"
               required
             ></textarea>
             <label
@@ -177,13 +207,11 @@ function submit() {
           >
             {{ $t('contacto.enviar') }}
           </button>
-          <div aria-live="polite" class="text-center">
-            <p v-if="form.recentlySuccessful" class="text-ctp-green text-sm">
-              {{ $t('contacto.exito') }}
-            </p>
-            <p v-else-if="form.hasErrors" class="text-ctp-error text-sm">
-              {{ $t('contacto.error_envio') }}
-            </p>
+          <div v-if="flash.success" class="text-center">
+            <p class="text-ctp-green text-sm">{{ flash.success }}</p>
+          </div>
+          <div v-else-if="flash.error" class="text-center">
+            <p class="text-ctp-red text-sm">{{ flash.error }}</p>
           </div>
         </form>
       </div>
