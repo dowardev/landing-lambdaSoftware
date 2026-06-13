@@ -2,6 +2,7 @@
 import { onMounted } from 'vue'
 import AppFooter from '@/components/landing/AppFooter.vue'
 import AppNavbar from '@/components/landing/AppNavbar.vue'
+import AppToast from '@/components/landing/AppToast.vue'
 
 defineProps<{
   title?: string
@@ -39,5 +40,6 @@ onMounted(() => {
       <slot />
     </main>
     <AppFooter />
+    <AppToast />
   </div>
 </template>

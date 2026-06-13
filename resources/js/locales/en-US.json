@@ -170,5 +170,9 @@
   "planes.plan2.feature.7": "Additional hour: $300 MXN/hr",
   "planes.plan2.ideal": "Businesses that need to constantly evolve their software",
   "planes.plan2.cta": "I'm interested",
-  "planes.footer": "Need a system from scratch? Contact us for a custom quote."
+  "planes.footer": "Need a system from scratch? Contact us for a custom quote.",
+  "contacto.confirmacion_asunto": "We received your message - Vortinext Labs",
+  "contacto.confirmacion_saludo": "Thank you for contacting us, {name}!",
+  "contacto.confirmacion_cuerpo": "We have received your message correctly. Our team will review it and get back to you within 24 hours.",
+  "contacto.confirmacion_whatsapp": "If you have any urgency, you can also contact us via WhatsApp."
 }
