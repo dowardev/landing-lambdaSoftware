@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.11.0] - 2026-06-13
+
+### Added
+- Toast notification system (AppToast.vue, useToast.ts composable)
+- Email confirmation functionality (ContactMessage Mailable, ContactConfirmation.php, email templates)
+- Multilingual support for contact form emails (language files)
+
+### Changed
+- Modified contact form handling in ContactController.php
+- Updated AppContacto.vue to integrate toast notifications and email confirmation
+- Updated AppLayout.vue to include toast container
+- Updated contact form validation and submission logic
+- Updated language files for contacto (en, es, pt-BR) with new email-related strings
+
 ## [0.10.0] - 2026-06-11
 
 ### Changed
