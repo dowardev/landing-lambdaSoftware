@@ -12,21 +12,21 @@ const { scrollTo } = useScrollTo()
     <div class="absolute inset-0 bg-aurora pointer-events-none"></div>
 
     <div class="max-w-5xl text-center relative z-10">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ctp-surface0 bg-ctp-base/50 mb-4 sm:mb-8" style="animation:fadeInUp 0.6s both;">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ctp-surface0 bg-ctp-base/50 mb-4 sm:mb-8 anim-fade-up anim-delay-0">
         <IsoVortinext :size="18" class="shrink-0" />
         <span class="text-ctp-subtext0 text-sm">{{ $t('hero.badge') }}</span>
       </div>
 
-      <h1 class="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 sm:mb-6 text-ctp-text" style="animation:fadeInUp 0.6s both;animation-delay:0.15s;">
+      <h1 class="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 sm:mb-6 text-ctp-text anim-fade-up anim-delay-1">
         {{ $t('hero.title') }}<br />
         <span class="brand-gradient-text">{{ $t('hero.title_accent') }}</span>
       </h1>
 
-      <p class="text-base sm:text-lg md:text-xl text-ctp-subtext1 max-w-2xl mx-auto mb-6 sm:mb-10" style="animation:fadeInUp 0.6s both;animation-delay:0.3s;">
+      <p class="text-base sm:text-lg md:text-xl text-ctp-subtext1 max-w-2xl mx-auto mb-6 sm:mb-10 anim-fade-up anim-delay-2">
         {{ $t('hero.subtitle') }}
       </p>
 
-      <div class="flex flex-wrap justify-center gap-4" style="animation:fadeInUp 0.6s both;animation-delay:0.45s;">
+      <div class="flex flex-wrap justify-center gap-4 anim-fade-up anim-delay-3">
         <a
           href="#contacto"
           class="brand-gradient text-white rounded-lg px-7 py-3.5 hover:-translate-y-0.5 hover:shadow-lg glow-accent transition-all"
@@ -63,5 +63,23 @@ const { scrollTo } = useScrollTo()
   animation: pulse-glow 4s ease-in-out infinite;
 }
 
+.anim-fade-up {
+  animation: fadeInUp 0.6s both;
+}
 
+.anim-delay-0 {
+  animation-delay: 0s;
+}
+
+.anim-delay-1 {
+  animation-delay: 0.15s;
+}
+
+.anim-delay-2 {
+  animation-delay: 0.3s;
+}
+
+.anim-delay-3 {
+  animation-delay: 0.45s;
+}
 </style>

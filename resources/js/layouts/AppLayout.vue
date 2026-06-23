@@ -35,8 +35,14 @@ onMounted(() => {
 
 <template>
   <div class="min-h-screen bg-ctp-base text-ctp-text flex flex-col overflow-x-clip">
+    <a
+      href="#main-content"
+      class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-ctp-accent focus:text-white focus:rounded-lg focus:shadow-lg"
+    >
+      Saltar al contenido principal
+    </a>
     <AppNavbar />
-    <main class="flex-1 pt-14">
+    <main id="main-content" class="flex-1 pt-14">
       <slot />
     </main>
     <AppFooter />
