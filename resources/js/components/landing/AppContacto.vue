@@ -202,10 +202,14 @@ function submit() {
           </div>
           <button
             type="submit"
-            class="w-full max-w-xs mx-auto flex items-center justify-center px-6 py-3.5 rounded-lg brand-gradient text-white hover:opacity-90 hover:-translate-y-0.5 hover:shadow-lg glow-accent transition-all disabled:opacity-50"
+            class="w-full max-w-xs mx-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg brand-gradient text-white hover:opacity-90 hover:-translate-y-0.5 hover:shadow-lg glow-accent transition-all disabled:opacity-50 disabled:hover:translate-y-0"
             :disabled="form.processing"
           >
-            {{ $t('contacto.enviar') }}
+            <svg v-if="form.processing" class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+            {{ $t(form.processing ? 'contacto.enviando' : 'contacto.enviar') }}
           </button>
           <div v-if="flash.success" class="text-center">
             <p class="text-ctp-green text-sm">{{ flash.success }}</p>

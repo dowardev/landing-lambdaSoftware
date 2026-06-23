@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.12.0] - 2026-06-22
+
+### Added
+- Skip-to-content link for keyboard accessibility (AppLayout.vue)
+- Focus trap for mobile navigation menu (Tab cycle, auto-focus, aria-modal, return focus on close)
+- Loading spinner on contact form submit button during processing
+- `contacto.enviando` translation key to all locales (en, es, pt-BR)
+
+### Fixed
+- SSR crash by guarding `localStorage`/`navigator` access with `typeof window !== 'undefined'` in i18n.ts
+- Truncated SVG paths for Electron, MySQL, and cPanel technology icons
+- Plan 2 card right border clipped by parent grid overflow with `overflow-x-clip`
+- Focus-visible outline styles overridden by component styles
+
+### Changed
+- Replaced inline animation styles in AppHero.vue with reusable CSS classes (`anim-fade-up`, `anim-delay-*`)
+- Plan 2 card scale effect moved from persistent `md:scale-[1.03]` to interactive `hover:scale-[1.03]`
+
 ## [0.11.0] - 2026-06-13
 
 ### Added

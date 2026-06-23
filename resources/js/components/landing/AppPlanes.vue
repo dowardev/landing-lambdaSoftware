@@ -82,7 +82,7 @@
 
       <!-- Plan 2: Evolución de Producto (highlighted) -->
       <div
-        class="p-6 sm:p-8 rounded-xl border-ctp-mauve border-2 shadow-lg md:scale-105 hover:shadow-xl transition-all duration-300 flex flex-col relative bg-ctp-card"
+        class="p-6 sm:p-8 rounded-xl border-ctp-mauve border-2 shadow-lg hover:scale-[1.03] hover:shadow-xl transition-all duration-300 flex flex-col relative bg-ctp-card"
       >
         <div
           class="absolute -top-3 left-1/2 -translate-x-1/2 bg-ctp-mauve text-white text-xs font-semibold px-4 py-1 rounded-full whitespace-nowrap"

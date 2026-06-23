@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useScrollLock, onKeyStroke } from '@vueuse/core'
-import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
+import { ref, watch, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import IsoVortinext from '@/components/icons/IsoVortinext.vue'
 import { useScrollTo } from '@/composables/useScrollTo'
 import { useScrollY } from '@/composables/useScrollY'
@@ -10,6 +10,8 @@ import AppLocaleSelector from './AppLocaleSelector.vue'
 
 const isMobileMenuOpen = ref(false)
 const isScrollLocked = useScrollLock(document.body, false)
+const mobileMenuRef = ref<HTMLElement | null>(null)
+const hamburgerRef = ref<HTMLElement | null>(null)
 
 const { scrollTo } = useScrollTo()
 const { scrollY } = useScrollY()
@@ -57,13 +59,49 @@ function scrollToAndClose(href: string) {
   }})
 }
 
-watch(isMobileMenuOpen, (open) => {
+function toggleMenu() {
+  isMobileMenuOpen.value = !isMobileMenuOpen.value
+}
+
+watch(isMobileMenuOpen, async (open) => {
   isScrollLocked.value = open
+
+  if (open) {
+    await nextTick()
+    const firstLink = mobileMenuRef.value?.querySelector('a')
+    firstLink?.focus()
+  } else {
+    hamburgerRef.value?.focus()
+  }
 })
 
 onKeyStroke('Escape', () => {
   if (isMobileMenuOpen.value) {
     isMobileMenuOpen.value = false
+  }
+})
+
+const focusableSelector = 'a, button, select, textarea, input, [tabindex]:not([tabindex="-1"])'
+
+onKeyStroke('Tab', (e) => {
+  if (!isMobileMenuOpen.value || !mobileMenuRef.value) return
+
+  const focusable = mobileMenuRef.value.querySelectorAll<HTMLElement>(focusableSelector)
+  if (!focusable.length) return
+
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+
+  if (e.shiftKey) {
+    if (document.activeElement === first) {
+      e.preventDefault()
+      last.focus()
+    }
+  } else {
+    if (document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
+    }
   }
 })
 </script>
@@ -111,9 +149,11 @@ onKeyStroke('Escape', () => {
         </div>
 
         <button
+          ref="hamburgerRef"
           class="lg:hidden p-2 rounded-lg hover:bg-ctp-surface0 transition-colors"
-          @click="isMobileMenuOpen = !isMobileMenuOpen"
+          @click="toggleMenu"
           :aria-expanded="isMobileMenuOpen"
+          :aria-controls="isMobileMenuOpen ? 'mobile-menu' : undefined"
           :aria-label="$t('nav.menu')"
         >
           <svg v-if="!isMobileMenuOpen" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -134,7 +174,7 @@ onKeyStroke('Escape', () => {
       leave-from-class="opacity-100 translate-y-0"
       leave-to-class="opacity-0 -translate-y-4"
     >
-      <div v-if="isMobileMenuOpen" class="lg:hidden border-t border-ctp-surface0 bg-ctp-crust">
+      <div v-if="isMobileMenuOpen" id="mobile-menu" ref="mobileMenuRef" class="lg:hidden border-t border-ctp-surface0 bg-ctp-crust" role="dialog" aria-modal="true" :aria-label="$t('nav.menu')">
         <div class="max-w-5xl mx-auto px-4 py-6 space-y-4">
           <a
           v-for="link in navLinks"

@@ -4,21 +4,23 @@ import es from './locales/es.json'
 import ptBR from './locales/pt-BR.json'
 
 function getInitialLocale(): string {
-  const stored = localStorage.getItem('locale')
+  if (typeof window !== 'undefined') {
+    const stored = localStorage.getItem('locale')
 
-  if (stored) {
-return stored
-}
+    if (stored) {
+      return stored
+    }
 
-  const navLang = navigator.language?.slice(0, 2)
+    const navLang = navigator.language?.slice(0, 2)
 
-  if (navLang === 'en') {
-return 'en'
-}
+    if (navLang === 'en') {
+      return 'en'
+    }
 
-  if (navLang === 'pt') {
-return 'pt-BR'
-}
+    if (navLang === 'pt') {
+      return 'pt-BR'
+    }
+  }
 
   return 'es'
 }

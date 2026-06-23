@@ -115,6 +115,7 @@
   "contacto.email": "Email",
   "contacto.mensaje": "Mensaje",
   "contacto.enviar": "Enviar mensaje",
+  "contacto.enviando": "Enviando...",
   "contacto.exito": "Mensaje enviado correctamente. Nos pondremos en contacto pronto.",
   "contacto.error_envio": "Error al enviar. Intenta de nuevo.",
   "contacto.validation_nombre": "Ingresa tu nombre",
