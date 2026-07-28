@@ -29,3 +29,12 @@ yarn-error.log
 crowdin.yml
 /.superpowers/
 /docs/superpowers/
+
+# Playwright CLI skill artifacts (logs, snapshots, screenshots)
+/.playwright-cli/
+/screenshot-*.png
+
+# Temporary diagnostic scripts
+/analyze*.mjs
+/audit.mjs
+/verify.mjs
