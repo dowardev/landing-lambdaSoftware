@@ -18,7 +18,9 @@ let timeout: ReturnType<typeof setTimeout> | null = null
 
 export function useToast() {
   function show(message: string, type: ToastType = 'success', duration = 4000) {
-    if (timeout) clearTimeout(timeout)
+    if (timeout) {
+      clearTimeout(timeout)
+    }
 
     toast.value = { visible: true, message, type }
 
@@ -28,7 +30,10 @@ export function useToast() {
   }
 
   function hide() {
-    if (timeout) clearTimeout(timeout)
+    if (timeout) {
+      clearTimeout(timeout)
+    }
+
     toast.value.visible = false
   }
 

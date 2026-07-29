@@ -10,9 +10,11 @@ createInertiaApp({
         color: '#0052ff',
     },
     setup({ el, App, props, plugin }) {
-        const vueApp = createApp(App, props)
+const vueApp = createApp(App, props as unknown as Record<string, unknown>)
+
+
         vueApp.use(plugin)
             .use(i18n)
-            .mount(el)
+            .mount(el!)
     },
 });

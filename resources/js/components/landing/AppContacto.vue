@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useForm, usePage } from '@inertiajs/vue3'
-import { useI18n } from 'vue-i18n'
 import { computed } from 'vue'
-import { whatsappUrl } from '@/data/landing'
+import { useI18n } from 'vue-i18n'
 import { useToast } from '@/composables/useToast'
+import { whatsappUrl } from '@/data/landing'
 
 const { t } = useI18n()
 const { show } = useToast()
@@ -27,6 +27,7 @@ function validateField(field: 'name' | 'email' | 'message', showError = true): b
       error = t('contacto.validation_email')
     } else {
       form.clearErrors('email')
+
       return true
     }
   }
@@ -40,11 +41,15 @@ function validateField(field: 'name' | 'email' | 'message', showError = true): b
   }
 
   if (error) {
-    if (showError) form.setError(field, error)
+    if (showError) {
+      form.setError(field, error)
+    }
+
     return false
   }
 
   form.clearErrors(field)
+
   return true
 }
 
@@ -52,6 +57,7 @@ function validateAll(): boolean {
   const validName = validateField('name')
   const validEmail = validateField('email')
   const validMessage = validateField('message')
+
   return validName && validEmail && validMessage
 }
 

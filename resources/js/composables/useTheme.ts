@@ -5,7 +5,7 @@ export const isDark = useDark({
   attribute: 'class',
   valueDark: 'dark',
   valueLight: '',
-  key: 'vueuse-dark',
+  storageKey: 'vueuse-dark',
 })
 
 const toggleTheme = useToggle(isDark)

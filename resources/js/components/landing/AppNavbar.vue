@@ -84,10 +84,15 @@ onKeyStroke('Escape', () => {
 const focusableSelector = 'a, button, select, textarea, input, [tabindex]:not([tabindex="-1"])'
 
 onKeyStroke('Tab', (e) => {
-  if (!isMobileMenuOpen.value || !mobileMenuRef.value) return
+  if (!isMobileMenuOpen.value || !mobileMenuRef.value) {
+    return
+  }
 
   const focusable = mobileMenuRef.value.querySelectorAll<HTMLElement>(focusableSelector)
-  if (!focusable.length) return
+
+  if (!focusable.length) {
+    return
+  }
 
   const first = focusable[0]
   const last = focusable[focusable.length - 1]

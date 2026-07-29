@@ -86,6 +86,10 @@ export default defineConfigWithVueTs(
             'resources/js/components/ui/*',
             'resources/js/routes/**',
             'resources/js/wayfinder/**',
+            'guides/**',
+            'analyze*.mjs',
+            'audit.mjs',
+            'verify.mjs',
         ],
     },
     prettier, // Turn off all rules that might conflict with Prettier

@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.12.1] - 2026-07-29
+
+### Fixed
+- TypeScript errors blocking SSR: `InertiaAppProps` type cast + null-safe `mount(el!)` in app.ts
+- Invalid `key` option in `useDark` config (useTheme.ts) → `storageKey` per @vueuse/core v12 API
+- ESLint curly-brace and indentation errors in AppContacto.vue, AppNavbar.vue, useToast.ts
+
+### Changed
+- eslint.config.js: ignore `guides/**`, `analyze*.mjs`, `audit.mjs`, `verify.mjs` (non-production files)
+
 ## [0.12.0] - 2026-06-22
 
 ### Added
