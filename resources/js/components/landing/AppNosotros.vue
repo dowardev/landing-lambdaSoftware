@@ -1,56 +1,47 @@
 <script setup lang="ts">
+import IsoVortinext from '@/components/icons/IsoVortinext.vue'
 </script>
 
 <template>
-  <section id="nosotros" class="bg-ctp-mantle py-24 px-8">
-    <div class="text-center mb-16">
+  <section id="nosotros" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+    <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
-        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
+        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-mauve text-ctp-mauve"
       >
-        Nosotros
+        {{ $t('sections.nosotros.badge') }}
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-4xl md:text-5xl tracking-tight mt-6 mb-4"
+        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6 mb-4"
       >
-        ¿Quiénes Somos?
+        {{ $t('sections.nosotros.title') }}
       </h2>
       <p class="text-ctp-subtext1 text-lg max-w-xl mx-auto">
-        Creamos soluciones digitales que impulsan el crecimiento de tu negocio.
+        {{ $t('sections.nosotros.subtitle') }}
       </p>
     </div>
 
-    <div
-      class="flex flex-col md:flex-row gap-12 items-start max-w-4xl mx-auto"
-    >
-      <div
-        class="w-25 h-25 rounded-2xl bg-ctp-accent/10 flex items-center justify-center shrink-0"
-      >
-        <svg
-          class="w-12 h-12 text-ctp-accent"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-          />
-        </svg>
+    <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-start max-w-4xl mx-auto">
+      <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-ctp-mauve/10 flex items-center justify-center shrink-0 mt-1">
+        <IsoVortinext :size="24" />
       </div>
 
-      <div class="text-ctp-subtext1 space-y-5 text-center md:text-left">
+      <div class="text-ctp-subtext1 space-y-5">
+        <div class="pl-4 border-l-3 border-l-ctp-mauve">
+          <p class="leading-loose italic text-ctp-text">
+            {{ $t('nosotros.p1') }}
+          </p>
+        </div>
         <p class="leading-loose">
-          Somos una agencia de desarrollo web y móvil enfocada en crear software a la medida. Creemos que cada proyecto es único, por eso no usamos soluciones genéricas: construimos exactamente lo que tu negocio necesita.
+          {{ $t('nosotros.p2') }}
         </p>
         <p class="leading-loose">
-          Nuestro enfoque combina tecnología moderna con un proceso claro y transparente. Desde la primera reunión hasta el lanzamiento, trabajas con nosotros directamente — sin intermediarios ni capas de gestión.
+          {{ $t('nosotros.p3') }}
         </p>
-        <p class="leading-loose">
-          Nos especializamos en Vue.js, Ionic, Electron y Laravel, tecnologías que nos permiten crear desde sitios web responsivos hasta aplicaciones móviles y de escritorio con una experiencia de usuario consistente.
-        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <span class="text-xs text-ctp-subtext0 border border-ctp-surface0 px-3 py-1 rounded-full">
+            {{ $t('nosotros.tagline') }}
+          </span>
+        </div>
       </div>
     </div>
   </section>

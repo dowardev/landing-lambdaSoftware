@@ -12,8 +12,8 @@
 /storage/pail
 /vendor
 .env
-.env.backup
-.env.production
+.env.*
+!.env.*.example
 .phpactor.json
 .phpunit.result.cache
 Homestead.json
@@ -26,3 +26,15 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+crowdin.yml
+/.superpowers/
+/docs/superpowers/
+
+# Playwright CLI skill artifacts (logs, snapshots, screenshots)
+/.playwright-cli/
+/screenshot-*.png
+
+# Temporary diagnostic scripts
+/analyze*.mjs
+/audit.mjs
+/verify.mjs

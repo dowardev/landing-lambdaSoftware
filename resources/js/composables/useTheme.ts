@@ -8,4 +8,16 @@ export const isDark = useDark({
   key: 'vueuse-dark',
 })
 
-export const toggleTheme = useToggle(isDark)
+const toggleTheme = useToggle(isDark)
+
+export function toggleThemeWithTransition() {
+  if (!document.startViewTransition) {
+    toggleTheme()
+
+    return
+  }
+
+  document.startViewTransition(() => {
+    toggleTheme()
+  })
+}
