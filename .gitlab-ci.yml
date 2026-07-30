@@ -37,7 +37,7 @@ php_lint:
     - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
     - cp .env.testing.example .env
     - php artisan key:generate
-    - composer install --prefer-dist --no-progress
+    - composer install --prefer-dist --no-progress --no-scripts
     - composer lint:check
 
 frontend_checks:
