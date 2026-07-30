@@ -35,6 +35,8 @@ php_lint:
   script:
     - apt-get update && apt-get install -y unzip git
     - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - cp .env.testing.example .env
+    - php artisan key:generate
     - composer install --prefer-dist --no-progress
     - composer lint:check
 
