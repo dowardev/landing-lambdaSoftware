@@ -2,8 +2,8 @@ image: alpine:latest
 
 stages:
   - lint
-  - test
   - build
+  - test
   - deploy
 
 cache:
