@@ -61,8 +61,8 @@ php_test:
     - docker-php-ext-install pdo_sqlite
   script:
     - cp .env.testing.example .env
+    - composer install --prefer-dist --no-progress --no-interaction --no-scripts
     - php artisan key:generate
-    - composer install --prefer-dist --no-progress --no-interaction
     - php artisan test
 
 frontend_build:
