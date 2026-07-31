@@ -90,19 +90,33 @@ deploy:
     - .tag_rules
   before_script:
     - !reference [.ssh_setup, before_script]
-    - apk add --no-cache git
   script:
+    - tar -czf /tmp/deploy.tar.gz
+        --exclude='.git'
+        --exclude='node_modules'
+        --exclude='vendor'
+        --exclude='.env'
+        --exclude='storage/logs/*'
+        --exclude='storage/app/*'
+        --exclude='storage/framework/cache/*'
+        --exclude='storage/framework/sessions/*'
+        --exclude='storage/framework/views/*'
+        --exclude='bootstrap/cache/*.php'
+        .
+    - scp -P "$SSH_PORT" /tmp/deploy.tar.gz "$SSH_USER@$SSH_HOST:/tmp/deploy.tar.gz"
     - ssh -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
+        mkdir -p $DEPLOY_PATH &&
+        tar -xzf /tmp/deploy.tar.gz -C $DEPLOY_PATH &&
         cd $DEPLOY_PATH &&
-        git pull &&
         composer install --no-dev --optimize-autoloader &&
         php artisan migrate --force &&
-        npm install -g pnpm &&
-        pnpm install --frozen-lockfile &&
-        npm run build:ssr
+        php artisan config:cache &&
+        php artisan route:cache &&
+        rm /tmp/deploy.tar.gz
       "
   needs:
     - php_lint
     - frontend_checks
     - php_test
-    - frontend_build
+    - job: frontend_build
+      artifacts: true
