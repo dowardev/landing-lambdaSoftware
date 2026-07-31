@@ -71,6 +71,8 @@ frontend_build:
   image: node:lts
   extends:
     - .tag_rules
+  variables:
+    VITE_SKIP_WAYFINDER: "1"
   script:
     - npm install -g pnpm
     - pnpm install --frozen-lockfile
