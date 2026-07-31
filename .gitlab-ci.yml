@@ -34,12 +34,8 @@ php_lint:
     entrypoint: [""]
   extends:
     - .tag_rules
-  before_script:
-    - apt-get update && apt-get install -y git --no-install-recommends
   script:
-    - cp .env.testing.example .env
-    - php artisan key:generate
-    - composer install --prefer-dist --no-progress
+    - composer install --prefer-dist --no-progress --no-scripts --no-interaction
     - vendor/bin/pint --test
 
 frontend_checks:
