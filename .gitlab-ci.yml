@@ -56,13 +56,15 @@ php_test:
     entrypoint: [""]
   extends:
     - .tag_rules
+  variables:
+    APP_KEY: base64:GEX2ymzX3PVrhuz/VwKgzNBiiM7ujNgxy43yTcmXuJI=
   before_script:
     - apt-get update && apt-get install -y libsqlite3-dev --no-install-recommends
     - docker-php-ext-install pdo_sqlite
+    - docker-php-ext-install sqlite3
   script:
     - cp .env.testing.example .env
-    - composer install --prefer-dist --no-progress --no-interaction --no-scripts
-    - php artisan key:generate
+    - composer install --prefer-dist --no-progress --no-interaction
     - php artisan test
 
 frontend_build:
