@@ -35,3 +35,7 @@ crowdin.yml
 /analyze*.mjs
 /audit.mjs
 /verify.mjs
+
+# Local AI runtime state
+.atl/
+.codegraph/
