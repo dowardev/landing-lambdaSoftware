@@ -23,7 +23,6 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-crowdin.yml
 /.superpowers/
 /docs/superpowers/
 
