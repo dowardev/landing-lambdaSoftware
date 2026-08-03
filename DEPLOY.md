@@ -179,6 +179,70 @@ git tag -l "v*" | sort -V | tail -5    # ver últimas versiones
 
 ---
 
+## 🌐 i18n workflow (lingo.dev)
+
+El sitio se traduce con [lingo.dev](https://lingo.dev). Las cadenas fuente viven
+en **Español** (`resources/js/locales/es.json`) y el motor de localización con IA
+las traduce al resto de idiomas (`en-US.json`, `pt-BR.json`, …).
+
+### Config
+
+| Archivo | Propósito |
+|---|---|
+| [`i18n.json`](i18n.json) | Config de lingo.dev (commiteada). Source `es`, targets `en-US`/`pt-BR`, bucket `resources/js/locales/[locale].json` |
+| `.env` / `.env.example` | Secretos locales (gitignore) / template. Contiene `LINGODOTDEV_API_KEY` |
+| `i18n.lock` | Checksums generados por lingo.dev para rastrear qué cadenas ya están traducidas |
+
+La config está **commiteada** pero la API key **nunca** se guarda en el repo:
+el CLI lee `LINGODOTDEV_API_KEY` desde el `.env` local (gitignored).
+
+### Setup inicial
+
+1. **Cuenta**: crear cuenta gratis en [lingo.dev](https://lingo.dev) (el plan
+   Sandbox es suficiente para este proyecto).
+2. **API key**: Lingo.dev → Settings → API keys → Create. Copiar la key.
+3. **Setear la key localmente**:
+   ```bash
+   cp .env.example .env
+   # editar .env y setear LINGODOTDEV_API_KEY=tu_key_aqui
+   ```
+   El CLI lee `.env` automáticamente. Nunca pegar la key en el repo ni en chat.
+4. **Crear un engine** en el dashboard (Engines → Create) con source `es` y los
+   idiomas objetivo, y dejarlo **enabled**.
+
+### Sincronización
+
+```bash
+# Desde la raíz del repo — traducir cadenas nuevas/cambiadas (es → en-US, pt-BR, …)
+npx lingo.dev i18n
+
+# Si falta/queda vacía alguna traducción, forzar reproceso completo
+npx lingo.dev i18n --force
+```
+
+El CLI solo procesa las cadenas que cambiaron desde la última corrida (trackeado
+en `i18n.lock`); usá `--force` para re-traducir todo.
+
+### Agregar una cadena nueva
+
+1. Agregar la clave + texto en Español a `resources/js/locales/es.json`.
+2. Correr `npx lingo.dev i18n` desde la raíz — la IA la traduce a todos los
+   idiomas objetivo automáticamente.
+3. Opcionalmente revisar las cadenas generadas en `en-US.json` / `pt-BR.json`.
+
+### Agregar un idioma nuevo
+
+1. Agregar el locale a `i18n.json` → `locale.targets` (ej. `"fr"`).
+2. Correr `npx lingo.dev i18n` — lingo.dev crea el archivo del locale nuevo
+   (`fr.json`).
+3. Para servirlo en la app, registrarlo en el setup de vue-i18n
+   (`resources/js/i18n.ts`) y en el selector de idioma.
+
+> Los commits no deben contener nunca el valor de la API key. Vive solo en el
+> `.env` gitignored como `LINGODOTDEV_API_KEY`.
+
+---
+
 ## Troubleshooting
 
 | Error | Solución |
@@ -196,6 +260,7 @@ git tag -l "v*" | sort -V | tail -5    # ver últimas versiones
 
 ```text
 .gitlab-ci.yml              # Definición del pipeline CI/CD
-.env.testing.example        # Template de variables de entorno de testing
+.env.example                # Template de variables de entorno (incluye LINGODOTDEV_API_KEY)
 DEPLOY.md                   # Este archivo
+i18n.json                   # Config de traducciones lingo.dev (ver sección i18n)
 ```

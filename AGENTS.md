@@ -76,10 +76,9 @@ php artisan serve --port=8001
 - `i18n.ts` — vue-i18n setup
 
 ### i18n
-- **vue-i18n** con Crowdin integration (`crowdin.yml`)
+- **vue-i18n** con lingo.dev (localización con IA, `i18n.json`)
 - `resources/js/locales/` — Translation files
-- Upload: `pnpm run crowdin:upload`
-- Download: `pnpm run crowdin:download`
+- Sync: `npx lingo.dev i18n` (desde la raíz del repo)
 
 ## Code Conventions
 

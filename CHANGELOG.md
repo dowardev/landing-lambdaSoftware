@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- AI-powered translations with lingo.dev (`i18n.json` config, `i18n.lock`, `LINGODOTDEV_API_KEY` in `.env`)
+- lingo.dev CLI dependency and auto-translation of `en-US.json` and `pt-BR.json` from Spanish source
+
+### Changed
+- DEPLOY.md and AGENTS.md i18n documentation rewritten from Crowdin to lingo.dev workflow
+- Refreshed `en-US.json` (143/177) and `pt-BR.json` (139/177) translations via lingo.dev
+
+### Removed
+- Crowdin integration: `crowdin.yml`, `@crowdin/cli` dependency, and `crowdin:upload`/`crowdin:download` scripts
+
 ## [0.12.1] - 2026-07-29
 
 ### Fixed

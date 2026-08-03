@@ -1,7 +1,0 @@
-project_id: '899718'
-api_token: "${CROWDIN_API_TOKEN}"
-base_path: '.'
-preserve_hierarchy: false
-files:
-  - source: /resources/js/locales/es.json
-    translation: /resources/js/locales/%locale%.json

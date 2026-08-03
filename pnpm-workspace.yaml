@@ -2,6 +2,7 @@ packages:
   - '.'
 
 allowBuilds:
+  '@openrouter/sdk': false
   unrs-resolver: true
 
 publicHoistPattern:
