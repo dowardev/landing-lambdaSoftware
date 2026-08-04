@@ -147,7 +147,23 @@ git push origin v0.12.1
 ```
 
 El pipeline se ejecuta **solo** cuando el tag coincide con el patrón
-`^v\d+\.\d+\.\d+(-(alpha|beta|rc)\.\d+)?$`.
+`^v\d+\.\d+\.\d+(-(alpha|beta|rc|dryrun)\.\d+)?$`.
+
+### Deploys de validación (dryrun)
+
+Para ejercitar el pipeline end-to-end contra el servidor real sin ensuciar
+el historial de releases, pusheá un tag con el sufijo `-dryrun.N`:
+
+```bash
+git tag -a v0.0.0-dryrun.1 -m "dryrun: validate CI changes against server"
+git push origin v0.0.0-dryrun.1
+# ... mirá el pipeline, verificá comportamiento ...
+git tag -d v0.0.0-dryrun.1
+git push origin :refs/tags/v0.0.0-dryrun.1
+```
+
+El pipeline acepta `vX.Y.Z`, `vX.Y.Z-alpha.N`, `vX.Y.Z-beta.N`,
+`vX.Y.Z-rc.N` y `vX.Y.Z-dryrun.N`. Cualquier otro tag se ignora.
 
 ---
 
