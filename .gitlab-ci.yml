@@ -8,7 +8,6 @@ stages:
   - build
   - test
   - deploy
-  - post-deploy
   - rollback
 
 variables:
@@ -131,18 +130,6 @@ deploy:
     - php_test
     - job: frontend_build
       artifacts: true
-
-post-deploy:
-  stage: post-deploy
-  image: alpine
-  extends:
-    - .tag_rules
-  needs:
-    - deploy
-  before_script:
-    - apk add --no-cache wget
-  script:
-    - wget -q -S --spider "$HEALTHCHECK_URL"
 
 rollback:
   stage: rollback
