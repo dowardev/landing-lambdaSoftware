@@ -4,7 +4,7 @@
 
 Pipeline GitLab CI/CD configurado para deploy automático mediante **version tags** (`vX.Y.Z`, con prereleases opcionales `-alpha.N | -beta.N | -rc.N`).
 
-El pipeline ejecuta lint, build, test, deploy, healthcheck y rollback manual solo cuando se crea un tag semver en el repositorio.
+El pipeline ejecuta lint, build, test, deploy y rollback manual solo cuando se crea un tag semver en el repositorio.
 
 ---
 
@@ -18,7 +18,6 @@ El pipeline ejecuta lint, build, test, deploy, healthcheck y rollback manual sol
 | `build` | `frontend_build` | Tag `v*.*.*[-prerelease]` |
 | `test` | `php_test` | Tag `v*.*.*[-prerelease]` |
 | `deploy` | `deploy` | Tag `v*.*.*[-prerelease]` |
-| `post-deploy` | `post-deploy` (healthcheck) | Tag `v*.*.*[-prerelease]` |
 | `rollback` | `rollback` (manual) | Tag `v*.*.*[-prerelease]` |
 
 > **Orden `lint → build → test → deploy`:** `build` va antes que `test` porque
@@ -96,14 +95,6 @@ instala dependencias de producción, migra y cachea config/route.
 
 Requiere que todos los jobs anteriores hayan pasado (`needs`).
 
-#### `post-deploy` (healthcheck)
-
-```bash
-wget -q -S --spider "$HEALTHCHECK_URL"
-```
-
-Falla si la URL pública no responde tras el deploy.
-
 #### `rollback` (manual)
 
 Redepliega el tag semver anterior (`git checkout` del tag previo + build + tar + scp).
@@ -123,7 +114,6 @@ Configurar en GitLab → Settings → CI/CD → Variables:
 | `SSH_PORT` | Puerto SSH | `22` |
 | `SSH_USER` | Usuario SSH para conexión | `deploy` |
 | `DEPLOY_PATH` | Ruta absoluta del proyecto en servidor | `/var/www/landing-lambda` |
-| `HEALTHCHECK_URL` | URL pública de la app | `https://landing.dowar.xyz` |
 | `APP_KEY` | Clave de cifrado Laravel | `base64:…` |
 
 > Marcar `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS` y `APP_KEY` como **Masked**.
@@ -266,7 +256,6 @@ en `i18n.lock`); usá `--force` para re-traducir todo.
 | `pdo_sqlite` not found en CI | El job `php_test` lo instala vía `docker-php-ext-install`; verificar si falló ese paso |
 | `SSH Permission denied` | Verificar `SSH_PRIVATE_KEY` y `SSH_KNOWN_HOSTS` |
 | `composer: command not found` en deploy | Instalar Composer globalmente en el servidor |
-| `wget: not found` en `post-deploy` | El job instala `wget` vía apk; verificar conectividad a la URL |
 | Migraciones fallan | Verificar credenciales en `.env` del servidor |
 | Build SSR falla | Verificar `VITE_SKIP_WAYFINDER=1` presente en CI |
 

@@ -39,3 +39,8 @@ yarn-error.log
 .atl/
 .codegraph/
 i18n.cache
+scripts/deploy.conf
+.env
+scripts/deploy.conf
+.env.deploy
+scripts/deploy/.env
