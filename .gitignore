@@ -44,3 +44,10 @@ scripts/deploy.conf
 scripts/deploy.conf
 .env.deploy
 scripts/deploy/.env
+
+# Backups
+task_plan.md
+progress.md
+findings.md
+*.bak
+.php-cs-fixer.cache
