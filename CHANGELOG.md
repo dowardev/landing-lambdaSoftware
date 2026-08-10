@@ -15,6 +15,12 @@ All notable changes to this project will be documented in this file.
 ### Removed
 - Crowdin integration: `crowdin.yml`, `@crowdin/cli` dependency, and `crowdin:upload`/`crowdin:download` scripts
 
+## [0.13.0] - 2026-08-09
+
+### Added
+- Unified hardened deploy script with safety checks, dry-run, and npm/composer version checks (`scripts/deploy/deploy.sh` + `deploy.conf`)
+- Optional setup script upload to the server (`SETUP_SCRIPT`)
+
 ## [0.12.1] - 2026-07-29
 
 ### Fixed
