@@ -15,6 +15,12 @@ All notable changes to this project will be documented in this file.
 ### Removed
 - Crowdin integration: `crowdin.yml`, `@crowdin/cli` dependency, and `crowdin:upload`/`crowdin:download` scripts
 
+## [0.14.0] - 2026-08-10
+
+### Fixed
+- Deploy script glob expansion disabled while building tarball excludes, preventing local `.env` files from reaching the server
+- Remote deploy creates `storage/framework/{views,cache/data,sessions}` before `artisan`, fixing "Please provide a valid cache path"
+
 ## [0.13.0] - 2026-08-09
 
 ### Added
