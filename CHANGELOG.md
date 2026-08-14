@@ -5,14 +5,18 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Production portfolio projects added to the portfolio section: OneSpend, HerdrateUI, and Sso (with es, en-US, pt-BR translations)
 - AI-powered translations with lingo.dev (`i18n.json` config, `i18n.lock`, `LINGODOTDEV_API_KEY` in `.env`)
 - lingo.dev CLI dependency and auto-translation of `en-US.json` and `pt-BR.json` from Spanish source
 
 ### Changed
+- Portfolio project links updated: LifeLine → lifeline.dowar.xyz, Blog → dowar.xyz, Sso → gitlab.com/dowardev/sso
+- LifeLine stack now includes Capacitor; Ionic extra components stack now includes Angular and React
 - DEPLOY.md and AGENTS.md i18n documentation rewritten from Crowdin to lingo.dev workflow
 - Refreshed `en-US.json` (143/177) and `pt-BR.json` (139/177) translations via lingo.dev
 
 ### Removed
+- Plants.id project removed from the portfolio section
 - Crowdin integration: `crowdin.yml`, `@crowdin/cli` dependency, and `crowdin:upload`/`crowdin:download` scripts
 
 ## [0.14.0] - 2026-08-10
