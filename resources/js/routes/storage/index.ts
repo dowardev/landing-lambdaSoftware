@@ -84,7 +84,7 @@ localForm.head = (args: { path: string | number } | [path: string | number ] | s
     action: local.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
+            ...options?.query ?? options?.mergeQuery,
         }
     }),
     method: 'get',

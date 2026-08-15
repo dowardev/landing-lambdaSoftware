@@ -72,7 +72,7 @@ homeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: home.url({
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
+            ...options?.query ?? options?.mergeQuery,
         }
     }),
     method: 'get',
