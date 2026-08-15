@@ -56,7 +56,7 @@ const uploadForm = (args: { path: string | number } | [path: string | number ] |
     action: upload.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
+            ...options?.query ?? options?.mergeQuery,
         }
     }),
     method: 'post',
@@ -70,7 +70,7 @@ uploadForm.put = (args: { path: string | number } | [path: string | number ] | s
     action: upload.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
+            ...options?.query ?? options?.mergeQuery,
         }
     }),
     method: 'post',
