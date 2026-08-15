@@ -13,7 +13,9 @@ const { toast, hide } = useToast()
       <div
         :class="[
           'flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-2xl text-white text-sm font-medium',
-          toast.type === 'success' ? 'bg-ctp-green' : 'bg-ctp-red',
+          toast.type === 'success'
+            ? 'bg-brand-success dark:bg-brand-border-strong dark:text-brand-success'
+            : 'bg-brand-error dark:bg-brand-border-strong dark:text-brand-error',
         ]"
       >
         <svg

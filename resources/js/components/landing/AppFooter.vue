@@ -25,23 +25,23 @@ const serviciosLinks = computed(() => [
 </script>
 
 <template>
-  <footer class="bg-ctp-crust border-t border-ctp-surface0">
+  <footer class="bg-brand-bg-deep border-t border-brand-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16">
         <div class="flex flex-col items-center space-y-4">
           <IsoVortinext :size="64" class="opacity-70" />
-          <p class="text-ctp-subtext1 text-sm text-center">
+          <p class="text-brand-text-muted text-sm text-center">
             {{ $t('footer.tagline') }}
           </p>
         </div>
 
         <div>
-          <h3 class="text-ctp-text text-sm uppercase tracking-widest font-semibold mb-4">{{ $t('footer.navegacion') }}</h3>
+          <h3 class="text-brand-text text-sm uppercase tracking-widest font-semibold mb-4">{{ $t('footer.navegacion') }}</h3>
           <ul class="space-y-2">
             <li v-for="link in navegacionLinks" :key="link.id">
               <a
                 :href="link.href"
-                class="text-ctp-subtext1 text-sm hover:text-ctp-accent transition-colors"
+                class="text-brand-text-muted text-sm hover:text-brand-primary transition-colors"
               >
                 {{ link.label }}
               </a>
@@ -50,12 +50,12 @@ const serviciosLinks = computed(() => [
         </div>
 
         <div>
-          <h3 class="text-ctp-text text-sm uppercase tracking-widest font-semibold mb-4">{{ $t('footer.servicios') }}</h3>
+          <h3 class="text-brand-text text-sm uppercase tracking-widest font-semibold mb-4">{{ $t('footer.servicios') }}</h3>
           <ul class="space-y-2">
             <li v-for="link in serviciosLinks" :key="link.id">
               <a
                 :href="link.href"
-                class="text-ctp-subtext1 text-sm hover:text-ctp-accent transition-colors"
+                class="text-brand-text-muted text-sm hover:text-brand-primary transition-colors"
               >
                 {{ link.label }}
               </a>
@@ -64,13 +64,13 @@ const serviciosLinks = computed(() => [
         </div>
 
 <div>
-          <h3 class="text-ctp-text text-sm uppercase tracking-widest font-semibold mb-4">{{ $t('footer.siguenos') }}</h3>
+          <h3 class="text-brand-text text-sm uppercase tracking-widest font-semibold mb-4">{{ $t('footer.siguenos') }}</h3>
           <div class="flex items-center gap-3">
             <a
               href="https://gitlab.com/dowardev"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-9 h-9 flex items-center justify-center border border-ctp-surface1 rounded-lg hover:border-ctp-accent hover:text-ctp-accent transition-colors"
+              class="w-9 h-9 flex items-center justify-center border border-brand-border-strong rounded-lg hover:border-brand-primary hover:text-brand-primary transition-colors"
               :aria-label="$t('social.gitlab')"
             >
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -81,7 +81,7 @@ const serviciosLinks = computed(() => [
               href="https://bsky.app/profile/vortinextlabs.bsky.social"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-9 h-9 flex items-center justify-center border border-ctp-surface1 rounded-lg hover:border-ctp-accent hover:text-ctp-accent transition-colors"
+              class="w-9 h-9 flex items-center justify-center border border-brand-border-strong rounded-lg hover:border-brand-primary hover:text-brand-primary transition-colors"
               :aria-label="$t('social.bluesky')"
             >
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -92,7 +92,7 @@ const serviciosLinks = computed(() => [
               href="https://mastodon.social/@vortinext"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-9 h-9 flex items-center justify-center border border-ctp-surface1 rounded-lg hover:border-ctp-accent hover:text-ctp-accent transition-colors"
+              class="w-9 h-9 flex items-center justify-center border border-brand-border-strong rounded-lg hover:border-brand-primary hover:text-brand-primary transition-colors"
               :aria-label="$t('social.mastodon')"
             >
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -103,12 +103,12 @@ const serviciosLinks = computed(() => [
         </div>
       </div>
 
-      <div class="mt-12 pt-8 border-t border-ctp-surface0 text-center md:text-left">
+      <div class="mt-12 pt-8 border-t border-brand-border text-center md:text-left">
         <div class="flex items-center gap-3">
-          <p class="text-ctp-subtext1 text-sm">
+          <p class="text-brand-text-muted text-sm">
             © {{ currentYear }} {{ $t('footer.copyright') }}
           </p>
-          <span class="text-ctp-surface1">|</span>
+          <span class="text-brand-border-strong">|</span>
           <AppLocaleSelector />
         </div>
       </div>

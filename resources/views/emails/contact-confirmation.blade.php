@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('contacto.confirmacion_asunto', locale: $locale) }}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#11111b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">
-    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color:#11111b;padding:24px 16px;">
+    <body style="margin:0;padding:0;background-color:#0a1226;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color:#0a1226;padding:24px 16px;">
         <tr>
             <td align="center">
-                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width:560px;background-color:#1e1e2e;border-radius:16px;overflow:hidden;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width:560px;background-color:#16203a;border-radius:16px;overflow:hidden;">
                     <tr>
-                        <td align="center" style="padding:40px 32px 24px;background-color:#181926;">
+                        <td align="center" style="padding:40px 32px 24px;background-color:#0f1830;">
                             <svg width="56" height="56" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
                                 <defs>
                                     <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -27,17 +27,17 @@
                                 </g>
                                 <circle cx="50" cy="50" r="2.5" fill="#0052ff"/>
                             </svg>
-                            <h1 style="margin:16px 0 0 0;font-size:22px;font-weight:700;color:#cdd6f4;letter-spacing:-0.3px;">
+                            <h1 style="margin:16px 0 0 0;font-size:22px;font-weight:700;color:#f1f5f9;letter-spacing:-0.3px;">
                                 Vortinext Labs
                             </h1>
                         </td>
                     </tr>
                     <tr>
                         <td style="padding:32px 32px 24px;">
-                            <h2 style="margin:0 0 16px;font-size:18px;font-weight:600;color:#cdd6f4;line-height:1.4;">
+                            <h2 style="margin:0 0 16px;font-size:18px;font-weight:600;color:#f1f5f9;line-height:1.4;">
                                 {{ __('contacto.confirmacion_saludo', ['name' => $name], $locale) }}
                             </h2>
-                            <p style="margin:0 0 24px;color:#bac2de;font-size:15px;line-height:1.7;">
+                            <p style="margin:0 0 24px;color:#94a3b8;font-size:15px;line-height:1.7;">
                                 {{ __('contacto.confirmacion_cuerpo', locale: $locale) }}
                             </p>
                         </td>
@@ -46,8 +46,8 @@
                         <td style="padding:0 32px;">
                             <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                                 <tr>
-                                    <td style="border-top:1px solid #313244;padding:20px 0 32px;">
-                                        <p style="margin:0;color:#a6adc8;font-size:13px;line-height:1.6;">
+                                    <td style="border-top:1px solid #22304a;padding:20px 0 32px;">
+                                        <p style="margin:0;color:#64748b;font-size:13px;line-height:1.6;">
                                             {{ __('contacto.confirmacion_whatsapp', locale: $locale) }}
                                         </p>
                                     </td>

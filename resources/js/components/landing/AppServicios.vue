@@ -3,10 +3,10 @@ import { services } from '@/data/landing'
 </script>
 
 <template>
-  <section id="servicios" class="bg-ctp-base py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+  <section id="servicios" class="bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
-        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
+        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-brand-primary text-brand-primary"
       >
         {{ $t('sections.servicios.badge') }}
       </span>
@@ -15,7 +15,7 @@ import { services } from '@/data/landing'
       >
         {{ $t('sections.servicios.title') }}
       </h2>
-      <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
+      <p class="text-brand-text-muted text-lg max-w-xl mt-4 mx-auto">
         {{ $t('sections.servicios.subtitle') }}
       </p>
     </div>
@@ -24,14 +24,14 @@ import { services } from '@/data/landing'
       <div
         v-for="service in services"
         :key="service.id"
-        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-mantle hover:border-ctp-accent hover:-translate-y-1 hover:shadow-accent transition-all duration-300 active:scale-[0.98] active:translate-y-0"
+        class="p-6 sm:p-10 rounded-xl border border-brand-border bg-brand-bg-soft hover:border-brand-primary hover:-translate-y-1 hover:shadow-accent transition-all duration-300 active:scale-[0.98] active:translate-y-0"
       >
         <div
-          class="w-13 h-13 rounded-lg bg-ctp-accent/10 flex items-center justify-center mb-6"
+          class="w-13 h-13 rounded-lg bg-brand-primary/10 flex items-center justify-center mb-6"
         >
           <svg
             v-if="service.icon === 'web'"
-            class="w-6 h-6 text-ctp-accent"
+            class="w-6 h-6 text-brand-primary"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -46,7 +46,7 @@ import { services } from '@/data/landing'
           </svg>
           <svg
             v-else-if="service.icon === 'mobile'"
-            class="w-6 h-6 text-ctp-accent"
+            class="w-6 h-6 text-brand-primary"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -65,15 +65,15 @@ import { services } from '@/data/landing'
         >
           {{ $t('services.' + service.id + '.title') }}
         </h3>
-        <p class="text-ctp-subtext1 mb-5 leading-relaxed">{{ $t('services.' + service.id + '.description') }}</p>
+        <p class="text-brand-text-muted mb-5 leading-relaxed">{{ $t('services.' + service.id + '.description') }}</p>
         <ul class="space-y-2">
           <li
             v-for="(bullet, index) in service.bullets"
             :key="index"
-            class="text-ctp-subtext0 text-sm"
+            class="text-brand-text-secondary text-sm"
           >
             <span
-              class="before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-ctp-accent before:inline-block before:mr-2"
+              class="before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-brand-primary before:inline-block before:mr-2"
             ></span>
             {{ $t('services.' + service.id + '.bullet.' + index) }}
           </li>

@@ -12,17 +12,17 @@ const { scrollTo } = useScrollTo()
     <div class="absolute inset-0 bg-aurora pointer-events-none"></div>
 
     <div class="max-w-5xl text-center relative z-10">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ctp-surface0 bg-ctp-base/50 mb-4 sm:mb-8 anim-fade-up anim-delay-0">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-border bg-brand-bg/50 mb-4 sm:mb-8 anim-fade-up anim-delay-0">
         <IsoVortinext :size="18" class="shrink-0" />
-        <span class="text-ctp-subtext0 text-sm">{{ $t('hero.badge') }}</span>
+        <span class="text-brand-text-secondary text-sm">{{ $t('hero.badge') }}</span>
       </div>
 
-      <h1 class="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 sm:mb-6 text-ctp-text anim-fade-up anim-delay-1">
+      <h1 class="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 sm:mb-6 text-brand-text anim-fade-up anim-delay-1">
         {{ $t('hero.title') }}<br />
         <span class="brand-gradient-text">{{ $t('hero.title_accent') }}</span>
       </h1>
 
-      <p class="text-base sm:text-lg md:text-xl text-ctp-subtext1 max-w-2xl mx-auto mb-6 sm:mb-10 anim-fade-up anim-delay-2">
+      <p class="text-base sm:text-lg md:text-xl text-brand-text-muted max-w-2xl mx-auto mb-6 sm:mb-10 anim-fade-up anim-delay-2">
         {{ $t('hero.subtitle') }}
       </p>
 
@@ -36,7 +36,7 @@ const { scrollTo } = useScrollTo()
         </a>
         <a
           href="#portafolio"
-          class="border border-ctp-surface2 text-ctp-text hover:border-ctp-accent hover:text-ctp-accent rounded-lg px-7 py-3.5 transition-all"
+          class="border border-brand-border-faint text-brand-text hover:border-brand-primary hover:text-brand-primary rounded-lg px-7 py-3.5 transition-all"
           @click.prevent="scrollTo({ href: '#portafolio' })"
         >
           {{ $t('hero.cta_secondary') }}
@@ -49,8 +49,8 @@ const { scrollTo } = useScrollTo()
 <style scoped>
 .bg-grid {
   background-image:
-  linear-gradient(var(--color-ctp-hero-grid) 1px, transparent 1px),
-  linear-gradient(90deg, var(--color-ctp-hero-grid) 1px, transparent 1px);
+  linear-gradient(var(--color-brand-grid) 1px, transparent 1px),
+  linear-gradient(90deg, var(--color-brand-grid) 1px, transparent 1px);
   background-size: 60px 60px;
   opacity: 0.15;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
@@ -58,7 +58,7 @@ const { scrollTo } = useScrollTo()
 }
 
 .bg-glow {
-  background: radial-gradient(ellipse 80% 60% at 50% 40%, var(--color-ctp-accent) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, var(--color-brand-primary) 0%, transparent 70%);
   opacity: 0.05;
   animation: pulse-glow 4s ease-in-out infinite;
 }

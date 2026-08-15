@@ -22,9 +22,9 @@ const gradientId = `vortinext-${useId()}`
   >
     <defs>
       <linearGradient :id="gradientId" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#0052ff" />
-        <stop offset="60%" stop-color="#7f00ff" />
-        <stop offset="100%" stop-color="#480ca8" />
+        <stop offset="0%" stop-color="var(--brand-primary)" />
+        <stop offset="60%" stop-color="var(--brand-violet)" />
+        <stop offset="100%" stop-color="var(--brand-deep)" />
       </linearGradient>
     </defs>
     <g :stroke="`url(#${gradientId})`" stroke-width="4" fill="none" stroke-linecap="round">
@@ -32,6 +32,6 @@ const gradientId = `vortinext-${useId()}`
       <path d="M 22 26 L 50 82 L 78 26" opacity="0.7" />
       <path d="M 38 42 L 50 66 L 62 42" opacity="0.5" />
     </g>
-    <circle cx="50" cy="50" r="2.5" fill="#0052ff" />
+    <circle cx="50" cy="50" r="2.5" fill="var(--brand-primary)" />
   </svg>
 </template>

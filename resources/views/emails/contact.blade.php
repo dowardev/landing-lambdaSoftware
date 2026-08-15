@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuevo mensaje de contacto</title>
 </head>
-<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-    <div style="background: #f8f9fa; border-radius: 8px; padding: 20px;">
-        <h2 style="color: #4a5568; margin-bottom: 20px;">Nuevo mensaje de contacto</h2>
+    <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #0f172a; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background: #f1f5f9; border-radius: 8px; padding: 20px;">
+        <h2 style="color: #0f172a; margin-bottom: 20px;">Nuevo mensaje de contacto</h2>
         
         <div style="background: white; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
             <p style="margin: 0 0 10px;"><strong>Nombre:</strong> {{ $name }}</p>
@@ -20,7 +20,7 @@
         </div>
     </div>
     
-    <p style="color: #718096; font-size: 12px; margin-top: 20px; text-align: center;">
+    <p style="color: #64748b; font-size: 12px; margin-top: 20px; text-align: center;">
         Enviado desde el formulario de contacto de Vortinext Labs
     </p>
 </body>
