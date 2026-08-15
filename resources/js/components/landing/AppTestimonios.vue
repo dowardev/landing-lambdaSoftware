@@ -10,19 +10,19 @@ const displayedTestimonials = computed(() => {
 </script>
 
 <template>
-  <section id="testimonios" class="bg-ctp-base py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+  <section id="testimonios" class="bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
-        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
+        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-brand-primary text-brand-primary"
       >
         {{ $t('sections.testimonios.badge') }}
       </span>
       <h2
-        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-4 text-ctp-text"
+        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-4 text-brand-text"
       >
         {{ $t('sections.testimonios.title') }}
       </h2>
-      <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
+      <p class="text-brand-text-muted text-lg max-w-xl mt-4 mx-auto">
         {{ $t('sections.testimonios.subtitle') }}
       </p>
     </div>
@@ -33,13 +33,13 @@ const displayedTestimonials = computed(() => {
       <div
         v-for="testimonial in displayedTestimonials"
         :key="testimonial.id"
-        class="p-6 sm:p-10 rounded-xl border border-ctp-surface0 bg-ctp-mantle shadow-sm hover:border-ctp-accent hover:-translate-y-1 hover:shadow-accent transition-all duration-300"
+        class="p-6 sm:p-10 rounded-xl border border-brand-border bg-brand-bg-soft shadow-sm hover:border-brand-primary hover:-translate-y-1 hover:shadow-accent transition-all duration-300"
       >
         <div class="flex items-center gap-1 mb-3">
           <svg
             v-for="star in 5"
             :key="star"
-            class="w-4 h-4 text-ctp-accent"
+            class="w-4 h-4 text-brand-primary"
             fill="currentColor"
             viewBox="0 0 20 20"
             xmlns="http://www.w3.org/2000/svg"
@@ -48,14 +48,14 @@ const displayedTestimonials = computed(() => {
               d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
             />
           </svg>
-          <span class="text-ctp-accent text-sm font-medium ml-2">
+          <span class="text-brand-primary text-sm font-medium ml-2">
             {{ testimonial.rating.toFixed(1) }}
           </span>
         </div>
 
-        <blockquote class="relative pl-6 italic text-ctp-text text-base mb-5 leading-relaxed">
+        <blockquote class="relative pl-6 italic text-brand-text text-base mb-5 leading-relaxed">
           <svg
-            class="absolute left-0 top-0 text-ctp-accent/40 w-6 h-6"
+            class="absolute left-0 top-0 text-brand-primary/40 w-6 h-6"
             fill="currentColor"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
@@ -76,12 +76,12 @@ const displayedTestimonials = computed(() => {
             :href="testimonial.url"
             target="_blank"
             rel="noopener"
-            class="text-ctp-text font-semibold underline decoration-dotted decoration-ctp-accent/50 hover:text-ctp-accent hover:decoration-solid transition-colors cursor-pointer"
+            class="text-brand-text font-semibold underline decoration-dotted decoration-brand-primary/50 hover:text-brand-primary hover:decoration-solid transition-colors cursor-pointer"
           >
             <span>{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
           </a>
-          <span v-else class="text-ctp-text font-semibold">{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
-          <span v-if="testimonial.url" class="flex items-center gap-1 text-ctp-accent text-sm">
+          <span v-else class="text-brand-text font-semibold">{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
+          <span v-if="testimonial.url" class="flex items-center gap-1 text-brand-primary text-sm">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="12"
@@ -96,7 +96,7 @@ const displayedTestimonials = computed(() => {
             </svg>
             {{ $t('testimonials.cliente_verificado') }} {{ testimonial.source === 'upwork' ? 'Upwork' : 'Workana' }}
           </span>
-          <span v-else class="flex items-center gap-1 text-ctp-accent text-sm">
+          <span v-else class="flex items-center gap-1 text-brand-primary text-sm">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="12"
@@ -119,14 +119,14 @@ const displayedTestimonials = computed(() => {
       <button
         v-if="!showAll"
         @click="showAll = true"
-        class="px-6 py-3 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-colors"
+        class="px-6 py-3 rounded-lg border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white dark:hover:bg-brand-border-strong dark:hover:text-brand-text transition-colors"
       >
         {{ $t('testimonials.ver_todos') }}
       </button>
       <button
         v-else
         @click="showAll = false"
-        class="px-6 py-3 rounded-lg border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white transition-colors"
+        class="px-6 py-3 rounded-lg border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white dark:hover:bg-brand-border-strong dark:hover:text-brand-text transition-colors"
       >
         {{ $t('testimonials.ver_menos') }}
       </button>

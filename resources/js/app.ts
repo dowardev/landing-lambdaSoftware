@@ -7,7 +7,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     progress: {
-        color: '#0052ff',
+        color: 'var(--brand-primary)',
     },
     setup({ el, App, props, plugin }) {
 const vueApp = createApp(App, props as unknown as Record<string, unknown>)

@@ -114,7 +114,7 @@ onKeyStroke('Tab', (e) => {
 <template>
   <nav
     class="fixed top-0 left-0 right-0 z-50 overflow-x-clip max-w-[100vw] transition-all duration-300"
-    :class="isScrolled ? 'bg-ctp-base/80 backdrop-blur-lg border-b border-ctp-surface0/50' : 'bg-ctp-base border-b border-ctp-surface0'"
+    :class="isScrolled ? 'bg-brand-bg/80 backdrop-blur-lg border-b border-brand-border/50' : 'bg-brand-bg border-b border-brand-border'"
   >
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-14">
@@ -129,7 +129,7 @@ onKeyStroke('Tab', (e) => {
           :key="link.id"
           :href="link.href"
           class="text-sm transition-colors cursor-pointer"
-          :class="activeSection === link.id ? 'text-ctp-accent font-semibold underline underline-offset-4 decoration-2' : 'text-ctp-text hover:text-ctp-accent'"
+          :class="activeSection === link.id ? 'text-brand-primary font-semibold underline underline-offset-4 decoration-2' : 'text-brand-text hover:text-brand-primary'"
           @click.prevent="scrollTo({ href: link.href })"
         >
           {{ $t('nav.' + link.id) }}
@@ -140,7 +140,7 @@ onKeyStroke('Tab', (e) => {
         <div class="hidden lg:flex items-center gap-2">
           <button
             @click="toggleThemeWithTransition()"
-            class="p-2 rounded-lg hover:bg-ctp-surface0 transition-colors"
+            class="p-2 rounded-lg hover:bg-brand-border transition-colors"
             :aria-label="$t('nav.cambiar_tema')"
           >
             <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -155,7 +155,7 @@ onKeyStroke('Tab', (e) => {
 
         <button
           ref="hamburgerRef"
-          class="lg:hidden p-2 rounded-lg hover:bg-ctp-surface0 transition-colors"
+          class="lg:hidden p-2 rounded-lg hover:bg-brand-border transition-colors"
           @click="toggleMenu"
           :aria-expanded="isMobileMenuOpen"
           :aria-controls="isMobileMenuOpen ? 'mobile-menu' : undefined"
@@ -179,21 +179,21 @@ onKeyStroke('Tab', (e) => {
       leave-from-class="opacity-100 translate-y-0"
       leave-to-class="opacity-0 -translate-y-4"
     >
-      <div v-if="isMobileMenuOpen" id="mobile-menu" ref="mobileMenuRef" class="lg:hidden border-t border-ctp-surface0 bg-ctp-crust" role="dialog" aria-modal="true" :aria-label="$t('nav.menu')">
+      <div v-if="isMobileMenuOpen" id="mobile-menu" ref="mobileMenuRef" class="lg:hidden border-t border-brand-border bg-brand-bg-deep" role="dialog" aria-modal="true" :aria-label="$t('nav.menu')">
         <div class="max-w-5xl mx-auto px-4 py-6 space-y-4">
           <a
           v-for="link in navLinks"
           :key="link.id"
           :href="link.href"
-          class="block text-ctp-text text-lg py-2 hover:text-ctp-accent transition-colors"
+          class="block text-brand-text text-lg py-2 hover:text-brand-primary transition-colors"
           @click.prevent="scrollToAndClose(link.href)"
         >
           {{ $t('nav.' + link.id) }}
         </a>
-        <div class="flex items-center justify-center gap-3 pt-4 border-t border-ctp-surface1">
+        <div class="flex items-center justify-center gap-3 pt-4 border-t border-brand-border-strong">
             <button
               @click="toggleThemeWithTransition()"
-              class="p-2 rounded-lg hover:bg-ctp-surface0 transition-colors"
+              class="p-2 rounded-lg hover:bg-brand-border transition-colors"
               :aria-label="$t('nav.cambiar_tema')"
             >
               <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -2,10 +2,10 @@
 </script>
 
 <template>
-  <section id="planes" class="bg-ctp-mantle py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+  <section id="planes" class="bg-brand-bg-soft py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
-        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-ctp-accent text-ctp-accent"
+        class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-brand-primary text-brand-primary"
       >
         {{ $t('sections.planes.badge') }}
       </span>
@@ -14,7 +14,7 @@
       >
         {{ $t('sections.planes.title') }}
       </h2>
-      <p class="text-ctp-subtext1 text-lg max-w-xl mt-4 mx-auto">
+      <p class="text-brand-text-muted text-lg max-w-xl mt-4 mx-auto">
         {{ $t('sections.planes.subtitle') }}
       </p>
     </div>
@@ -22,9 +22,9 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
       <!-- Plan 1: Continuidad Digital -->
       <div
-        class="p-6 sm:p-8 rounded-xl border border-ctp-surface0 bg-ctp-card shadow-sm hover:-translate-y-1 hover:shadow-accent hover:border-ctp-accent transition-all duration-300 flex flex-col"
+        class="p-6 sm:p-8 rounded-xl border border-brand-border bg-brand-card shadow-sm hover:-translate-y-1 hover:shadow-accent hover:border-brand-primary transition-all duration-300 flex flex-col"
       >
-        <span class="text-ctp-accent text-xs font-semibold uppercase tracking-wider">PLAN 1</span>
+        <span class="text-brand-primary text-xs font-semibold uppercase tracking-wider">PLAN 1</span>
         <h3
           class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl mt-3"
         >
@@ -32,9 +32,9 @@
         </h3>
         <div class="mt-4">
           <span class="text-3xl sm:text-4xl font-bold">{{ $t('planes.plan1.price') }}</span>
-          <span class="text-ctp-subtext0 text-sm">{{ $t('planes.plan1.per') }}</span>
+          <span class="text-brand-text-secondary text-sm">{{ $t('planes.plan1.per') }}</span>
         </div>
-        <span class="bg-ctp-base text-sm text-ctp-subtext0 font-medium rounded-lg px-4 py-2 mt-4">
+        <span class="bg-brand-bg text-sm text-brand-text-secondary font-medium rounded-lg px-4 py-2 mt-4">
           {{ $t('planes.plan1.tagline') }}
         </span>
         <ul class="mt-6 space-y-3 flex-1">
@@ -44,7 +44,7 @@
             class="flex items-start gap-3 text-sm"
           >
             <svg
-              class="w-5 h-5 text-ctp-accent shrink-0 mt-0.5"
+              class="w-5 h-5 text-brand-primary shrink-0 mt-0.5"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
@@ -56,14 +56,14 @@
             {{ $t('planes.plan1.feature.' + (i - 1)) }}
           </li>
         </ul>
-        <div class="mt-6 pt-4 border-t border-ctp-surface0">
-          <p class="text-xs text-ctp-subtext0">
-            <span class="font-semibold text-ctp-text">{{ $t('planes.plan1.ideal') }}</span>
+        <div class="mt-6 pt-4 border-t border-brand-border">
+          <p class="text-xs text-brand-text-secondary">
+            <span class="font-semibold text-brand-text">{{ $t('planes.plan1.ideal') }}</span>
           </p>
         </div>
         <a
           href="#contacto"
-          class="mt-6 inline-flex items-center justify-center border border-ctp-accent text-ctp-accent hover:bg-ctp-accent hover:text-white rounded-lg px-6 py-3 text-sm font-medium transition-all duration-300"
+          class="mt-6 inline-flex items-center justify-center border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white dark:hover:bg-brand-border-strong dark:hover:text-brand-text rounded-lg px-6 py-3 text-sm font-medium transition-all duration-300"
         >
           {{ $t('planes.plan1.cta') }}
           <svg
@@ -82,14 +82,14 @@
 
       <!-- Plan 2: Evolución de Producto (highlighted) -->
       <div
-        class="p-6 sm:p-8 rounded-xl border-ctp-mauve border-2 shadow-lg hover:scale-[1.03] hover:shadow-xl transition-all duration-300 flex flex-col relative bg-ctp-card"
+        class="p-6 sm:p-8 rounded-xl border-brand-violet border-2 shadow-lg hover:scale-[1.03] hover:shadow-xl transition-all duration-300 flex flex-col relative bg-brand-card"
       >
         <div
-          class="absolute -top-3 left-1/2 -translate-x-1/2 bg-ctp-mauve text-white text-xs font-semibold px-4 py-1 rounded-full whitespace-nowrap"
+          class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-violet text-white dark:bg-brand-border-strong dark:text-brand-violet text-xs font-semibold px-4 py-1 rounded-full whitespace-nowrap"
         >
           {{ $t('planes.plan2.badge') }}
         </div>
-        <span class="text-ctp-accent text-xs font-semibold uppercase tracking-wider mt-2">PLAN 2</span>
+        <span class="text-brand-primary text-xs font-semibold uppercase tracking-wider mt-2">PLAN 2</span>
         <h3
           class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl mt-3"
         >
@@ -97,9 +97,9 @@
         </h3>
         <div class="mt-4">
           <span class="text-3xl sm:text-4xl font-bold">{{ $t('planes.plan2.price') }}</span>
-          <span class="text-ctp-subtext0 text-sm">{{ $t('planes.plan2.per') }}</span>
+          <span class="text-brand-text-secondary text-sm">{{ $t('planes.plan2.per') }}</span>
         </div>
-        <span class="bg-ctp-mauve/10 text-ctp-mauve text-sm font-medium rounded-lg px-4 py-2 mt-4">
+        <span class="bg-brand-violet/10 text-brand-violet text-sm font-medium rounded-lg px-4 py-2 mt-4">
           {{ $t('planes.plan2.tagline') }}
         </span>
         <ul class="mt-6 space-y-3 flex-1">
@@ -109,7 +109,7 @@
             class="flex items-start gap-3 text-sm"
           >
             <svg
-              class="w-5 h-5 text-ctp-accent shrink-0 mt-0.5"
+              class="w-5 h-5 text-brand-primary shrink-0 mt-0.5"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
@@ -121,9 +121,9 @@
             {{ $t('planes.plan2.feature.' + (i - 1)) }}
           </li>
         </ul>
-        <div class="mt-6 pt-4 border-t border-ctp-surface0">
-          <p class="text-xs text-ctp-subtext0">
-            <span class="font-semibold text-ctp-text">{{ $t('planes.plan2.ideal') }}</span>
+        <div class="mt-6 pt-4 border-t border-brand-border">
+          <p class="text-xs text-brand-text-secondary">
+            <span class="font-semibold text-brand-text">{{ $t('planes.plan2.ideal') }}</span>
           </p>
         </div>
         <a
@@ -146,7 +146,7 @@
       </div>
     </div>
 
-    <p class="text-center text-ctp-subtext0 text-sm mt-12 reveal">
+    <p class="text-center text-brand-text-secondary text-sm mt-12 reveal">
       {{ $t('planes.footer') }}
     </p>
   </section>
