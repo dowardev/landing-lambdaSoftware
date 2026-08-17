@@ -37,7 +37,72 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
+      <!-- Plan 3: Landing Express -->
+      <div
+        class="p-6 sm:p-8 rounded-xl border border-brand-border bg-brand-card shadow-sm hover:-translate-y-1 hover:shadow-accent hover:border-brand-primary transition-all duration-300 flex flex-col relative"
+      >
+        <div
+          class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-primary text-white text-xs font-semibold px-4 py-1 rounded-full whitespace-nowrap"
+        >
+          {{ $t('planes.plan3.badge') }}
+        </div>
+        <span class="text-brand-primary text-xs font-semibold uppercase tracking-wider mt-2">EXPRESS</span>
+        <h3
+          class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl mt-3"
+        >
+          {{ $t('planes.plan3.name') }}
+        </h3>
+        <div class="mt-4">
+          <span class="text-3xl sm:text-4xl font-bold">{{ $t('planes.plan3.price') }}</span>
+          <span class="text-brand-text-secondary text-sm">{{ $t('planes.plan3.per') }}</span>
+        </div>
+        <span class="bg-brand-bg text-sm text-brand-text-secondary font-medium rounded-lg px-4 py-2 mt-4">
+          {{ $t('planes.plan3.tagline') }}
+        </span>
+        <ul class="mt-6 space-y-3 flex-1">
+          <li
+            v-for="i in 6"
+            :key="'plan3-f-' + (i - 1)"
+            class="flex items-start gap-3 text-sm"
+          >
+            <svg
+              class="w-5 h-5 text-brand-primary shrink-0 mt-0.5"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="3"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            {{ $t('planes.plan3.feature.' + (i - 1)) }}
+          </li>
+        </ul>
+        <div class="mt-6 pt-4 border-t border-brand-border">
+          <p class="text-xs text-brand-text-secondary">
+            <span class="font-semibold text-brand-text">{{ $t('planes.plan3.ideal') }}</span>
+          </p>
+        </div>
+        <a
+          href="#contacto"
+          class="mt-6 inline-flex items-center justify-center border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white dark:hover:bg-brand-border-strong dark:hover:text-brand-text rounded-lg px-6 py-3 text-sm font-medium transition-all duration-300"
+        >
+          {{ $t('planes.plan3.cta') }}
+          <svg
+            class="w-4 h-4 ml-2"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+
       <!-- Plan 1: Continuidad Digital -->
       <div
         class="p-6 sm:p-8 rounded-xl border border-brand-border bg-brand-card shadow-sm hover:-translate-y-1 hover:shadow-accent hover:border-brand-primary transition-all duration-300 flex flex-col"
@@ -164,7 +229,11 @@
       </div>
     </div>
 
-    <p class="text-center text-brand-text-secondary text-sm mt-12 reveal">
+    <p class="text-center text-brand-text-secondary text-xs sm:text-sm mt-8 reveal max-w-4xl mx-auto leading-relaxed">
+      {{ $t('planes.addon') }}
+    </p>
+
+    <p class="text-center text-brand-text-secondary text-sm mt-12 reveal max-w-4xl mx-auto">
       {{ $t('planes.footer') }}
     </p>
   </section>
