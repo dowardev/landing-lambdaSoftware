@@ -8,12 +8,17 @@ All notable changes to this project will be documented in this file.
 - Production portfolio projects added to the portfolio section: OneSpend, HerdrateUI, and Sso (with es, en-US, pt-BR translations)
 - AI-powered translations with lingo.dev (`i18n.json` config, `i18n.lock`, `LINGODOTDEV_API_KEY` in `.env`)
 - lingo.dev CLI dependency and auto-translation of `en-US.json` and `pt-BR.json` from Spanish source
+- Plan 3 "Landing Express": one-page landing plan at a single $8,000–$12,000 MXN payment, with es/en-US/pt-BR translations
+- Add-on "Guardia 24/7": $2,000 MXN/mes 24/7 support with <2h response for critical incidents, 2h resolution included
 
 ### Changed
 - Portfolio project links updated: LifeLine → lifeline.dowar.xyz, Blog → dowar.xyz, Sso → gitlab.com/dowardev/sso
 - LifeLine stack now includes Capacitor; Ionic extra components stack now includes Angular and React
 - DEPLOY.md and AGENTS.md i18n documentation rewritten from Crowdin to lingo.dev workflow
 - Refreshed `en-US.json` (143/177) and `pt-BR.json` (139/177) translations via lingo.dev
+- Plan rates restructured: Plan 1 $3,000–$3,500, Plan 2 $7,500–$8,500 at 15 hrs/mes; extra-hour rate unified to $700–$750 MXN/hr
+- Plan 2 no longer promises App Store/Mac deployment (Play Store, Windows/Linux)
+- Plans footer copy updated: custom quote by modules instead of generic personalized quote
 
 ### Removed
 - Plants.id project removed from the portfolio section
