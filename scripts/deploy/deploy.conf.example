@@ -15,10 +15,10 @@ PROJECT_TYPE="single"
 BUILD_CMD="npm run build:ssr"
 
 # Files to exclude from tarball
-ARTIFACT_EXCLUDES=".git node_modules vendor .env* storage/* bootstrap/cache/*.php"
+ARTIFACT_EXCLUDES=".git node_modules vendor .env* storage/* bootstrap/cache/*.php public/hot public/fonts-manifest.dev.json"
 
 # Remote commands after extract (on server)
-REMOTE_CMD="composer install --no-dev --optimize-autoloader && php artisan migrate --force && php artisan config:cache && php artisan route:cache"
+REMOTE_CMD="rm -f public/hot public/fonts-manifest.dev.json && composer install --no-dev --optimize-autoloader && php artisan migrate --force && php artisan config:cache && php artisan route:cache"
 
 # ============================================================
 # Version Check (optional)
