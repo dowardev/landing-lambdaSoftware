@@ -12,21 +12,7 @@
                 <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width:560px;background-color:#16203a;border-radius:16px;overflow:hidden;">
                     <tr>
                         <td align="center" style="padding:40px 32px 24px;background-color:#0f1830;">
-                            <svg width="56" height="56" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
-                                <defs>
-                                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#0052ff"/>
-                                        <stop offset="60%" stop-color="#7f00ff"/>
-                                        <stop offset="100%" stop-color="#480ca8"/>
-                                    </linearGradient>
-                                </defs>
-                                <g stroke="url(#g)" stroke-width="4" fill="none" stroke-linecap="round">
-                                    <path d="M 6 10 L 50 98 L 94 10" stroke-width="6" opacity="0.9"/>
-                                    <path d="M 22 26 L 50 82 L 78 26" opacity="0.7"/>
-                                    <path d="M 38 42 L 50 66 L 62 42" opacity="0.5"/>
-                                </g>
-                                <circle cx="50" cy="50" r="2.5" fill="#0052ff"/>
-                            </svg>
+                            <img src="{{ $message->embed(public_path('images/vortinext-isotipo-transparente.png')) }}" alt="Vortinext Labs" width="56" height="56" style="display:block;width:56px;height:56px;">
                             <h1 style="margin:16px 0 0 0;font-size:22px;font-weight:700;color:#f1f5f9;letter-spacing:-0.3px;">
                                 Vortinext Labs
                             </h1>
