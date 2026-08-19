@@ -51,4 +51,47 @@ class ContactControllerTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHasErrors(['name', 'email', 'message']);
     }
+
+    public function test_store_returns_error_when_admin_email_fails()
+    {
+        Mail::shouldReceive('to')
+            ->once()
+            ->andThrow(new \Exception('smtp down'));
+
+        $response = $this->post('/contacto', [
+            'name' => 'Juan Pérez',
+            'email' => 'juan@example.com',
+            'message' => 'Hola, quiero información',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('error');
+        $response->assertSessionMissing('success');
+    }
+
+    public function test_store_returns_warning_when_confirmation_email_fails()
+    {
+        Mail::shouldReceive('to')
+            ->andReturnUsing(function ($address) {
+                if ($address === config('mail.from.address')) {
+                    return new class
+                    {
+                        public function send($mailable): void {}
+                    };
+                }
+
+                throw new \Exception('smtp down');
+            });
+
+        $response = $this->post('/contacto', [
+            'name' => 'Juan Pérez',
+            'email' => 'juan@example.com',
+            'message' => 'Hola, quiero información',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('warning');
+        $response->assertSessionMissing('success');
+        $response->assertSessionMissing('error');
+    }
 }

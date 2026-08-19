@@ -123,6 +123,7 @@
   "contacto.enviando": "Enviando...",
   "contacto.exito": "Mensaje enviado correctamente. Nos pondremos en contacto pronto.",
   "contacto.error_envio": "Error al enviar. Intenta de nuevo.",
+  "contacto.warning_confirmacion": "Recibimos tu mensaje, pero no pudimos enviarte el correo de confirmación.",
   "contacto.validation_nombre": "Ingresa tu nombre",
   "contacto.validation_email": "Ingresa un email válido",
   "contacto.validation_mensaje": "Ingresa tu mensaje",

@@ -18,7 +18,7 @@
 
 import { ref } from 'vue'
 
-type ToastType = 'success' | 'error'
+type ToastType = 'success' | 'error' | 'warning'
 
 interface ToastState {
   visible: boolean

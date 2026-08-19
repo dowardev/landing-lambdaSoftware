@@ -24,6 +24,7 @@
   --color-brand-violet: var(--brand-violet);
   --color-brand-deep: var(--brand-deep);
   --color-brand-success: var(--brand-success);
+  --color-brand-warning: var(--brand-warning);
   --color-brand-grid: var(--brand-grid);
   --color-brand-card: var(--brand-card);
   --color-brand-error: var(--brand-error);
@@ -46,6 +47,7 @@
   --brand-violet: #7f00ff;
   --brand-deep: #480ca8;
   --brand-success: #15803d;
+  --brand-warning: #d97706;
   --brand-card: #ffffff;
   --brand-error: #dc2626;
 }
@@ -67,6 +69,7 @@
   --brand-violet: #a78bfa;
   --brand-deep: #8b5cf6;
   --brand-success: #4ade80;
+  --brand-warning: #fbbf24;
   --brand-card: #16203a;
   --brand-error: #f87171;
 }

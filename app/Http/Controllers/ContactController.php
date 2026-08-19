@@ -62,6 +62,8 @@ class ContactController extends Controller
             );
         } catch (\Throwable $e) {
             Log::warning('Error enviando confirmación a usuario: '.$e->getMessage());
+
+            return back()->with('warning', 'Recibimos tu mensaje, pero no pudimos enviarte el correo de confirmación.');
         }
 
         return back()->with('success', 'Mensaje enviado correctamente. Nos pondremos en contacto pronto.');

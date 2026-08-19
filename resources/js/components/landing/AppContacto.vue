@@ -27,7 +27,7 @@ const { t } = useI18n()
 const { show } = useToast()
 
 const page = usePage()
-const flash = computed(() => (page.props.flash ?? {}) as { success?: string; error?: string })
+const flash = computed(() => (page.props.flash ?? {}) as { success?: string; error?: string; warning?: string })
 
 const form = useForm({
   name: '',
@@ -85,10 +85,23 @@ function submit() {
   }
 
   form.post('/contacto', {
-    onSuccess: () => {
+    preserveScroll: true,
+    onSuccess: (page) => {
+      const flash = page.props.flash as { success?: string; error?: string; warning?: string } | undefined
+
+      if (flash?.error) {
+        show(t('contacto.error_envio'), 'error')
+
+        return
+      }
+
       form.reset()
-      show(t('contacto.exito'), 'success')
-      document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })
+
+      if (flash?.warning) {
+        show(t('contacto.warning_confirmacion'), 'warning')
+      } else {
+        show(t('contacto.exito'), 'success')
+      }
     },
     onError: () => {
       show(t('contacto.error_envio'), 'error')
@@ -240,6 +253,9 @@ function submit() {
           </div>
           <div v-else-if="flash.error" class="text-center">
             <p class="text-brand-error text-sm">{{ flash.error }}</p>
+          </div>
+          <div v-else-if="flash.warning" class="text-center">
+            <p class="text-brand-warning text-sm">{{ flash.warning }}</p>
           </div>
         </form>
       </div>
