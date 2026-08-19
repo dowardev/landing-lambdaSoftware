@@ -19,6 +19,12 @@ All notable changes to this project will be documented in this file.
 - Plan rates restructured: Plan 1 $3,000–$3,500, Plan 2 $7,500–$8,500 at 15 hrs/mes; extra-hour rate unified to $700–$750 MXN/hr
 - Plan 2 no longer promises App Store/Mac deployment (Play Store, Windows/Linux)
 - Plans footer copy updated: custom quote by modules instead of generic personalized quote
+- Contact confirmation email now embeds the real Vortinext logo instead of the placeholder inline SVG
+- Contact flash messages now flow through i18n keys (`contacto.exito`, `contacto.error_envio`, `contacto.warning_confirmacion`) so the inline form message and the toast render in the user's locale (es, en-US, pt-BR)
+
+### Fixed
+- Contact form no longer reports false success when the confirmation email fails: admin email failure surfaces an `error`, confirmation email failure surfaces a `warning`, and only a fully successful send shows `success`
+- Footer uses the official Bluesky brand icon
 
 ### Removed
 - Plants.id project removed from the portfolio section
