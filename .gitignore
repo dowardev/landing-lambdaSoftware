@@ -5,6 +5,10 @@
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
+
+# Wayfinder-generated route/action definitions (regenerated on build)
+/resources/js/routes/
+/resources/js/actions/
 /storage/*.key
 /storage/pail
 /vendor

@@ -112,12 +112,15 @@ deploy:
         --exclude='storage/framework/sessions/*'
         --exclude='storage/framework/views/*'
         --exclude='bootstrap/cache/*.php'
+        --exclude='public/hot'
+        --exclude='public/fonts-manifest.dev.json'
         .
     - scp -P "$SSH_PORT" /tmp/deploy.tar.gz "$SSH_USER@$SSH_HOST:/tmp/deploy.tar.gz"
     - ssh -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
         mkdir -p $DEPLOY_PATH &&
         tar -xzf /tmp/deploy.tar.gz -C $DEPLOY_PATH &&
         cd $DEPLOY_PATH &&
+        rm -f public/hot public/fonts-manifest.dev.json &&
         composer install --no-dev --optimize-autoloader &&
         php artisan migrate --force &&
         php artisan config:cache &&
@@ -156,12 +159,15 @@ rollback:
         --exclude='storage/framework/sessions/*'
         --exclude='storage/framework/views/*'
         --exclude='bootstrap/cache/*.php'
+        --exclude='public/hot'
+        --exclude='public/fonts-manifest.dev.json'
         .
     - scp -P "$SSH_PORT" /tmp/deploy.tar.gz "$SSH_USER@$SSH_HOST:/tmp/deploy.tar.gz"
     - ssh -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
         mkdir -p $DEPLOY_PATH &&
         tar -xzf /tmp/deploy.tar.gz -C $DEPLOY_PATH &&
         cd $DEPLOY_PATH &&
+        rm -f public/hot public/fonts-manifest.dev.json &&
         composer install --no-dev --optimize-autoloader &&
         php artisan migrate --force &&
         php artisan config:cache &&
