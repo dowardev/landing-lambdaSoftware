@@ -90,7 +90,7 @@ function submit() {
       const flash = page.props.flash as { success?: string; error?: string; warning?: string } | undefined
 
       if (flash?.error) {
-        show(t('contacto.error_envio'), 'error')
+        show(t(flash.error), 'error')
 
         return
       }
@@ -98,9 +98,9 @@ function submit() {
       form.reset()
 
       if (flash?.warning) {
-        show(t('contacto.warning_confirmacion'), 'warning')
+        show(t(flash.warning), 'warning')
       } else {
-        show(t('contacto.exito'), 'success')
+        show(t(flash?.success ?? 'contacto.exito'), 'success')
       }
     },
     onError: () => {
@@ -249,13 +249,13 @@ function submit() {
             {{ $t(form.processing ? 'contacto.enviando' : 'contacto.enviar') }}
           </button>
           <div v-if="flash.success" class="text-center">
-            <p class="text-brand-success text-sm">{{ flash.success }}</p>
+            <p class="text-brand-success text-sm">{{ $t(flash.success) }}</p>
           </div>
           <div v-else-if="flash.error" class="text-center">
-            <p class="text-brand-error text-sm">{{ flash.error }}</p>
+            <p class="text-brand-error text-sm">{{ $t(flash.error) }}</p>
           </div>
           <div v-else-if="flash.warning" class="text-center">
-            <p class="text-brand-warning text-sm">{{ flash.warning }}</p>
+            <p class="text-brand-warning text-sm">{{ $t(flash.warning) }}</p>
           </div>
         </form>
       </div>

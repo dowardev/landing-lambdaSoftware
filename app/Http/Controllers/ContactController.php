@@ -53,7 +53,7 @@ class ContactController extends Controller
         } catch (\Throwable $e) {
             Log::error('Error enviando email a empresa: '.$e->getMessage());
 
-            return back()->with('error', 'Error al enviar el mensaje. Inténtalo más tarde.')->withInput();
+            return back()->with('error', 'contacto.error_envio')->withInput();
         }
 
         try {
@@ -63,10 +63,10 @@ class ContactController extends Controller
         } catch (\Throwable $e) {
             Log::warning('Error enviando confirmación a usuario: '.$e->getMessage());
 
-            return back()->with('warning', 'Recibimos tu mensaje, pero no pudimos enviarte el correo de confirmación.');
+            return back()->with('warning', 'contacto.warning_confirmacion');
         }
 
-        return back()->with('success', 'Mensaje enviado correctamente. Nos pondremos en contacto pronto.');
+        return back()->with('success', 'contacto.exito');
     }
 
     private function detectLocaleFromBrowser(?string $acceptLanguage): ?string
