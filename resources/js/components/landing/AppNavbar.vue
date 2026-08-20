@@ -160,19 +160,18 @@ onKeyStroke('Tab', (e) => {
         </a>
 
         <div class="hidden lg:flex items-center gap-4">
-        <a
-          v-for="link in navLinks"
-          :key="link.id"
-          :href="link.href"
-          class="text-sm transition-colors cursor-pointer"
-          :class="activeSection === link.id ? 'text-brand-primary font-semibold underline underline-offset-4 decoration-2' : 'text-brand-text hover:text-brand-primary'"
-          :aria-current="activeSection === link.id ? 'true' : undefined"
-          @click="(e: MouseEvent) => { if (!isModifierClick(e)) { e.preventDefault(); scrollTo({ href: link.href }) } }"
-        >
-          {{ $t('nav.' + link.id) }}
-        </a>
-
-      </div>
+          <a
+            v-for="link in navLinks"
+            :key="link.id"
+            :href="link.href"
+            class="text-sm transition-colors cursor-pointer"
+            :class="activeSection === link.id ? 'text-brand-primary font-semibold underline underline-offset-4 decoration-2' : 'text-brand-text hover:text-brand-primary'"
+            :aria-current="activeSection === link.id ? 'location' : undefined"
+            @click="(e: MouseEvent) => { if (!isModifierClick(e)) { e.preventDefault(); scrollTo({ href: link.href }) } }"
+          >
+            {{ $t('nav.' + link.id) }}
+          </a>
+        </div>
 
         <div class="hidden lg:flex items-center gap-2">
           <button
@@ -221,16 +220,16 @@ onKeyStroke('Tab', (e) => {
       <div v-if="isMobileMenuOpen" id="mobile-menu" ref="mobileMenuRef" class="lg:hidden border-t border-brand-border bg-brand-bg-deep" role="dialog" aria-modal="true" :aria-label="$t('nav.menu')">
         <div class="max-w-5xl mx-auto px-4 py-6 space-y-4">
           <a
-          v-for="link in navLinks"
-          :key="link.id"
-          :href="link.href"
-          class="block text-brand-text text-lg py-2 hover:text-brand-primary transition-colors"
-          :aria-current="activeSection === link.id ? 'true' : undefined"
-          @click="(e: MouseEvent) => { if (!isModifierClick(e)) { e.preventDefault(); scrollToAndClose(link.href) } }"
-        >
-          {{ $t('nav.' + link.id) }}
-        </a>
-        <div class="flex items-center justify-center gap-3 pt-4 border-t border-brand-border-strong">
+            v-for="link in navLinks"
+            :key="link.id"
+            :href="link.href"
+            class="block text-brand-text text-lg py-2 hover:text-brand-primary transition-colors"
+            :aria-current="activeSection === link.id ? 'location' : undefined"
+            @click="(e: MouseEvent) => { if (!isModifierClick(e)) { e.preventDefault(); scrollToAndClose(link.href) } }"
+          >
+            {{ $t('nav.' + link.id) }}
+          </a>
+          <div class="flex items-center justify-center gap-3 pt-4 border-t border-brand-border-strong">
             <button
               type="button"
               @click="toggleThemeWithTransition()"

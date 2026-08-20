@@ -28,7 +28,7 @@ function isModifierClick(event: MouseEvent) {
 </script>
 
 <template>
-  <section id="hero" class="scroll-mt-14 min-h-[calc(100vh-3.5rem)] min-h-[calc(100dvh-3.5rem)] flex items-center justify-center py-8 sm:py-12 md:py-16 lg:py-32 px-4 sm:px-8 relative overflow-hidden">
+  <section id="hero" class="scroll-mt-[var(--nav-height)] min-h-[calc(100vh-var(--nav-height))] min-h-[calc(100dvh-var(--nav-height))] flex items-center justify-center py-8 sm:py-12 md:py-16 lg:py-32 px-4 sm:px-8 relative overflow-hidden">
     <div class="absolute inset-0 bg-grid pointer-events-none"></div>
     <div class="absolute inset-0 bg-glow pointer-events-none"></div>
     <div class="absolute inset-0 bg-aurora pointer-events-none"></div>

@@ -16,7 +16,22 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-const NAVBAR_OFFSET = 56 // matches the fixed navbar height (h-14)
+// Reads the fixed navbar height from the --nav-height CSS variable (app.css),
+// the single source of truth shared with scroll-mt utilities and section offsets.
+// Evaluated lazily at call time (not module load) so it is SSR-safe: on the
+// server there is no `document`, so we fall back to the known navbar height (h-14).
+const NAVBAR_OFFSET = 56 // matches the fixed navbar height (h-14), also the SSR fallback
+
+function getNavbarOffset(): number {
+  if (typeof document === 'undefined') {
+    return NAVBAR_OFFSET
+  }
+
+  const value = getComputedStyle(document.documentElement).getPropertyValue('--nav-height')
+  const parsed = Number.parseInt(value, 10)
+
+  return Number.isNaN(parsed) ? NAVBAR_OFFSET : parsed
+}
 
 export function useScrollTo() {
   const scrollTo = (params: { href: string; afterScroll?: () => void }) => {
@@ -25,7 +40,7 @@ export function useScrollTo() {
     const el = document.getElementById(id)
 
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET
+      const top = el.getBoundingClientRect().top + window.scrollY - getNavbarOffset()
       window.scrollTo({ top, behavior: 'smooth' })
     }
 

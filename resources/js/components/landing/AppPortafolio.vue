@@ -21,7 +21,7 @@ import { portfolio } from '@/data/landing'
 </script>
 
 <template>
-  <section id="portafolio" class="scroll-mt-14 bg-brand-bg-soft py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+  <section id="portafolio" class="scroll-mt-[var(--nav-height)] bg-brand-bg-soft py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-brand-primary text-brand-primary">
         {{ $t('sections.portafolio.badge') }}

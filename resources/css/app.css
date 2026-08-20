@@ -31,6 +31,8 @@
 }
 
 :root {
+  /* Fixed navbar height (h-14) — single source of truth for scroll offsets */
+  --nav-height: 56px;
   --brand-grid: #cbd5e1;
   --brand-bg: #f8fafc;
   --brand-bg-soft: #f1f5f9;
