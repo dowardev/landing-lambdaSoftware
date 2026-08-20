@@ -4,7 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-08-19
+
 ### Added
+
 - Production portfolio projects added to the portfolio section: OneSpend, HerdrateUI, and Sso (with es, en-US, pt-BR translations)
 - AI-powered translations with lingo.dev (`i18n.json` config, `i18n.lock`, `LINGODOTDEV_API_KEY` in `.env`)
 - lingo.dev CLI dependency and auto-translation of `en-US.json` and `pt-BR.json` from Spanish source
@@ -12,6 +15,7 @@ All notable changes to this project will be documented in this file.
 - Add-on "Guardia 24/7": $2,000 MXN/mes 24/7 support with <2h response for critical incidents, 2h resolution included
 
 ### Changed
+
 - Portfolio project links updated: LifeLine → lifeline.dowar.xyz, Blog → dowar.xyz, Sso → gitlab.com/dowardev/sso
 - LifeLine stack now includes Capacitor; Ionic extra components stack now includes Angular and React
 - DEPLOY.md and AGENTS.md i18n documentation rewritten from Crowdin to lingo.dev workflow
@@ -23,61 +27,72 @@ All notable changes to this project will be documented in this file.
 - Contact flash messages now flow through i18n keys (`contacto.exito`, `contacto.error_envio`, `contacto.warning_confirmacion`) so the inline form message and the toast render in the user's locale (es, en-US, pt-BR)
 
 ### Fixed
+
 - Contact form no longer reports false success when the confirmation email fails: admin email failure surfaces an `error`, confirmation email failure surfaces a `warning`, and only a fully successful send shows `success`
 - Footer uses the official Bluesky brand icon
 
 ### Removed
+
 - Plants.id project removed from the portfolio section
 - Crowdin integration: `crowdin.yml`, `@crowdin/cli` dependency, and `crowdin:upload`/`crowdin:download` scripts
 
 ## [0.14.0] - 2026-08-10
 
 ### Fixed
+
 - Deploy script glob expansion disabled while building tarball excludes, preventing local `.env` files from reaching the server
 - Remote deploy creates `storage/framework/{views,cache/data,sessions}` before `artisan`, fixing "Please provide a valid cache path"
 
 ## [0.13.0] - 2026-08-09
 
 ### Added
+
 - Unified hardened deploy script with safety checks, dry-run, and npm/composer version checks (`scripts/deploy/deploy.sh` + `deploy.conf`)
 - Optional setup script upload to the server (`SETUP_SCRIPT`)
 
 ## [0.12.1] - 2026-07-29
 
 ### Fixed
+
 - TypeScript errors blocking SSR: `InertiaAppProps` type cast + null-safe `mount(el!)` in app.ts
 - Invalid `key` option in `useDark` config (useTheme.ts) → `storageKey` per @vueuse/core v12 API
 - ESLint curly-brace and indentation errors in AppContacto.vue, AppNavbar.vue, useToast.ts
 
 ### Changed
+
 - eslint.config.js: ignore `guides/**`, `analyze*.mjs`, `audit.mjs`, `verify.mjs` (non-production files)
 
 ## [0.12.0] - 2026-06-22
 
 ### Added
+
 - Skip-to-content link for keyboard accessibility (AppLayout.vue)
 - Focus trap for mobile navigation menu (Tab cycle, auto-focus, aria-modal, return focus on close)
 - Loading spinner on contact form submit button during processing
 - `contacto.enviando` translation key to all locales (en, es, pt-BR)
 
 ### Fixed
+
 - SSR crash by guarding `localStorage`/`navigator` access with `typeof window !== 'undefined'` in i18n.ts
 - Truncated SVG paths for Electron, MySQL, and cPanel technology icons
 - Plan 2 card right border clipped by parent grid overflow with `overflow-x-clip`
 - Focus-visible outline styles overridden by component styles
 
 ### Changed
+
 - Replaced inline animation styles in AppHero.vue with reusable CSS classes (`anim-fade-up`, `anim-delay-*`)
 - Plan 2 card scale effect moved from persistent `md:scale-[1.03]` to interactive `hover:scale-[1.03]`
 
 ## [0.11.0] - 2026-06-13
 
 ### Added
+
 - Toast notification system (AppToast.vue, useToast.ts composable)
 - Email confirmation functionality (ContactMessage Mailable, ContactConfirmation.php, email templates)
 - Multilingual support for contact form emails (language files)
 
 ### Changed
+
 - Modified contact form handling in ContactController.php
 - Updated AppContacto.vue to integrate toast notifications and email confirmation
 - Updated AppLayout.vue to include toast container
@@ -87,6 +102,7 @@ All notable changes to this project will be documented in this file.
 ## [0.10.0] - 2026-06-11
 
 ### Changed
+
 - Replaced placeholder social links (Twitter/X, LinkedIn) with Bluesky and updated Mastodon profile URL in AppFooter
 - Removed unused `social.twitter` and `social.linkedin` i18n keys from all three locale files
 - Added `social.bluesky` i18n key to all locale files (es, en-US, pt-BR)
@@ -94,11 +110,13 @@ All notable changes to this project will be documented in this file.
 ## [0.9.0] - 2026-06-11
 
 ### Added
+
 - New `--ctp-card` CSS token for card backgrounds (light: `#ffffff`, dark: `#161e2e`)
 - New `--ctp-error` CSS token for validation error states (light: `#ef4444`, dark: `#f87171`)
 - `color-scheme` CSS property scoped by theme class for native control theming
 
 ### Changed
+
 - Unfied dark mode to a single mechanism: all `dark:` prefixed Tailwind classes removed from Vue components — theming now flows entirely through CSS custom properties redefined in `.dark {}`
 - Refactored card backgrounds across 4 components (Contacto, Planes, Portafolio, Tecnologías) to use `bg-ctp-card` instead of `bg-ctp-mantle dark:bg-ctp-crust`
 - Refactored validation error colors in Contacto form to use `text-ctp-error` / `border-ctp-error` instead of `text-red-500 dark:text-red-400`
@@ -110,18 +128,21 @@ All notable changes to this project will be documented in this file.
 - Made `toggleTheme` internal-only in `useTheme` composable
 
 ### Fixed
+
 - Dark mode fog overlay caused by scoped CSS `:global(.dark)` rule in `AppHero.vue` compiling to bare `.dark { opacity: 0.1 }`
 - Plan 1 tagline background (`bg-ctp-mantle`) nearly invisible on dark card (`#121a29` on `#161e2e`) — changed to `bg-ctp-base` for proper contrast
 
 ## [0.8.0] - 2026-05-27
 
 ### Added
+
 - Client-side form validation with i18n error messages for contact form (name, email, message)
 - History URL updates via scroll spy in navbar
 - Theme transition using View Transitions API (`toggleThemeWithTransition`)
 - CSS color variables: `--ctp-flamingo`, `--ctp-blue`, `--ctp-teal` (light + dark)
 
 ### Changed
+
 - Floating labels: moved from Tailwind arbitrary variants (`peer-[:not(:placeholder-shown)]`) to scoped CSS for reliable rendering
 - `useScrollTo` composable: migrated to named parameters pattern per project convention
 - `useScrollY` composable: moved `scrollY` ref inside function scope + `shallowRef` to avoid singleton state
@@ -139,6 +160,7 @@ All notable changes to this project will be documented in this file.
 - Navbar CTA "Contáctanos" link removed from both desktop and mobile menus
 
 ### Fixed
+
 - Floating label position not updating on filled inputs without focus
 - `useScrollY` shared mutable `ref` outside composable causing potential duplicate listeners
 - `useScrollTo` wrong indentation on closing brace
@@ -148,6 +170,7 @@ All notable changes to this project will be documented in this file.
 ## [0.7.0] - 2026-05-21
 
 ### Changed
+
 - Reduce vertical padding on all sections (`py-24` → `py-12 sm:py-16 md:py-20 lg:py-24`) for better mobile landscape support
 - Reduce section header margin (`mb-16` → `mb-8 sm:mb-12 md:mb-16`)
 - Move navbar desktop links breakpoint from `md` to `lg` to prevent overflow on landscape phones
@@ -157,6 +180,7 @@ All notable changes to this project will be documented in this file.
 - Widen Tecnologías max-width from `max-w-5xl` to `max-w-6xl` so `xl:grid-cols-5` activates correctly
 
 ### Fixed
+
 - Hero section forcing full viewport height on landscape tablets/phones
 - Navbar links overflowing and being clipped on landscape mobile devices (844-846px wide)
 - `xl:grid-cols-5` grid never activating in Tecnologías due to container being narrower than `xl` breakpoint
@@ -164,17 +188,20 @@ All notable changes to this project will be documented in this file.
 ## [0.6.0] - 2026-05-21
 
 ### Changed
+
 - Navbar: Rewrote mobile menu as inline dropdown with Teleport + v-if instead of fixed bottom sheet overlay
 - Navbar: Added scroll lock (`useScrollLock`) and Escape key dismiss when mobile menu is open
 - Navbar: Removed `backdrop-blur-xl` and transparency (`bg-ctp-base/80`) in favor of solid `bg-ctp-base`
 - Layout: Added `overflow-x-clip` to root container to prevent horizontal overflow
 
 ### Fixed
+
 - Navbar horizontal overflow caused by mobile menu positioning
 
 ## [0.5.0] - 2026-05-19
 
 ### Added
+
 - Oxlint linter with `.oxlintrc.json` configuration (plugins: eslint, typescript, unicorn, oxc, vue)
 - Oxfmt formatter with `.oxfmtrc.json` configuration (semi: false, singleQuote: true)
 - `eslint-plugin-oxlint` integration to sync oxlint rules with ESLint via `buildFromOxlintConfigFile`
@@ -182,6 +209,7 @@ All notable changes to this project will be documented in this file.
 - `lint:oxlint` and `lint:eslint` scripts for granular lint control
 
 ### Changed
+
 - Replaced Prettier with oxfmt for JavaScript/TypeScript formatting
 - `format` and `format:check` scripts now target `resources/js/` with oxfmt
 - `lint` script now runs oxlint and eslint sequentially via `run-s`
@@ -191,12 +219,14 @@ All notable changes to this project will be documented in this file.
 ## [0.4.0] - 2026-05-18
 
 ### Added
+
 - Accessibility: `aria-expanded` attribute on mobile menu toggle button
 - Accessibility: Screen reader labels for contact form inputs (sr-only)
 - Accessibility: Global `prefers-reduced-motion` support to disable animations for users who prefer reduced motion
 - Accessibility: Global `focus-visible` styles for keyboard navigation accessibility
 
 ### Changed
+
 - UI: Added backdrop overlay to mobile menu (closes when clicking outside)
 - UI: Added radial gradient mask to hero background grid for softer edges
 - UI: Changed portfolio cards background to distinguish from section background
@@ -204,6 +234,7 @@ All notable changes to this project will be documented in this file.
 - UI: Unified section tag styling across all components (`text-xs tracking-widest`)
 
 ### Fixed
+
 - Content: Removed duplicate testimonials that were project descriptions (kept authentic client feedback only)
 - Spacing: Improved margins and paddings across multiple sections to match design specifications
 - Types: Added optional `url` field to Testimonial type for client links
@@ -211,20 +242,24 @@ All notable changes to this project will be documented in this file.
 ## [0.3.0] - 2026-05-17
 
 ### Added
+
 - Contact form email notification: implemented full email workflow with ContactMessage Mailable and contact.blade.php template
 - Reply-to functionality: contact form emails now include sender's email for direct replies
 - Error handling: contact form now displays user-friendly error message if email fails to send
 
 ### Changed
+
 - Refactored contact form success message from flash props to Inertia's `form.recentlySuccessful` state
 - Added smooth scroll to contact section after successful form submission in AppContacto.vue
 
 ### Removed
+
 - Unused `flash` prop sharing in HandleInertiaRequests middleware
 
 ## [0.2.0] - 2025-05-17
 
 ### Fix
+
 - Fix dark/light theme toggle not working — Tailwind v4 `@theme inline` was generating hardcoded hex values instead of CSS variable references
 - Fix incorrect CSS variable names in `AppHero.vue` (`--ctp-*` → `--color-ctp-*`)
 - Fix undefined color class `bg-ctp-surface/30` → `bg-ctp-surface0/30` across 4 components
@@ -234,6 +269,7 @@ All notable changes to this project will be documented in this file.
 - Fix `HandleInertiaRequests.php` sharing unused `appearance` prop — removed
 
 ### Changed
+
 - Refactor `app.css` to use intermediate CSS variables (`--ctp-*`) in `:root`/`.dark` with `@theme inline` referencing them via `var()`, making all ctp utility classes reactive to theme changes
 - Change `composer dev` to use `--port=8001` (port 8000 was occupied)
 - Change `APP_URL` in `.env` to `http://localhost:8001`
