@@ -28,7 +28,7 @@ const displayedTestimonials = computed(() => {
 </script>
 
 <template>
-  <section id="testimonios" class="bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+  <section id="testimonios" class="scroll-mt-[var(--nav-height)] bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-brand-primary text-brand-primary"
@@ -51,13 +51,14 @@ const displayedTestimonials = computed(() => {
       <div
         v-for="testimonial in displayedTestimonials"
         :key="testimonial.id"
-        class="p-6 sm:p-10 rounded-xl border border-brand-border bg-brand-bg-soft shadow-sm hover:border-brand-primary hover:-translate-y-1 hover:shadow-accent transition-all duration-300"
+        class="p-6 sm:p-10 rounded-xl border border-brand-border bg-brand-bg-soft shadow-sm hover:border-brand-primary transition duration-300"
       >
         <div class="flex items-center gap-1 mb-3">
           <svg
             v-for="star in 5"
             :key="star"
             class="w-4 h-4 text-brand-primary"
+            aria-hidden="true"
             fill="currentColor"
             viewBox="0 0 20 20"
             xmlns="http://www.w3.org/2000/svg"
@@ -74,6 +75,7 @@ const displayedTestimonials = computed(() => {
         <blockquote class="relative pl-6 italic text-brand-text text-base mb-5 leading-relaxed">
           <svg
             class="absolute left-0 top-0 text-brand-primary/40 w-6 h-6"
+            aria-hidden="true"
             fill="currentColor"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
@@ -101,6 +103,7 @@ const displayedTestimonials = computed(() => {
           <span v-else class="text-brand-text font-semibold">{{ $t('testimonials.' + testimonial.id + '.client') }}</span>
           <span v-if="testimonial.url" class="flex items-center gap-1 text-brand-primary text-sm">
             <svg
+              aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="12"
               height="12"
@@ -116,6 +119,7 @@ const displayedTestimonials = computed(() => {
           </span>
           <span v-else class="flex items-center gap-1 text-brand-primary text-sm">
             <svg
+              aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="12"
               height="12"
@@ -135,6 +139,7 @@ const displayedTestimonials = computed(() => {
 
     <div class="mt-12 text-center">
       <button
+        type="button"
         v-if="!showAll"
         @click="showAll = true"
         class="px-6 py-3 rounded-lg border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white dark:hover:bg-brand-border-strong dark:hover:text-brand-text transition-colors"
@@ -142,6 +147,7 @@ const displayedTestimonials = computed(() => {
         {{ $t('testimonials.ver_todos') }}
       </button>
       <button
+        type="button"
         v-else
         @click="showAll = false"
         class="px-6 py-3 rounded-lg border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white dark:hover:bg-brand-border-strong dark:hover:text-brand-text transition-colors"

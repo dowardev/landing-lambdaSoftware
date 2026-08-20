@@ -31,6 +31,8 @@
 }
 
 :root {
+  /* Fixed navbar height (h-14) — single source of truth for scroll offsets */
+  --nav-height: 56px;
   --brand-grid: #cbd5e1;
   --brand-bg: #f8fafc;
   --brand-bg-soft: #f1f5f9;
@@ -40,7 +42,7 @@
   --brand-border-faint: #94a3b8;
   --brand-text: #0f172a;
   --brand-text-secondary: #475569;
-  --brand-text-muted: #64748b;
+  --brand-text-muted: #5b6b80;
   --brand-overlay: #cbd5e1;
   --brand-primary: #0052ff;
   --brand-primary-hover: #0044dd;
@@ -62,7 +64,7 @@
   --brand-border-faint: #475569;
   --brand-text: #f1f5f9;
   --brand-text-secondary: #94a3b8;
-  --brand-text-muted: #64748b;
+  --brand-text-muted: #8495ab;
   --brand-overlay: #1e293b;
   --brand-primary: #60a5fa;
   --brand-primary-hover: #93c5fd;
@@ -120,6 +122,14 @@ html.dark {
   background-clip: text;
 }
 
+@supports not (background-clip: text) {
+  .brand-gradient-text {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--brand-primary);
+  }
+}
+
 .dark .glow-accent {
   box-shadow: 0 0 24px rgba(96, 165, 250, 0.35), 0 0 60px rgba(96, 165, 250, 0.12), 0 0 2px rgba(96, 165, 250, 0.8);
 }
@@ -173,4 +183,20 @@ html.dark {
 .reveal.revealed {
   opacity: 1;
   transform: translateY(0);
+}
+
+button:not(:disabled),
+[role='button']:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+[role='button']:disabled {
+  cursor: not-allowed;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }

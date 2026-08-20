@@ -21,12 +21,13 @@ import { portfolio } from '@/data/landing'
 </script>
 
 <template>
-  <section id="portafolio" class="bg-brand-bg-soft py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+  <section id="portafolio" class="scroll-mt-[var(--nav-height)] bg-brand-bg-soft py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-brand-primary text-brand-primary">
         {{ $t('sections.portafolio.badge') }}
       </span>
-      <h2         class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6">
+      <h2
+        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6">
         {{ $t('sections.portafolio.title') }}
       </h2>
       <p class="text-brand-text-muted text-lg max-w-xl mt-4 mx-auto">
@@ -38,11 +39,11 @@ import { portfolio } from '@/data/landing'
       <div
         v-for="item in portfolio"
         :key="item.id"
-        class="p-6 sm:p-8 rounded-xl border border-brand-border bg-brand-card shadow-sm hover:border-brand-primary hover:-translate-y-1 hover:shadow-accent transition-all duration-300 active:scale-[0.98] active:translate-y-0"
+        class="p-6 sm:p-8 rounded-xl border border-brand-border bg-brand-card shadow-sm hover:border-brand-primary transition duration-300"
       >
         <div class="flex items-start gap-4 mb-4">
           <div class="w-10 h-10 rounded-lg bg-brand-primary/10 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-brand-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <svg class="w-5 h-5 text-brand-primary" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002 7.5v14.25a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 21V12a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
             </svg>
           </div>

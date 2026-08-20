@@ -57,7 +57,7 @@ onMounted(() => {
       href="#main-content"
       class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-primary focus:text-white dark:focus:bg-brand-border-strong dark:focus:text-brand-text focus:rounded-lg focus:shadow-lg"
     >
-      Saltar al contenido principal
+      {{ $t('nav.saltar_contenido') }}
     </a>
     <AppNavbar />
     <main id="main-content" class="flex-1 pt-14">
@@ -65,5 +65,13 @@ onMounted(() => {
     </main>
     <AppFooter />
     <AppToast />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </div>
 </template>
