@@ -27,20 +27,23 @@ const { toast, hide } = useToast()
     <div
       v-if="toast.visible"
       class="fixed bottom-6 right-6 z-50 animate-slide-up"
+      role="status"
+      aria-live="polite"
     >
       <div
         :class="[
           'flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-2xl text-white text-sm font-medium',
           toast.type === 'success'
-            ? 'bg-brand-success dark:bg-brand-border-strong dark:text-brand-success'
+            ? 'bg-brand-success dark:bg-brand-card dark:text-brand-success'
             : toast.type === 'warning'
-              ? 'bg-brand-warning dark:bg-brand-border-strong dark:text-brand-warning'
-              : 'bg-brand-error dark:bg-brand-border-strong dark:text-brand-error',
+              ? 'bg-brand-warning dark:bg-brand-card dark:text-brand-warning'
+              : 'bg-brand-error dark:bg-brand-card dark:text-brand-error',
         ]"
       >
         <svg
           v-if="toast.type === 'success'"
           class="w-5 h-5 shrink-0"
+          aria-hidden="true"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -51,6 +54,7 @@ const { toast, hide } = useToast()
         <svg
           v-else-if="toast.type === 'warning'"
           class="w-5 h-5 shrink-0"
+          aria-hidden="true"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -61,6 +65,7 @@ const { toast, hide } = useToast()
         <svg
           v-else
           class="w-5 h-5 shrink-0"
+          aria-hidden="true"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -70,10 +75,12 @@ const { toast, hide } = useToast()
         </svg>
         <span>{{ toast.message }}</span>
         <button
+          type="button"
           class="ml-2 hover:opacity-80 shrink-0"
+          :aria-label="$t('toast.cerrar')"
           @click="hide"
         >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>

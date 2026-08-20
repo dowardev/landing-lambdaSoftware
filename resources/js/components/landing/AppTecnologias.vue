@@ -21,7 +21,7 @@ import { technologies } from '@/data/landing'
 </script>
 
 <template>
-  <section id="stack" class="bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+  <section id="stack" class="scroll-mt-[var(--nav-height)] bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-brand-primary text-brand-primary"
@@ -44,11 +44,12 @@ import { technologies } from '@/data/landing'
       <div
         v-for="tech in technologies"
         :key="tech.id"
-        class="group flex flex-col items-center gap-3 p-6 rounded-lg border border-brand-border bg-brand-card hover:border-brand-primary hover:bg-brand-primary/10 transition-all duration-300"
+        class="group flex flex-col items-center gap-3 p-6 rounded-lg border border-brand-border bg-brand-card hover:border-brand-primary hover:bg-brand-primary/10 transition duration-300"
       >
         <svg
+          aria-hidden="true"
           viewBox="0 0 24 24"
-          class="w-10 h-10 fill-brand-text-muted grayscale opacity-60 group-hover:fill-brand-primary group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+          class="w-10 h-10 fill-brand-text-muted grayscale opacity-60 group-hover:fill-brand-primary group-hover:grayscale-0 group-hover:opacity-100 transition duration-300"
         >
           <path :d="tech.svgPath" />
         </svg>

@@ -14,6 +14,7 @@
     "nav.cambiar_tema": "Change theme",
     "nav.idioma": "Change language",
     "nav.menu": "Menu",
+    "nav.saltar_contenido": "Skip to main content",
     "sections.proceso.badge": "Process",
     "sections.proceso.title": "How We Work",
     "sections.proceso.subtitle": "A proven methodology that guarantees optimal results in every project.",
@@ -195,5 +196,6 @@
     "contacto.confirmacion_asunto": "We've received your message - Vortinext Labs",
     "contacto.confirmacion_saludo": "Thank you for contacting us, {name}!",
     "contacto.confirmacion_cuerpo": "We've received your message successfully. Our team will review it and respond to you within 24 hours.",
-    "contacto.confirmacion_whatsapp": "If you have an urgent matter, you can also contact us via WhatsApp."
+    "contacto.confirmacion_whatsapp": "If you have an urgent matter, you can also contact us via WhatsApp.",
+    "toast.cerrar": "Close"
 }
