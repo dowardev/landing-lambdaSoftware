@@ -21,6 +21,10 @@ import IsoVortinext from '@/components/icons/IsoVortinext.vue'
 import { useScrollTo } from '@/composables/useScrollTo'
 
 const { scrollTo } = useScrollTo()
+
+function isModifierClick(event: MouseEvent) {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+}
 </script>
 
 <template>
@@ -35,7 +39,7 @@ const { scrollTo } = useScrollTo()
         <span class="text-brand-text-secondary text-sm">{{ $t('hero.badge') }}</span>
       </div>
 
-      <h1 class="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 sm:mb-6 text-brand-text anim-fade-up anim-delay-1">
+      <h1 class="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 sm:mb-6 text-brand-text anim-fade-up anim-delay-1 text-balance">
         {{ $t('hero.title') }}<br />
         <span class="brand-gradient-text">{{ $t('hero.title_accent') }}</span>
       </h1>
@@ -47,15 +51,15 @@ const { scrollTo } = useScrollTo()
       <div class="flex flex-wrap justify-center gap-4 anim-fade-up anim-delay-3">
         <a
           href="#contacto"
-          class="brand-gradient text-white rounded-lg px-7 py-3.5 hover:-translate-y-0.5 hover:shadow-lg glow-accent transition-all"
-          @click.prevent="scrollTo({ href: '#contacto' })"
+          class="brand-gradient text-white rounded-lg px-7 py-3.5 hover:-translate-y-0.5 hover:shadow-lg glow-accent transition"
+          @click="(e: MouseEvent) => { if (!isModifierClick(e)) { e.preventDefault(); scrollTo({ href: '#contacto' }) } }"
         >
           {{ $t('hero.cta_primary') }}
         </a>
         <a
           href="#portafolio"
-          class="border border-brand-border-faint text-brand-text hover:border-brand-primary hover:text-brand-primary rounded-lg px-7 py-3.5 transition-all"
-          @click.prevent="scrollTo({ href: '#portafolio' })"
+          class="border border-brand-border-faint text-brand-text hover:border-brand-primary hover:text-brand-primary rounded-lg px-7 py-3.5 transition"
+          @click="(e: MouseEvent) => { if (!isModifierClick(e)) { e.preventDefault(); scrollTo({ href: '#portafolio' }) } }"
         >
           {{ $t('hero.cta_secondary') }}
         </a>

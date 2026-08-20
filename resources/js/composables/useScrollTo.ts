@@ -16,6 +16,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+const NAVBAR_OFFSET = 56 // matches the fixed navbar height (h-14)
+
 export function useScrollTo() {
   const scrollTo = (params: { href: string; afterScroll?: () => void }) => {
     const { href, afterScroll } = params
@@ -23,7 +25,8 @@ export function useScrollTo() {
     const el = document.getElementById(id)
 
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
+      const top = el.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET
+      window.scrollTo({ top, behavior: 'smooth' })
     }
 
     afterScroll?.()

@@ -21,7 +21,7 @@ import { services } from '@/data/landing'
 </script>
 
 <template>
-  <section id="servicios" class="bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+  <section id="servicios" class="scroll-mt-14 bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span
         class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-brand-primary text-brand-primary"
@@ -42,7 +42,7 @@ import { services } from '@/data/landing'
       <div
         v-for="service in services"
         :key="service.id"
-        class="p-6 sm:p-10 rounded-xl border border-brand-border bg-brand-bg-soft hover:border-brand-primary hover:-translate-y-1 hover:shadow-accent transition-all duration-300 active:scale-[0.98] active:translate-y-0"
+        class="p-6 sm:p-10 rounded-xl border border-brand-border bg-brand-bg-soft hover:border-brand-primary transition duration-300"
       >
         <div
           class="w-13 h-13 rounded-lg bg-brand-primary/10 flex items-center justify-center mb-6"
@@ -50,6 +50,7 @@ import { services } from '@/data/landing'
           <svg
             v-if="service.icon === 'web'"
             class="w-6 h-6 text-brand-primary"
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -65,6 +66,7 @@ import { services } from '@/data/landing'
           <svg
             v-else-if="service.icon === 'mobile'"
             class="w-6 h-6 text-brand-primary"
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -87,7 +89,7 @@ import { services } from '@/data/landing'
         <ul class="space-y-2">
           <li
             v-for="(bullet, index) in service.bullets"
-            :key="index"
+            :key="bullet"
             class="text-brand-text-secondary text-sm"
           >
             <span

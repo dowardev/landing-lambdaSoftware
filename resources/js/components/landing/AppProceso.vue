@@ -21,12 +21,14 @@ import { processSteps } from '@/data/landing'
 </script>
 
 <template>
-  <section id="proceso" class="bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
+  <section id="proceso" class="scroll-mt-14 bg-brand-bg py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-8 reveal">
     <div class="text-center mb-8 sm:mb-12 md:mb-16">
       <span class="uppercase text-xs tracking-widest px-3 py-1 rounded-full border border-brand-primary text-brand-primary">
         {{ $t('sections.proceso.badge') }}
       </span>
-      <h2         class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6">
+      <h2
+        class="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight mt-6"
+      >
         {{ $t('sections.proceso.title') }}
       </h2>
       <p class="text-brand-text-muted text-lg max-w-xl mt-4 mx-auto">
