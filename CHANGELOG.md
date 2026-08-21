@@ -4,6 +4,43 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-08-20
+
+### Added
+
+- `--nav-height` CSS variable as the single source of truth for navbar height across scroll offsets, hero min-height, and section scroll margins
+- `aria-current="location"` on active desktop and mobile nav links (semantic improvement over `aria-current="true"`)
+- Toast: `aria-live="polite"`, `role="status"`, and i18n-driven `toast.cerrar` close button
+- Skip-to-content link with i18n keys (`nav.saltar_contenido`) and proper `sr-only` class
+- Form: `autocomplete` attributes, `aria-invalid`, `aria-describedby` on validation error
+- SVG decorative elements wrapped with `aria-hidden="true"` (hero background, proceso icons, plan checkmarks)
+- Mobile menu: `aria-modal="true"`, `role="dialog"`, `inert` on background content when open
+- Theme-color meta tags (light + dark) in `app.blade.php`
+- OG and Twitter meta tags (`og:title`, `og:description`, `og:type`, `twitter:card`)
+- `translate="no"` on brand name to prevent machine translation
+- CSS: `cursor-pointer` global on buttons, `cursor-not-allowed` on disabled state, `touch-action: manipulation` on interactive elements, `text-rendering: geometricPrecision` on headings, `tabular-nums` on plan prices, `text-balance` on h1
+- Safe-area insets on footer bottom bar (`env(safe-area-inset-bottom)`)
+- Gradient text fallback for browsers without `background-clip: text`
+- `noscript` fallback for `.reveal` animations
+- `scroll-mt-[var(--nav-height)]` on all sections for correct scroll offset
+- Hero `min-h-[calc(100vh-var(--nav-height))]` using the CSS variable
+
+### Changed
+
+- Scroll offset: `useScrollTo` now reads `--nav-height` lazily at call time via `getNavbarOffset()` with SSR-safe guard (`typeof document === 'undefined'`), falling back to 56px
+- Toast dark mode: `dark:bg-brand-border-strong` → `dark:bg-brand-card` for better contrast
+- Muted text light: `#64748b` → `#5b6b80` for WCAG AA compliance
+- Muted text dark: `#64748b` → `#8495ab` for WCAG AA compliance
+- Nav link transitions: `transition-all` → `transition-colors` (only animate what changes)
+
+### Fixed
+
+- SSR crash: removed module-level `getComputedStyle` IIFE in `useScrollTo` that broke server-side rendering (Node has no `document`)
+- Scroll offset not applied: sections now use `scroll-mt-[var(--nav-height)]` instead of hardcoded `scroll-mt-14`
+- VITE_APP_NAME missing in `.env` (local dev) — title showed "Laravel" instead of "Vortinext Labs"
+- Disabled buttons still clickable: added `cursor-not-allowed` and `disabled` attribute enforcement
+- Card hover effects on non-interactive elements removed (testimonials, process steps)
+
 ## [0.16.0] - 2026-08-19
 
 ### Added
