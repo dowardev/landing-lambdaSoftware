@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
+        <noscript>
+            <style>
+                .reveal {
+                    opacity: 1 !important;
+                    transform: none !important;
+                }
+            </style>
+        </noscript>
         <script>
           (function() {
             var stored = localStorage.getItem('vueuse-dark');
