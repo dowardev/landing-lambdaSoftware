@@ -248,6 +248,8 @@ export const technologies: Technology[] = [
 
 export const whatsappUrl = 'https://wa.me/526271731893?text=Hola%2C%20nos%20interesa%20tu%20servicio'
 
+export const matrixUrl = 'https://matrix.to/#/#vortinext-connect:matrix.org'
+
 export const navLinks: NavLink[] = [
   { id: 'servicios', href: '#servicios' },
   { id: 'nosotros', href: '#nosotros' },
