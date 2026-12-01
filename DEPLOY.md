@@ -2,123 +2,105 @@
 
 ## Resumen
 
-Pipeline GitLab CI/CD configurado para deploy automático mediante **version tags** (`vX.Y.Z`, con prereleases opcionales `-alpha.N | -beta.N | -rc.N`).
+Pipeline de GitHub Actions configurado para deploy automático mediante **version tags** (`vX.Y.Z`, con prereleases opcionales `-alpha.N | -beta.N | -rc.N`).
 
 El pipeline ejecuta lint, build, test, deploy y rollback manual solo cuando se crea un tag semver en el repositorio.
 
+> **Vía oficial de entrega:** el pipeline, disparado por un tag semver.
+> `scripts/deploy/deploy.sh` es un atajo local para probar un fix en producción
+> sin esperar al pipeline del tag: lo que se pruebe por esa vía tiene que pasar
+> después por el pipeline.
+
 ---
 
-## Pipeline (`.gitlab-ci.yml`)
+## Pipeline (`.github/workflows/release.yml`)
 
-### Stages
+### Jobs
 
-| Stage | Jobs | Trigger |
-| ------ | --------------------------------- | -------------------- |
-| `lint` | `php_lint`, `frontend_checks` | Tag `v*.*.*[-prerelease]` |
-| `build` | `frontend_build` | Tag `v*.*.*[-prerelease]` |
-| `test` | `php_test` | Tag `v*.*.*[-prerelease]` |
-| `deploy` | `deploy` | Tag `v*.*.*[-prerelease]` |
-| `rollback` | `rollback` (manual) | Tag `v*.*.*[-prerelease]` |
+| Job | Qué hace | Cuándo corre |
+| ---- | -------- | ------------ |
+| `release_gate` | Valida el tag contra la regla semver | siempre |
+| `backend_lint` | `vendor/bin/pint --test` | pull request y tag |
+| `frontend_lint` | `pnpm run lint:oxlint` + `pnpm run types:check` | pull request y tag |
+| `frontend_build` | `pnpm run build:ssr`, sube `public/build/` y `bootstrap/ssr/` | pull request y tag |
+| `backend_test` | `php artisan test` | pull request y tag |
+| `ssh_preflight` | Verifica la llave de deploy contra el servidor | tag y dispatch manual |
+| `workflow_scripts` | Corre la suite de tests del script de preflight | tag y dispatch manual |
+| `deploy` | Sube la app al servidor y laMigra | solo tag |
+| `rollback` | Re-despliega el tag anterior | solo dispatch manual |
 
 > **Orden `lint → build → test → deploy`:** `build` va antes que `test` porque
-> `php_test` necesita el manifest `public/build/` generado por Vite. Al no usar
-> `needs` en `php_test`, hereda los artifacts de los stages anteriores.
+> `backend_test` necesita el manifest `public/build/` generado por Vite. La
+> suite de Laravel arranca la aplicación, y sin el manifest no arranca. Es una
+> dependencia real, no un antipatrón.
+
+El artifact del build (`public/build/`, `bootstrap/ssr/`) fluye de
+`frontend_build` a `backend_test` y a `deploy`: el manifest se compila una sola
+vez y se reutiliza, así que lo que los tests validaron es lo que se despliega.
 
 ### Detalle por Job
 
-#### `php_lint` (composer:2.8)
+#### `backend_lint`
 
-```bash
-composer install --prefer-dist --no-progress --no-scripts --no-interaction
-vendor/bin/pint --test
-```
+`shivammathur/setup-php` con PHP 8.4, `composer install --prefer-dist
+--no-progress --no-scripts --no-interaction` y `vendor/bin/pint --test`.
 
-Verifica el estilo del código PHP con Laravel Pint.
+#### `frontend_lint`
 
-#### `frontend_checks` (node:24.4-alpine)
+`pnpm/action-setup` + `actions/setup-node` con Node 24, `pnpm install
+--frozen-lockfile`, `pnpm run lint:oxlint` y `pnpm run types:check`.
 
-```bash
-corepack enable
-pnpm install --frozen-lockfile
-pnpm run lint:oxlint
-pnpm run types:check
-```
+#### `frontend_build`
 
-Ejecuta oxlint y TypeScript type checking sobre el frontend Vue 3.
+Compila el frontend y el bundle SSR: `pnpm run build:ssr`, con
+`VITE_SKIP_WAYFINDER=1` para que la generación de rutas sea determinista.
+Sube `public/build/` y `bootstrap/ssr/` como artifact.
 
-#### `frontend_build` (node:24.4-alpine)
+#### `backend_test`
 
-```bash
-corepack enable
-pnpm install --frozen-lockfile
-npm run build:ssr
-```
+`php artisan test` sobre SQLite en memoria. Recibe `APP_KEY` desde el secret
+(nunca hardcodeada en el workflow) y descarga el manifest del job de build.
 
-Compila la aplicación (client + SSR). Se usa `VITE_SKIP_WAYFINDER=1` para saltar
-el plugin Wayfinder en CI (no hay rutas generadas antes del build).
-Los artifacts (`public/build/`, `bootstrap/ssr/`) se consumen en el deploy.
+#### `ssh_preflight`
 
-#### `php_test` (composer:2.8)
+Verifica que la llave de deploy esté autorizada en el servidor **antes** de
+construir nada: una llave caída se detecta en segundos en lugar de al final
+del deploy, y el error dice exactamente qué corregir. Corre en paralelo con
+los builds.
 
-```bash
-apk add --no-cache sqlite-dev
-docker-php-ext-install pdo_sqlite
-cp .env.testing.example .env
-composer install --prefer-dist --no-progress --no-interaction
-php artisan test
-```
+#### `workflow_scripts`
 
-Ejecuta la suite de tests de Laravel con SQLite `:memory:`. `APP_KEY` se inyecta
-desde la variable CI **masked** `APP_KEY` (nunca hardcodeada en el yml).
+Corre `.github/scripts/ssh-preflight.test.sh`, que ejercita el preflight contra
+un `ssh` stub que reproduce cada falla posible del servidor. Un cambio en el
+diagnóstico o en los reintentos no llega al release.
 
-#### `deploy` (alpine + SSH)
+#### `deploy`
 
-```bash
-tar -czf /tmp/deploy.tar.gz --exclude=... .
-scp -P "$SSH_PORT" /tmp/deploy.tar.gz "$SSH_USER@$SSH_HOST:/tmp/deploy.tar.gz"
-ssh -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "
-    mkdir -p $DEPLOY_PATH &&
-    tar -xzf /tmp/deploy.tar.gz -C $DEPLOY_PATH &&
-    cd $DEPLOY_PATH &&
-    composer install --no-dev --optimize-autoloader &&
-    php artisan migrate --force &&
-    php artisan config:cache &&
-    php artisan route:cache &&
-    rm /tmp/deploy.tar.gz
-"
-```
+Empaqueta la aplicación con `tar` (excluyendo `.env`, `vendor`, `node_modules`,
+el contenido de `storage/` y la cache de bootstrap), la sube con `scp` y en el
+servidor corre `composer install --no-dev --optimize-autoloader`,
+`php artisan migrate --force`, `php artisan config:cache` y
+`php artisan route:cache`.
 
-Empaqueta el código (excluyendo `.git`, `node_modules`, `vendor`, `.env`,
-`storage/*`, `bootstrap/cache/*.php`), lo sube por `scp` y en el servidor
-instala dependencias de producción, migra y cachea config/route.
-**No requiere git ni node en el servidor** — el build ya viene en el tar.
+#### `rollback`
 
-Requiere que todos los jobs anteriores hayan pasado (`needs`).
-
-#### `rollback` (manual)
-
-Redepliega el tag semver anterior (`git checkout` del tag previo + build + tar + scp).
-Se ejecuta a mano desde el pipeline del tag actual (`when: manual`).
+Re-despliega el tag semver anterior (`git checkout` del tag previo + build + tar + scp).
+Se ejecuta a mano desde **Actions → workflow_dispatch** (`Run workflow`),
+con el input `tag` opcional: vacío significa "el tag anterior".
 
 ---
 
 ## Variables Requeridas
 
-Configurar en GitLab → Settings → CI/CD → Variables:
+Configurar en GitHub → **Settings → Secrets and variables → Actions**.
 
-| Variable | Descripción | Ejemplo |
-| ----------------- | ------------------------------------- | ----------------------------------------- |
-| `SSH_PRIVATE_KEY` | Clave privada SSH (sin passphrase) | `-----BEGIN OPENSSH PRIVATE KEY-----…` |
-| `SSH_KNOWN_HOSTS` | Fingerprint del host (línea `known_hosts`) | `|1|abc… ssh-ed25519 AAAA…` |
-| `SSH_HOST` | IP o hostname del servidor | `192.168.1.100` |
-| `SSH_PORT` | Puerto SSH | `22` |
-| `SSH_USER` | Usuario SSH para conexión | `deploy` |
-| `DEPLOY_PATH` | Ruta absoluta del proyecto en servidor | `/var/www/landing-lambda` |
-| `APP_KEY` | Clave de cifrado Laravel | `base64:…` |
+Los nombres exactos y el tipo de cada valor están en
+[`CI_TEMPLATE.md`](CI_TEMPLATE.md). Los secretos van en la pestaña **Secrets**
+y las variables en la pestaña **Variables**.
 
-> Marcar `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS` y `APP_KEY` como **Masked**.
-> `APP_KEY` además como **Protected**.
-> `SSH_KNOWN_HOSTS` se obtiene una vez con `ssh-keyscan -p <port> <host>` localmente.
+> `SSH_KNOWN_HOSTS` se obtiene una vez con `ssh-keyscan -p <port> <host>`
+> localmente y se guarda la línea completa. Nunca llamar a `ssh-keyscan` dentro
+> del pipeline (riesgo MITM).
 
 ---
 
@@ -132,12 +114,15 @@ git status
 git tag v0.12.1          # estable
 git tag v0.13.0-rc.1     # prerelease
 
-# 3. Subir el tag a GitLab
+# 3. Subir el tag a GitHub
 git push origin v0.12.1
 ```
 
 El pipeline se ejecuta **solo** cuando el tag coincide con el patrón
 `^v\d+\.\d+\.\d+(-(alpha|beta|rc|dryrun)\.\d+)?$`.
+
+El run aparece en **GitHub → Actions**. Cada job tiene que quedar en verde.
+---
 
 ### Deploys de validación (dryrun)
 
@@ -168,7 +153,7 @@ El pipeline acepta `vX.Y.Z`, `vX.Y.Z-alpha.N`, `vX.Y.Z-beta.N`,
 ## Rollback
 
 ```bash
-# Desde GitLab: pipeline del tag problemático → job `rollback` → Run.
+# Desde GitHub: Actions → workflow_dispatch → Run workflow.
 # El job busca el tag anterior con:
 git tag --list "v*" --sort=-version:refname | sed -n '2p'
 ```
@@ -264,7 +249,7 @@ en `i18n.lock`); usá `--force` para re-traducir todo.
 ## Archivos Relacionados
 
 ```text
-.gitlab-ci.yml              # Definición del pipeline CI/CD
+.github/workflows/release.yml # Definición del pipeline CI/CD
 .env.example                # Template de variables de entorno (incluye LINGODOTDEV_API_KEY)
 DEPLOY.md                   # Este archivo
 i18n.json                   # Config de traducciones lingo.dev (ver sección i18n)
