@@ -60,6 +60,26 @@ log_info()  { echo -e "${GREEN}[INFO]${NC} $*"; }
 log_warn()  { echo -e "${YELLOW}[WARN]${NC} $*"; }
 log_err()   { echo -e "${RED}[ERR]${NC} $*"; }
 log_debug() { [[ "$VERBOSE" == "true" ]] && echo -e "${CYAN}[DEBUG]${NC} $*" || true; }
+
+# Check that the file really holds a private key. A malformed key would fail
+# later at connection time with an opaque ssh error.
+validate_private_key() {
+    local key_file="$1"
+    if ! command -v ssh-keygen >/dev/null 2>&1; then
+        if [[ "${ALLOW_UNVALIDATED_SSH_KEY:-}" == "1" ]]; then
+            log_warn "ssh-keygen not found — the private key format is NOT validated"
+            return 0
+        fi
+        log_error "ssh-keygen not found — the private key cannot be validated"
+        return 1
+    fi
+    if ssh-keygen -y -f "$key_file" >/dev/null 2>&1; then
+        log_debug "Private key format OK: $key_file"
+        return 0
+    fi
+    log_error "Invalid private key: $key_file"
+    return 1
+}
 log_step()  { echo -e "\n${BOLD}${BLUE}▶ $*${NC}"; }
 log_phase() { echo -e "\n${BOLD}${CYAN}═══ $* ═══${NC}"; }
 
@@ -234,16 +254,19 @@ setup_ssh() {
   if [[ -n "${SSH_PRIVATE_KEY:-}" ]]; then
     if [[ -f "$ssh_dir/id_rsa" ]]; then
       log_warn "SSH auth: SSH_PRIVATE_KEY set but $ssh_dir/id_rsa already exists — keeping existing key"
+      validate_private_key "$ssh_dir/id_rsa" || exit 2
       USE_KEY_FILE=true
       KEY_SOURCE="existing-file"
     else
       write_private_key "$ssh_dir/id_rsa" "$SSH_PRIVATE_KEY"
-      log_info "SSH auth: SSH_PRIVATE_KEY (GitLab CI style)"
+      log_info "SSH auth: SSH_PRIVATE_KEY (CI style)"
+      validate_private_key "$ssh_dir/id_rsa" || exit 2
       USE_KEY_FILE=true
       KEY_SOURCE="SSH_PRIVATE_KEY"
     fi
   elif [[ -n "${SSH_PRIVATE_KEY_PATH:-}" && -f "${SSH_PRIVATE_KEY_PATH:-}" ]]; then
     log_info "SSH auth: SSH_PRIVATE_KEY_PATH ($SSH_PRIVATE_KEY_PATH)"
+    validate_private_key "$SSH_PRIVATE_KEY_PATH" || exit 2
     USE_KEY_FILE=true
     KEY_SOURCE="SSH_PRIVATE_KEY_PATH"
   else
@@ -696,17 +719,24 @@ deploy_docs() {
   run_cmd "Build all packages" "$BUILD_CMD"
 
   log_phase "PACKAGE ARTIFACT"
-  run_cmd "Compress docs build" "cd '$ARTIFACT_SOURCE' && tar czf '../../$ARTIFACT_NAME' . && cd ../.."
+  # Use absolute destination + tar -C so the artifact lands at a known path
+  # regardless of ARTIFACT_SOURCE depth. The previous `cd .../../..` pattern
+  # silently miscounted one `..` and dropped the tarball into docs/ instead
+  # of the repo root, which made the next scp step fail with
+  # "stat local dist.tar.gz: No such file or directory".
+  run_cmd "Compress docs build" \
+    "tar -czf '$REPO_ROOT/$ARTIFACT_NAME' -C '$ARTIFACT_SOURCE' ."
 
   log_phase "UPLOAD"
-  run_cmd "Upload tarball to server" "scp ${SCP_OPTS[*]} $ARTIFACT_NAME ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}"
+  run_cmd "Upload tarball to server" \
+    "scp ${SCP_OPTS[*]} '$REPO_ROOT/$ARTIFACT_NAME' ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}"
 
   log_phase "REMOTE EXTRACT"
   REMOTE_CMD="cd ${DEPLOY_PATH} && tar xzvf ${ARTIFACT_NAME} && rm ${ARTIFACT_NAME}"
   run_remote "Extract on server" "$REMOTE_CMD"
 
   log_phase "CLEANUP"
-  [[ "$DRY_RUN" != "true" ]] && rm -f "$ARTIFACT_NAME"
+  [[ "$DRY_RUN" != "true" ]] && rm -f "$REPO_ROOT/$ARTIFACT_NAME"
   log_info "Local artifact cleaned up"
 }
 
