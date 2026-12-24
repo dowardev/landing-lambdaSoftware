@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-24
+
 ### Added
 
 - Matrix contact option: banner above the other channels with the official Matrix logo and a "Más rápido / Fastest / Mais rápido" badge, linked via `matrixUrl` in `data/landing.ts`; `contacto.matrix`, `contacto.matrix_desc`, `contacto.matrix_btn`, and `contacto.matrix_badge` i18n keys added (es, en-US, pt-BR)
