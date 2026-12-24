@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Booking button in the contact section now points to the Proton calendar booking page (`https://calendar.proton.me/bookings`), replacing the previous Nextcloud appointment link
 - Moved the `.reveal` `noscript` fallback CSS out of `AppLayout.vue` (invalid `<style>` inside `<noscript>` in a Vue SFC) into the `<head>` of `app.blade.php`, removing the Vite build warning
 
 ## [0.17.0] - 2026-08-20

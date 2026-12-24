@@ -163,7 +163,7 @@ function submit() {
             <p class="text-xs text-brand-text-secondary">{{ $t('contacto.agendar_desc') }}</p>
           </div>
           <a
-            href="https://cloud.disroot.org/apps/calendar/appointment/t5bGmzAt9MX7"
+            href="https://calendar.proton.me/bookings#UtwaohcBmQOhxRSQ1C-Pn8mVf4-ppmgxDkd_4zUk8Ro="
             target="_blank"
             rel="noopener noreferrer"
             class="shrink-0 px-5 py-2.5 rounded-lg border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white dark:hover:bg-brand-border-strong dark:hover:text-brand-text transition text-sm whitespace-nowrap"
